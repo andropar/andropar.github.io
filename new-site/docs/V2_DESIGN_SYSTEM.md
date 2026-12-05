@@ -155,9 +155,11 @@ visible `h1` when focus was inside the hidden view.
 ### Hero
 
 `h1` at `--text-hero` → lede → secondary text (max 38rem) → button pair → optional status line with
-the accent dot. No eyebrow, no "now" row. On Work the secondary text is the bio, three short
-paragraphs (`bio` in `index.astro`): position and supervisor, research focus, recent work. Links
-inside running text (`.inline-links`) are ink on a `--line-strong` underline. Work uses the Oxford-shirt portrait, Life the climbing
+the accent dot. No eyebrow, no "now" row. On Work the secondary text is two sentences (`heroText`
+in `index.astro`): position, supervisor and topic, then what came before. It stays that short, one
+paragraph of about four lines, so the name, buttons and portrait fit one screen; anything longer
+goes into a section. It names no software projects (thingsvision and Horrorverse live under
+Software). Links inside running text (`.inline-links`) are ink on a `--line-strong` underline. Work uses the Oxford-shirt portrait, Life the climbing
 portrait; both are transparent 4:5 cut-outs.
 
 ### Panels
@@ -187,6 +189,8 @@ links. Escape, the close button and a backdrop click close it; the page behind d
 Entries and dialogs render from the same `research` and `software` lists, so each is written once.
 
 ### Items
+
+Research opens with a `.panel-lede`: one sentence on the approach (`researchLede`).
 
 `.item` is the one entry used for everything in Research and Software: papers, datasets,
 initiatives, apps and libraries. An 8rem 4:3 thumbnail sits beside the `.venue` line (venue or kind

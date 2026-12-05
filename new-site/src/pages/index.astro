@@ -34,12 +34,10 @@ const postThumbs: Record<string, { graphic?: string; image?: ImageMetadata }> = 
   'what-vision-models-agree-on': { graphic: 'paper-universal' },
   its_always_clear_from_outside: { image: artAndFear },
 };
-// The bio beside the portrait: position and supervisor, research focus, recent work.
-const bio = [
-  'I\'m doing my PhD at the Max Planck Institute for Human Cognitive and Brain Sciences in Leipzig, supervised by <a href="https://hebartlab.com/" target="_blank" rel="noopener">Martin Hebart</a>. Previously, I did machine learning at ScaDS.AI and CHECK24.',
-  'My research focuses on how vision models and the human brain represent the visual world. I combine large-scale image datasets, fMRI and machine learning to understand what they have in common, and how much that depends on the images we test with.',
-  'In recent work, I have compared <a href="https://arxiv.org/abs/2605.13675" target="_blank" rel="noopener">162 vision models to find the object dimensions they share</a> (NeurIPS 2026), studied <a href="https://openreview.net/forum?id=T9k6KkZoca" target="_blank" rel="noopener">how to sample natural images for brain experiments</a>, and designed the stimulus set for <a href="https://laion-fmri.hebartlab.com/" target="_blank" rel="noopener">LAION-fMRI</a>. I also contribute to <a href="https://github.com/ViCCo-Group/thingsvision" target="_blank" rel="noopener">thingsvision</a>, a library for extracting features from vision models, and built <a href="https://horrorverse.jroth.space/" target="_blank" rel="noopener">Horrorverse</a>, a horror film recommender.',
-];
+// The hero text: position and supervisor, topic, then what came before. Two sentences, so the hero
+// keeps its height; the approach sits above the Research entries as that section's lede.
+const heroText = 'I\'m doing my PhD with <a href="https://hebartlab.com/" target="_blank" rel="noopener">Martin Hebart</a> at the Max Planck Institute in Leipzig, where I study how vision models and the human brain represent the visual world. Previously, I did machine learning at ScaDS.AI and CHECK24.';
+const researchLede = 'I combine large-scale image datasets, fMRI and machine learning to understand what vision models and the human brain have in common, and how much that depends on the images we test with.';
 // News: dated one-liners, newest first.
 const news = [
   { date: 'Nov 2026', text: 'I released <a href="/scribble/">Scribble</a>, an app to talk and draw on your screen, then paste the result into any coding agent.' },
@@ -197,7 +195,7 @@ const software = [
 // Smaller tools are named in one sentence under the software entries.
 const softwareNote = 'I also build small tools for my own research. Some of them are public, like <a href="https://github.com/andropar/slurmboard" target="_blank" rel="noopener">slurmboard</a> (a dashboard for Slurm jobs), <a href="https://github.com/andropar/fmriqc" target="_blank" rel="noopener">fmriqc</a> (QA and review for fMRI data) and <a href="https://github.com/andropar/pysearchlight" target="_blank" rel="noopener">pysearchlight</a> (searchlight analysis in Python).';
 const sections = [
-  { id: 'research', title: 'Research', entries: research, link: { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=U3Z3J2gAAAAJ' } },
+  { id: 'research', title: 'Research', lede: researchLede, entries: research, link: { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=U3Z3J2gAAAAJ' } },
   { id: 'software', title: 'Software', entries: software, link: { label: 'GitHub', href: 'https://github.com/andropar' }, note: softwareNote },
 ];
 // Links that leave the site open in a new tab.
@@ -244,7 +242,7 @@ const lifeStories = [
       <div class="hero-body">
         <h1 id="work-title" tabindex="-1">Johannes Roth</h1>
         <p class="hero-lede">Machine learning engineer & PhD researcher.</p>
-        {bio.map(paragraph => <p class="hero-text inline-links" set:html={paragraph} />)}
+        <p class="hero-text inline-links" set:html={heroText} />
         <div class="hero-actions">
           <a class="button button--primary" href="#research">Explore my work</a>
           <a class="button" href="#contact">Get in touch</a>
@@ -277,6 +275,7 @@ const lifeStories = [
             <h2 id={`${section.id}-heading`}>{section.title}</h2>
             <a class="link" href={section.link.href} target="_blank" rel="noopener">{section.link.label}</a>
           </div>
+          {section.lede && <p class="panel-lede">{section.lede}</p>}
           <div class="items items--cols">
             {section.entries.map(entry => (
               <article class="card item">
