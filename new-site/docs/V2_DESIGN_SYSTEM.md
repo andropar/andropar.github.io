@@ -53,15 +53,19 @@ One family: **Inter** (variable, weights 400–600). **JetBrains Mono** 400 only
 
 | Token | Size | Role |
 | --- | --- | --- |
-| `--text-xs` | 13px | Metadata, captions, labels, entry details |
-| `--text-sm` | 14px (15px at ≤ 600px) | Secondary text, controls, list descriptions |
-| `--text-md` | 16px | Body, panel headings, entry and list titles |
-| `--text-lg` | 18px | `h3`, ledes, hero text |
-| `--text-xl` | 19–22px | `h2` in articles |
-| `--text-section` | 20–26px | Larger section headings, the contact email |
-| `--text-2xl` | 26–34px | `h1` (article titles) |
-| `--text-display` | 32–48px | Page titles such as "Writing" |
-| `--text-hero` | 48–112px | Hero name, 600 weight, −0.045em, line height 0.95 |
+| `--text-xs` | 13px | Metadata: dates, venue lines, people, labels, chips, captions, chart labels |
+| `--text-sm` | 14px (15px at ≤ 600px) | Secondary text and controls: summaries, news, list rows, navigation, buttons, links, status line |
+| `--text-md` | 16px | Body text: articles, the hero text, section ledes, post descriptions |
+| `--text-lg` | 18px | Item titles (`h3`), the contact email, the lede under a page title |
+| `--text-xl` | 20–26px | Section headings, `h2` in articles, the hero lede, dialog titles |
+| `--text-2xl` | 28–38px | Page titles (`h1` on Writing, articles, 404) |
+| `--text-hero` | 48–112px (40px at ≤ 600px) | Hero name, 600 weight, −0.045em, line height 0.95 |
+
+These seven sizes are the whole scale. Every `font-size` in `v2.css` is one of these tokens (inline
+code at `0.875em` is the one exception), and a role has the same size wherever it appears: a status
+line is `--text-sm` in the hero and in the contact block, a button is `--text-sm` everywhere, an
+item title is `--text-lg` on Work, Life and the writing index. Don't add a size between two steps;
+pick the role instead.
 
 Headings use 500, except the hero name, panel headings and item titles, which use 600. Metadata is
 sentence case in `--muted` with tabular numerals. Nothing is uppercase or letter-spaced. Anything a
@@ -120,7 +124,7 @@ the centered 920px column. `body` clips horizontal overflow.
 | ≤ 1000px | The article contents list is hidden |
 | ≤ 1100px | Work lists go from two columns to one; the contact block stacks |
 | ≤ 960px | The Life grid becomes one column; Life stories 2×2 |
-| ≤ 860px | Hero portrait column narrows; hero text drops to `--text-md` |
+| ≤ 860px | Hero portrait column narrows |
 | ≤ 720px | Navigation collapses into a menu panel |
 | ≤ 600px | Everything is one column; the rail collapses (dates above their text, an 88px figure beside an entry's title and venue only, the rest below at full width); stories are 104px-thumbnail rows; the hero puts name and lede beside a 3:4 tinted portrait tile; Life band photos 2×2 |
 | ≤ 380px | Tighter header controls |
@@ -155,13 +159,13 @@ visible `h1` when focus was inside the hidden view.
 
 ### Hero
 
-`h1` at `--text-hero` → lede → secondary text (max 38rem) → button pair → optional status line with
-the accent dot. No eyebrow, no "now" row. On Work the secondary text is two sentences (`heroText`
-in `index.astro`): position, supervisor and topic, then what came before. It stays that short, one
-paragraph of about four lines, so the name, buttons and portrait fit one screen; anything longer
-goes into a section. It names no software projects (thingsvision and Horrorverse live under
-Software). The hero's buttons are 40px tall with `--text-md` labels, a step larger than buttons
-elsewhere; the status line follows them closely. Links inside running text (`.inline-links`) are
+`h1` at `--text-hero` → lede (`--text-xl`) → secondary text (`--text-md`, max 36rem) → button pair
+→ optional status line with the accent dot. No eyebrow, no "now" row. On Work the secondary text is
+two sentences (`heroText` in `index.astro`): position, supervisor and topic, then applied machine
+learning. It stays that short, one paragraph of about five lines, so the name, buttons and portrait
+fit one screen; anything longer goes into a section. It names no software projects (thingsvision
+and Horrorverse live under Software). The hero's buttons are 40px tall with the same `--text-sm`
+labels as every other button; the status line follows them closely. Links inside running text (`.inline-links`) are
 `--ink` at weight 500 in the grey text around them, underlined on hover only, so a linked paper
 title over two lines stays quiet. Work uses the Oxford-shirt portrait, Life the climbing
 portrait; both are transparent 4:5 cut-outs.
@@ -169,7 +173,7 @@ portrait; both are transparent 4:5 cut-outs.
 ### Panels
 
 `.panel` is every homepage section: a `--line-strong` top rule, then `.panel-head` (an `h2` at
-`--text-section`, 600; an optional muted count; an optional right-aligned `.link`), an optional
+`--text-xl`, 600; an optional muted count; an optional right-aligned `.link`), an optional
 `.panel-lede` (`--text-md`, up to 40rem), and the body. The page steps from the name to the section
 heading, the entry title (`--text-lg`) and the text (`--text-sm`). On other pages `.panel` keeps its
 16px heading.
@@ -229,7 +233,8 @@ the keyword list.
 
 Experience opens with `.timeline` across the section: one row per role or degree (label | track) on
 a shared 2014–now axis with year ticks. Its labels sit in the rail, so the bars start where the
-text of the rows below starts. Bars are 38% ink, the current role `--accent-bright`, degrees hatched.
+text of the rows below starts. Labels and ticks are `--text-xs` at every width; on phones every
+other tick is hidden instead of shrinking the type. Bars are 38% ink, the current role `--accent-bright`, degrees hatched.
 
 Below it, `.exp-lists`: *Roles* and *Education* as `.rows` (date in the rail; title and
 organisation beside it), side by side above 1100px. Roles show the PhD and the two roles before
@@ -272,7 +277,7 @@ category as tooltip and alt text. "Books I found okay" stays in a `.disclosure`.
 
 ### Contact and footer
 
-`.contact-strip` closes both views: "Say hi" as a section heading, then the email at `--text-xl`
+`.contact-strip` closes both views: "Say hi" as a section heading, then the email at `--text-lg`
 with a line of context on the left, and the availability status and profile links on the right
 (stacked below 1100px). The footer is a muted row with copyright, location and "Back to
 top".
@@ -288,13 +293,13 @@ Posts with a `link` in their front matter are pieces published elsewhere: they g
 ("On horrorverse.jroth.space") instead of a reading time. The CMS has an optional "External link"
 field for this.
 
-`.page-head--display` (`h1` at `--text-display`, 20px lede), then posts grouped by year: the year sits
-in the 120px meta column, and each post has a 20px title, a secondary description, and a 13px date and
-reading time. Each post is fully clickable; the title turns accent on hover.
+`.page-head` (`h1` at `--text-2xl`, lede at `--text-lg`), then posts grouped by year: the year sits
+in the 120px meta column, and each post has a title at `--text-lg`, a description at `--text-md`,
+and a date and reading time at `--text-xs`. Each post is fully clickable; the title turns accent on hover.
 
 ### Article
 
-- Header (max `--width-wide`): back link → `h1` → 20px description lede → 13px date and reading time
+- Header (max `--width-wide`): back link → `h1` (`--text-2xl`) → description lede (`--text-lg`) → date and reading time (`--text-xs`)
   beside tag `.pills`, closed by a hairline 48px above the text.
 - Posts with three or more `h2`s get a sticky contents list in the right column above 1000px. Prose
   then keeps `--measure` for everything, including images, and the entry for the section in view is

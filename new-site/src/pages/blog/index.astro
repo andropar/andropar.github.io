@@ -6,7 +6,7 @@ const posts = (await getCollection('blog')).filter(post => !post.data.draft && !
 const years = [...new Set(posts.map(post => post.data.date.getFullYear()))];
 ---
 <V2Layout title="Writing — Johannes Roth" description="Notes and essays on research, software, and life.">
-  <header class="page-head page-head--display">
+  <header class="page-head">
     <h1>Writing</h1>
     <p class="page-lede">Things I've learned, built, and been thinking about.</p>
   </header>
