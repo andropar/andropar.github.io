@@ -1,4 +1,4 @@
-// "More" buttons on Selected work tiles open a project's <dialog>. Escape closes it natively; the
+// "More" buttons on Research and Software entries open a project's <dialog>. Escape closes it natively; the
 // close button and a click on the backdrop close it too.
 
 document
