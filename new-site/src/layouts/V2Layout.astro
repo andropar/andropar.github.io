@@ -66,9 +66,9 @@ const isArticle = /^\/blog\/[^/]+\/?$/.test(canonicalPath);
       <nav class="container navigation" aria-label="Main navigation">
         <a class="wordmark" href="/">Johannes Roth</a>
         <div class="nav-links" id="v2-navigation">
-          <a href={`${homeAnchor}#selected-work`} data-work-href={`${homeAnchor}#selected-work`} data-life-href={`${homeAnchor}#life-about`} data-work-label="Projects" data-life-label="About">Projects</a>
-          <a href={`${homeAnchor}#research`} data-work-href={`${homeAnchor}#research`} data-life-href={`${homeAnchor}#life-shelves`} data-work-label="Research" data-life-label="Shelves">Research</a>
-          <a href={`${homeAnchor}#writing`} data-work-href={`${homeAnchor}#writing`} data-life-href={`${homeAnchor}#life-notes`} data-work-label="Writing" data-life-label="Writing" aria-current={onWritingPage ? 'page' : undefined}>Writing</a>
+          <a href={`${homeAnchor}#research`} data-work-href={`${homeAnchor}#research`} data-life-href={`${homeAnchor}#life-about`} data-work-label="Research" data-life-label="About">Research</a>
+          <a href={`${homeAnchor}#selected-work`} data-work-href={`${homeAnchor}#selected-work`} data-life-href={`${homeAnchor}#life-shelves`} data-work-label="Projects" data-life-label="Shelves">Projects</a>
+          <a href="/blog" data-work-href="/blog" data-life-href={`${homeAnchor}#life-notes`} data-work-label="Writing" data-life-label="Writing" aria-current={onWritingPage ? 'page' : undefined}>Writing</a>
           <a href="/cv.pdf">CV</a>
         </div>
         <div class="nav-actions">

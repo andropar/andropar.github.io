@@ -103,14 +103,14 @@ the centered 920px column. `body` clips horizontal overflow.
 - **Hero:** `minmax(0, 1fr) | minmax(14rem, 27rem)` with a 44px gap. The copy is vertically centered;
   the cut-out portrait is bottom-aligned so it stands on the first panel's rule. The hero gets its
   height from spacing between its parts (larger above 860px), never from larger parts.
-- **Work view:** one full-width Selected work band (`.work-band`) with four groups, each under a
-  small `.group-head` (muted label, link on the right): *Projects* (six `.tiles--work` tiles, three
-  across, an 8rem thumbnail beside title, one line and the key numbers, links below), *Publications* (three
-  `.items--cols` papers), then a `.work-pair` of *Open-source tools* (2fr, rows spread so the column
-  ends level) beside *Writing* (1fr, the latest two posts). All four groups share one grid (`--work-gap`, `--work-thumb` on `#selected-work`: three equal
-  columns, one gap, 8rem thumbnails, 6.5rem on phones), so column and text edges line up between groups.
-  Then `.dense--work`, a 12-column grid
-  with Experience & education and Life outside work at full width.
+- **Work view:** under the hero, `.dense--intro` pairs *Research* (1.8fr, running text) with *News*
+  (1fr, dated rows). Then one full-width Selected work band (`.work-band`) with three groups, each
+  under a small `.group-head` (muted label, link on the right): *Projects* (four `.tiles--work` tiles
+  in one row, figure above title, one line and the key numbers, links below), *Publications* (three
+  `.items--cols` papers) and *Open-source tools* (three across). Publications and tools share three
+  equal columns and one gap (`--work-gap`, `--work-thumb` on `#selected-work`: 8rem thumbnails, 6.5rem
+  on phones). Then `.dense--work`, a 12-column grid with Experience & education at full width.
+  Writing is on the Life view only.
 - **Life view:** `.dense--life`, also 12 columns: A bit about me as a four-column photo band, then
   Listening, Horror movie night and Writing as three `.panel--third`s, then On my shelves full width.
 - **Inside full-width sections** content sits in its own columns: papers in three (`.items--cols`),
@@ -120,9 +120,10 @@ the centered 920px column. `body` clips horizontal overflow.
 | Breakpoint | Changes |
 | --- | --- |
 | ≤ 1000px | The article contents list is hidden |
-| ≤ 960px | Both 12-column grids become one column; papers become thumbnail rows; column lists drop to two; Life stories 2×2 |
+| ≤ 1100px | Work tiles two across with the thumbnail beside the text; papers one to a row |
+| ≤ 960px | Research and News stack; both 12-column grids become one column; work tiles one to a row; column lists drop to two; Life stories 2×2 |
 | ≤ 860px | Hero portrait column narrows |
-| ≤ 720px | Navigation collapses into a menu panel; work tiles two across |
+| ≤ 720px | Navigation collapses into a menu panel; tools one to a row |
 | ≤ 600px | Everything is one column; work tiles, papers and stories are 104px-thumbnail rows; the hero puts name and lede beside a 3:4 tinted portrait tile; Life band photos 2×2 |
 | ≤ 380px | Tighter header controls |
 
@@ -133,8 +134,8 @@ the centered 920px column. `body` clips horizontal overflow.
 - Sticky, 52px tall, translucent `--paper` with a blur and a bottom hairline.
 - Left: wordmark "Johannes Roth". Right: nav links (`--secondary`, current page in `--ink`), the view
   switch and the theme toggle.
-- Nav links follow the view: Work shows *Projects, Research, Writing, CV*; Life shows *About,
-  Shelves, Writing, CV*.
+- Nav links follow the view: Work shows *Research, Projects, Writing, CV* (Writing opens the
+  writing index); Life shows *About, Shelves, Writing, CV*.
 - At ≤ 720px the links move into a full-width panel opened by a menu button. Escape and link clicks
   close it.
 
@@ -165,18 +166,26 @@ portrait; both are transparent 4:5 cut-outs.
 `.panel` is every homepage section: a `--line-strong` top rule, then `.panel-head` (16px/600 `h2`, an
 optional muted count, an optional right-aligned `.link`), an optional `.panel-lede`, and the body.
 
+### Research and News
+
+`#research` is a `.panel` with `.research-text`: three short paragraphs at 16px, capped at 40rem,
+saying who Johannes works with, the question, and how the projects follow from it. Projects, papers
+and people are linked in the sentence with plain underlines (no arrows). `#news` is a `.panel` of
+`.entries--news` rows: a short date (`Sep 2026`) beside one sentence, newest first. Both lists live in
+`index.astro` (`research`, `news`).
+
 ### Tiles
 
 `.tile` (Selected work) is a flex column: a 4:3 tinted `.frame` with the graphic → 16px/600 `h3` →
 `.card-text` → 13px `.card-detail` → `.item-links`, pushed to the bottom so links line up across the
 row. The `.card-detail` is one muted line of key numbers (scale, usage, or Johannes's role), taken
 from the project's dialog text, so a reader who never opens a dialog still sees the evidence. Every
-tile has exactly one; there are no other stats or labels, so all six projects look the same,
+tile has exactly one; there are no other stats or labels, so all four projects look the same,
 whoever led them.
 
 ### Writing rows
 
-`.posts` lists the latest posts as `.post` rows: a 5rem 4:3 `.post-thumb` (a mask graphic from the
+`.posts` (Life view) lists the latest posts as `.post` rows: a 5rem 4:3 `.post-thumb` (a mask graphic from the
 post's own data, or a book cover) beside the date, title and description. Thumbnails are mapped by slug
 in `postThumbs` in `index.astro`; a post without one spans the full row.
 
@@ -193,16 +202,18 @@ A tile's `More` button (`.more-button`, `data-dialog="<id>"`) is the tile's `.st
 click anywhere on the tile opens a native `<dialog class="project-dialog">`; the link to the project
 itself stays a separate target beside it. The dialog (`src/scripts/project-dialogs.ts`) shows the project's figure large and still
 explorable, its title and one-line description, then three short sections (*What it is*, *What I
-did*, *What came out of it*) and its links. Escape, the close button and a backdrop click close it;
+did*, *What came out of it*) and its links. A project with `related` entries (LAION-fMRI: re:vision
+and the Conwell replication) gets a second row, `.project-facts--related`, with one titled paragraph
+and link per entry. Escape, the close button and a backdrop click close it;
 the page behind does not scroll. Tiles and dialogs render from the `projects` list in `index.astro`,
 so each project is written once; a tile's `detail` line repeats figures from its dialog text.
 
 ### Items
 
 `.item` (papers) is a thumbnail beside text: venue line (`.venue`: venue in `--ink`, then year and
-note), title, authors, summary and an optional `.award-note`. In `.items--cols` (three across) a 7.5rem thumbnail sits beside venue, title and authors, and the summary runs below both, so neither leaves empty space next to the other. Between 601px and
-1100px, where papers are one to a row, the summary moves beside the thumbnail under the authors and
-is capped at `--measure`, so its lines stay readable.
+note), title, the full author list with Johannes's name in `--ink`, and an optional award badge on
+the thumbnail. Papers have no summary; the Research text says what they found. In `.items--cols`
+they sit three across, and one to a row at ≤ 1100px.
 
 ### List rows
 
@@ -220,7 +231,8 @@ the keyword list.
 The timeline shares `.exp-top` with the degrees it charts (1.5fr | 1fr), each under a group head
 (*Timeline*, *Education*) on one line; the chart's rows spread so it ends level with the degrees. The roles follow at full width:
 the PhD and the two roles before it as one row of three, then a `.disclosure` ("More roles") with the
-older ones (`earlier: true` in `roles`). All of them stay on the timeline.
+older ones (`earlier: true` in `roles`). Each role is a date, a title and an organisation; what the
+role involved is in the CV. All of them stay on the timeline.
 
 
 Experience opens with `.timeline`: one row per role or degree (label | track) on a shared 2014–now
@@ -231,9 +243,10 @@ axis with year ticks. Bars are 38% ink, the current role `--accent-bright`, degr
 `.frame` is the only media container: 8px radius, `--surface` background, `overflow: hidden`.
 
 Tiles and papers use figures drawn from each project's real data instead of photos or logos: hex
-halftone dots of the Horrorverse atlas, the Conwell replication as a forest plot of original against replicated effects, a colour contact sheet of ReLAION photos (the one real-photo
-tile, `relaion-photos.webp`), a LAION-fMRI brain slice with selective regions, the re:vision model
-scores as fine bars, a pooled thingsvision similarity matrix, and per-paper figures. Most are two
+halftone dots of the Horrorverse atlas, a colour contact sheet of ReLAION photos (the one real-photo
+tile, `relaion-photos.webp`), a LAION-fMRI brain slice with selective regions, a pooled thingsvision
+similarity matrix, and per-paper figures. (The re:vision bars and the Conwell forest plot remain in
+`public/v2/graphics/` but have no tile since both projects moved into the LAION-fMRI dialog.) Most are two
 alpha masks in `public/v2/graphics/` (`<name>-ink.png`, `<name>-accent.png`) painted through CSS
 `mask` so they follow theme and palette, each with exactly one accent element.
 `scripts/card_graphics.py` regenerates them from data outside this repo.
