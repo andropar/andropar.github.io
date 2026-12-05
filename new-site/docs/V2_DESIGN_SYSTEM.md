@@ -104,24 +104,25 @@ the centered 920px column. `body` clips horizontal overflow.
   the cut-out portrait is bottom-aligned so it stands on the first panel's rule. The hero gets its
   height from spacing between its parts (larger above 860px), never from larger parts.
 - **Work view:** `.dense--work`, four full-width panels under the hero: *News*, *Research*,
-  *Software* and *Experience & education*. All of them sit on one grid set on `#work`
-  (`--work-gap`, `--work-thumb`): three equal columns, one gap, 8rem thumbnails (6.5rem on phones),
-  so column and text edges line up from the first news item to the last role. Writing is linked
-  from the navigation and listed on the Life side only.
+  *Software* and *Experience & education*. Every list in them has the same anatomy, set on `#work`:
+  a rail on the left (`--rail`, 10.5rem: a date, a figure or a label), one gap (`--rail-gap`) and
+  the text beside it. The text of every row therefore starts on the same line down the page, from
+  the first news item to the timeline's bars and the last degree. Above 1100px the lists run two
+  such columns side by side (`--work-gap` between them); below, one. Writing is linked from the
+  navigation and listed on the Life side only.
 - **Life view:** `.dense--life`, also 12 columns: A bit about me as a four-column photo band, then
   Listening, Horror movie night and Writing as three `.panel--third`s, then On my shelves full width.
-- **Inside full-width sections** content sits in those three columns: news, research and software
-  entries and roles three across (`.entries--thirds`, `.items--cols`), the timeline across two
-  with the degrees in the third.
+- **Section rhythm:** `--section-gap` (52–72px) between homepage sections, 16px from a section's
+  rule to its heading, 18px from the heading to the content.
 
 | Breakpoint | Changes |
 | --- | --- |
 | ≤ 1000px | The article contents list is hidden |
-| ≤ 1100px | Research and software entries go one to a row, thumbnail beside all of the text |
-| ≤ 960px | The Life grid becomes one column; the timeline and degrees stack; column lists drop to two; Life stories 2×2 |
-| ≤ 860px | Hero portrait column narrows |
+| ≤ 1100px | Work lists go from two columns to one; the contact block stacks |
+| ≤ 960px | The Life grid becomes one column; Life stories 2×2 |
+| ≤ 860px | Hero portrait column narrows; hero text drops to `--text-md` |
 | ≤ 720px | Navigation collapses into a menu panel |
-| ≤ 600px | Everything is one column; entries and stories are 104px-thumbnail rows; the hero puts name and lede beside a 3:4 tinted portrait tile; Life band photos 2×2 |
+| ≤ 600px | Everything is one column; the rail collapses (dates above their text, an 88px figure beside an entry's title and venue only, the rest below at full width); stories are 104px-thumbnail rows; the hero puts name and lede beside a 3:4 tinted portrait tile; Life band photos 2×2 |
 | ≤ 380px | Tighter header controls |
 
 ## Components
@@ -159,18 +160,25 @@ the accent dot. No eyebrow, no "now" row. On Work the secondary text is two sent
 in `index.astro`): position, supervisor and topic, then what came before. It stays that short, one
 paragraph of about four lines, so the name, buttons and portrait fit one screen; anything longer
 goes into a section. It names no software projects (thingsvision and Horrorverse live under
-Software). Links inside running text (`.inline-links`) are ink on a `--line-strong` underline. Work uses the Oxford-shirt portrait, Life the climbing
+Software). The hero's buttons are 40px tall with `--text-md` labels, a step larger than buttons
+elsewhere; the status line follows them closely. Links inside running text (`.inline-links`) are
+`--ink` at weight 500 in the grey text around them, underlined on hover only, so a linked paper
+title over two lines stays quiet. Work uses the Oxford-shirt portrait, Life the climbing
 portrait; both are transparent 4:5 cut-outs.
 
 ### Panels
 
-`.panel` is every homepage section: a `--line-strong` top rule, then `.panel-head` (16px/600 `h2`, an
-optional muted count, an optional right-aligned `.link`), an optional `.panel-lede`, and the body.
+`.panel` is every homepage section: a `--line-strong` top rule, then `.panel-head` (an `h2` at
+`--text-section`, 600; an optional muted count; an optional right-aligned `.link`), an optional
+`.panel-lede` (`--text-md`, up to 40rem), and the body. The page steps from the name to the section
+heading, the entry title (`--text-lg`) and the text (`--text-sm`). On other pages `.panel` keeps its
+16px heading.
 
 ### News
 
-`.entries--cols.entries--thirds`: six dated one-liners, newest first, the date above the sentence
-(`news` in `index.astro`). Each links the paper, project or talk it names.
+`.rows.rows--news`: six dated one-liners, newest first, the date in the rail and the sentence beside
+it (`news` in `index.astro`). Each links the paper, project or talk it names. In two columns the
+list reads down the first column, then down the second.
 
 ### Writing rows
 
@@ -180,12 +188,12 @@ in `postThumbs` in `index.astro`; a post without one spans the full row.
 
 ### Project dialogs
 
-An entry with `facts` gets a `More` button (`.more-button`, `data-dialog="project-<id>"`) in its
-links row; it opens a native `<dialog class="project-dialog">`. The dialog
-(`src/scripts/project-dialogs.ts`) shows the entry's figure large and still explorable, its title,
-then three short sections (*What it is*, *What I did*, *What came out of it*), optional
+An entry with `facts` gets a `Details` chip (`data-dialog="project-<id>"`) in its actions row; it
+opens a native `<dialog class="project-dialog">`. The dialog
+(`src/scripts/project-dialogs.ts`) shows the entry's figure large and still explorable, its title
+and venue line, then three short sections (*What it is*, *What I did*, *What came out of it*), optional
 `.project-related` blocks for work built on it (the Conwell replication under re:vision) and its
-links. Escape, the close button and a backdrop click close it; the page behind does not scroll.
+links as buttons (`.dialog-actions`, the first one primary). Escape, the close button and a backdrop click close it; the page behind does not scroll.
 Entries and dialogs render from the same `research` and `software` lists, so each is written once.
 
 ### Items
@@ -193,22 +201,23 @@ Entries and dialogs render from the same `research` and `software` lists, so eac
 Research opens with a `.panel-lede`: one sentence on the approach (`researchLede`).
 
 `.item` is the one entry used for everything in Research and Software: papers, datasets,
-initiatives, apps and libraries. An 8rem 4:3 thumbnail sits beside the `.venue` line (venue or kind
-in `--ink`, then the year), the title (the entry's `.stretched` link) and one `.card-detail` line of
-key facts (role, scale or usage). Below both, at full width: the people (`.item-people`, own name in
-600), a one- or two-sentence summary and the `.item-links` row. In `.items--cols` (three across)
-every entry spans four rows of a subgrid, so heads, people, summaries and links line up across a
-row; an entry without people leaves that row empty. Research runs newest first. Between 601px and
-1100px, where entries are one to a row, everything moves beside the thumbnail and is capped at
-`--measure`. An award is a small trophy (`.award-badge`) in the thumbnail's corner.
+initiatives, apps and libraries. The 4:3 figure sits in the rail. Beside it (`.item-body`): the
+title at `--text-lg` (the entry's `.stretched` link), one `.venue` line (venue or kind in `--ink`,
+then year and key facts such as role, scale or usage, then an `.award` with a small trophy in the
+accent), the people (`.item-people`, own name in `--ink`), a one- or two-sentence summary, and the
+actions as chips. Research lists the papers first, then the datasets and the initiative.
 
-Smaller tools do not get entries: one sentence under the Software entries (`.panel-note`) names
-them.
+`.chip` is a small pill (26px, 32px on phones) for an entry's actions: `Details` for its dialog and
+any link besides the title's. The title already carries the main link, so that one is not repeated.
+
+Smaller tools do not get entries: they take the cell after the last Software entry (`.item--tools`),
+their label in the rail and one line each beside it (`tools` in `index.astro`).
 
 ### List rows
 
 `.entry`: `.entry-meta` (date) in the 96px meta column beside `.entry-title` and `.entry-text`,
-separated by hairlines. In `.entries--cols` the date sits above the title and rows have no rules.
+separated by hairlines. On the homepage `.rows` puts the date in the rail instead and drops the
+rules (News, roles, degrees). `.list-label` is the quiet 13px label above a list inside a section.
 
 ### No skills list
 
@@ -218,15 +227,15 @@ the keyword list.
 
 ### Timeline
 
-The timeline shares `.exp-top` with the degrees it charts (two of the three columns | one), each under a group head
-(*Timeline*, *Education*) on one line; the chart's rows spread so it ends level with the degrees. The roles follow at full width:
-the PhD and the two roles before it as one row of three, then a `.disclosure` ("More roles") with the
-older ones (`earlier: true` in `roles`). All of them stay on the timeline. Roles and degrees are
-date, title and organisation only; the full CV carries the descriptions.
+Experience opens with `.timeline` across the section: one row per role or degree (label | track) on
+a shared 2014–now axis with year ticks. Its labels sit in the rail, so the bars start where the
+text of the rows below starts. Bars are 38% ink, the current role `--accent-bright`, degrees hatched.
 
-
-Experience opens with `.timeline`: one row per role or degree (label | track) on a shared 2014–now
-axis with year ticks. Bars are 38% ink, the current role `--accent-bright`, degrees hatched.
+Below it, `.exp-lists`: *Roles* and *Education* as `.rows` (date in the rail; title and
+organisation beside it), side by side above 1100px. Roles show the PhD and the two roles before
+it; a `.toggle` on the text column ("More roles") opens the older ones (`earlier: true` in `roles`).
+All of them stay on the timeline. Roles and degrees are date, title and organisation only; the
+full CV carries the descriptions.
 
 ### Frames and data graphics
 
@@ -263,8 +272,9 @@ category as tooltip and alt text. "Books I found okay" stays in a `.disclosure`.
 
 ### Contact and footer
 
-`.contact-strip` closes both views: "Say hi", then one row with the email, a line of context, the
-availability status and profile links. The footer is a muted row with copyright, location and "Back to
+`.contact-strip` closes both views: "Say hi" as a section heading, then the email at `--text-xl`
+with a line of context on the left, and the availability status and profile links on the right
+(stacked below 1100px). The footer is a muted row with copyright, location and "Back to
 top".
 
 ### Writing index

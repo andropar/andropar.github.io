@@ -330,7 +330,7 @@ h1:focus { outline: none; }
   grid-template-columns: minmax(0, 1fr) minmax(14rem, 27rem);
   align-items: end;
   gap: var(--space-8);
-  padding-top: clamp(4rem, 8vw, 8.5rem);
+  padding-top: clamp(3.5rem, 7vw, 7rem);
 }
 .hero-body { align-self: center; min-height: var(--hero-body-height, 0px); padding-bottom: clamp(var(--space-7), 5vw, 5rem); }
 .hero-measure { position: absolute; visibility: hidden; pointer-events: none; }
@@ -338,10 +338,13 @@ h1:focus { outline: none; }
 .hero h1 { margin-bottom: var(--space-5); font-size: var(--text-hero); font-weight: 600; line-height: 0.95; letter-spacing: -0.045em; }
 .hero-lede { font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem); line-height: 1.25; letter-spacing: -0.02em; }
 .hero-text { max-width: 38rem; margin-top: var(--space-4); color: var(--secondary); font-size: var(--text-lg); line-height: 1.55; }
-/* Links inside running text: ink on a quiet underline. */
-.inline-links a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: color var(--duration), text-decoration-color var(--duration); }
+/* Links inside running text: ink at medium weight in the grey text around them; the underline
+   comes on hover, so a linked paper title over two lines stays quiet. */
+.inline-links a { color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: color var(--duration), text-decoration-color var(--duration); }
 .inline-links a:hover { color: var(--accent); text-decoration-color: currentColor; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-5); }
+.hero-actions .button { min-height: 40px; padding-inline: 18px; font-size: var(--text-md); }
+.hero .status { color: var(--secondary); font-size: var(--text-sm); }
 /* The dot sits on the first line's centre, so a status that wraps keeps it beside its first words. */
 .status { display: flex; align-items: flex-start; gap: var(--space-2); margin-top: var(--space-4); }
 .status::before { content: ''; flex: none; width: 6px; height: 6px; margin-top: calc(0.75em - 3px); border-radius: 50%; background: var(--accent); }
@@ -351,9 +354,9 @@ h1:focus { outline: none; }
 @media (min-width: 861px) {
   .hero h1 { margin-bottom: var(--space-7); }
   .hero-text { margin-top: var(--space-6); }
-  .hero-actions { margin-top: 3rem; }
-  .hero .status { margin-top: var(--space-8); }
-  .hero-body { padding-bottom: clamp(5rem, 8vw, 8rem); }
+  .hero-actions { margin-top: 2.5rem; }
+  .hero .status { margin-top: var(--space-6); }
+  .hero-body { padding-bottom: clamp(4.5rem, 6.5vw, 6.5rem); }
 }
 
 /* ---------- Cards ---------- */
@@ -455,58 +458,60 @@ summary::-webkit-details-marker { display: none; }
 .contact-links { margin-top: var(--space-4); }
 
 /* ---------- Dense homepage ---------- */
-/* Work runs as full-width sections under the hero: News, Research, Software, Experience. All of
-   them sit on one grid of three equal columns with one gap and one thumbnail width, so column and
-   text edges line up from the first news item to the last role. */
-#work { --work-gap: var(--space-7); --work-thumb: 8rem; --work-thumb-gap: var(--space-4); }
-.dense.dense--work { grid-template-columns: minmax(0, 1fr); gap: clamp(4rem, 7vw, 6.5rem); padding-top: var(--space-6); }
-.group-head { display: flex; align-items: baseline; gap: var(--space-2); margin-bottom: var(--space-4); padding-bottom: var(--space-2); border-bottom: 1px solid var(--line); }
-.group-head h3 { color: var(--muted); font-size: var(--text-sm); font-weight: 500; letter-spacing: 0; }
-.group-head .link { margin-left: auto; font-size: var(--text-xs); }
+/* Work runs as full-width sections under the hero: News, Research, Software, Experience. Every list
+   in them has the same anatomy, a rail on the left (a date, a figure or a label) and the text beside
+   it, with one rail width and one gap, so the text of every row starts on the same line down the
+   page. On wide screens the lists run two such columns side by side. */
+#work { --work-gap: clamp(var(--space-7), 4.5vw, 4rem); --rail: 10.5rem; --rail-gap: var(--space-5); }
+.dense.dense--work { grid-template-columns: minmax(0, 1fr); gap: var(--section-gap); padding-top: var(--space-6); }
+/* A quiet label above a list inside a section. */
+.list-label, .items--cols .item .list-label { margin: 0; color: var(--muted); font-size: var(--text-xs); font-weight: 500; line-height: 1.5; letter-spacing: 0; }
 
 /* Life: the stories as a full-width band, then music, movies and writing in thirds, then the shelves. */
-.dense.dense--life { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(4rem, 7vw, 6.5rem) clamp(var(--space-7), 4vw, 4rem); padding-top: var(--space-6); }
+.dense.dense--life { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--section-gap) clamp(var(--space-7), 4vw, 4rem); padding-top: var(--space-6); }
 .dense--life > * { grid-column: 1 / -1; }
 .dense--life > .panel--third { grid-column: span 4; }
-.dense--life > .panel { gap: var(--space-5); }
 .stories.stories--band { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); }
 .stories.stories--band .item { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
 .stories.stories--band .story-media { aspect-ratio: 4 / 3; }
-.dense--work > .panel { gap: var(--space-5); }
 
-/* Research and Software entries share one grid, three to a row. Each entry spans four rows of a
-   subgrid: the thumbnail beside its kind, title and key facts, then the people, the summary and the
-   links. Rows line up across a row of entries; an entry without people leaves that row empty. */
-.items.items--cols { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: auto; gap: 0 var(--work-gap, var(--space-6)); }
-.items--cols .item { grid-row: span 4; grid-template-rows: subgrid; grid-template-columns: var(--work-thumb, 7.5rem) minmax(0, 1fr); gap: 0 var(--work-thumb-gap, var(--space-4)); align-items: start; }
-.items--cols .item:nth-child(n+4) { margin-top: var(--space-7); }
-.items--cols .item-media { grid-row: 1; grid-column: 1; aspect-ratio: 4 / 3; }
-.items--cols .item-head { grid-row: 1; grid-column: 2; }
-.items--cols .item > :is(.item-people, .card-text, .item-links) { grid-column: 1 / -1; margin: var(--space-3) 0 0; }
-.items--cols .item-people { grid-row: 2; }
-.items--cols .item > .card-text { grid-row: 3; }
-.items--cols .item > .item-people + .card-text { margin-top: var(--space-2); }
-.items--cols .item > .item-links { grid-row: 4; }
-.items--cols .item .venue { margin-bottom: var(--space-1); }
-.items--cols .item :is(h3, h4) { margin-bottom: 0; }
-.item-people b { color: var(--secondary); font-weight: 600; }
+/* Research and Software entries: the figure in the rail; beside it the title, one line with the
+   venue or kind and its facts, the people, the summary and the actions. */
+.items.items--cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-7) var(--work-gap); }
+.items--cols .item { grid-template-columns: var(--rail) minmax(0, 1fr); gap: 0 var(--rail-gap); }
+/* The figure drops a few pixels, so its top edge meets the capitals of the title beside it. */
+.items--cols .item-media { aspect-ratio: 4 / 3; margin-top: 3px; }
+.item-body { min-width: 0; }
+.items--cols .item h3 { margin-bottom: 3px; font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.014em; }
+.items--cols .venue { display: flex; flex-wrap: wrap; column-gap: 0.95em; margin: 0; overflow: hidden; line-height: 1.5; }
+.item-people { margin-top: var(--space-2); color: var(--muted); font-size: var(--text-xs); line-height: 1.5; }
+.item-people b { color: var(--ink); font-weight: 500; }
+.items--cols .card-text { margin-top: var(--space-2); line-height: 1.55; }
+.items--cols .item-links { gap: var(--space-2); margin-top: var(--space-3); }
 .item-media--photos { display: grid; place-items: center; padding: var(--space-3); }
 .item-media--photos img { width: 100%; height: 100%; object-fit: contain; }
-/* A sentence under a section's entries, for what does not get an entry of its own. */
-.panel-note { max-width: var(--measure); margin-top: var(--space-2); color: var(--secondary); font-size: var(--text-sm); }
-/* An award is a small trophy in the thumbnail's corner; its name shows on hover or focus. */
-.award-badge { position: relative; z-index: 2; grid-row: 1; grid-column: 1; align-self: start; justify-self: end; display: grid; place-items: center; width: 22px; height: 22px; margin: 5px; border-radius: 50%; background: var(--raised); color: var(--accent); box-shadow: 0 0 0 1px var(--line); cursor: default; }
-.award-badge::after { content: attr(data-tip); position: absolute; right: 0; bottom: calc(100% + 6px); padding: 5px 9px; border-radius: var(--radius-sm); background: var(--ink); color: var(--on-ink); font-size: var(--text-xs); line-height: 1.4; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity var(--duration); }
-.award-badge:is(:hover, :focus-visible)::after { opacity: 1; }
+/* An award sits in the venue line with a small trophy. */
+.award { position: relative; display: inline-flex; align-items: center; gap: 4px; color: var(--accent); font-weight: 500; white-space: nowrap; }
+.award::before { content: '\00b7'; position: absolute; left: -0.6em; color: var(--muted); font-weight: 400; }
+.award svg { flex: none; }
+/* Chips: an entry's actions (its details dialog, a second link). They sit above the entry's
+   stretched title link. */
+.chip { position: relative; z-index: 2; display: inline-flex; align-items: center; min-height: 26px; padding: 0 11px; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); background: transparent; color: var(--ink); font: inherit; font-size: var(--text-xs); font-weight: 500; line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer; transition: color var(--duration), background-color var(--duration), border-color var(--duration); }
+.chip[href^='http']::after { content: '\2197'; content: '\2197' / ''; margin-left: 0.35em; color: var(--muted); font-weight: 400; }
+@media (hover: hover) { .chip:hover { border-color: var(--muted); background: var(--surface); } }
+/* Smaller tools take the cell after the last software entry: their label in the rail, then a name
+   and one line each. */
+.items--cols .item--tools { align-items: baseline; }
+.tool-list { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; color: var(--secondary); font-size: var(--text-sm); }
+.tool-list a { margin-right: 0.4em; }
 
-/* Entries laid out across columns: date above title, no rules between neighbours. */
-.entries--cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5) var(--space-6); }
-.entries--thirds { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--work-gap, var(--space-6)); }
-.entries.entries--stack { grid-template-columns: minmax(0, 1fr); }
-.panel .entries--cols > .entry { display: block; padding: 0; border: 0; }
-.entries--cols .entry-meta { display: block; margin-bottom: 2px; }
-.entries--cols .entry-text { max-width: none; }
-:is(.items, .timeline) + .entries--cols { margin-top: var(--space-2); padding-top: var(--space-5); border-top: 1px solid var(--line); }
+/* Rows: a date in the rail and the text beside it, for News, roles and degrees. */
+.rows { display: grid; gap: var(--space-3) var(--work-gap); }
+.panel .rows > .entry { grid-template-columns: var(--rail, var(--meta-col)) minmax(0, 1fr); gap: 2px var(--rail-gap, var(--space-5)); padding: 0; border: 0; }
+.rows .entry-text { max-width: none; margin-top: 0; line-height: 1.55; }
+.rows .entry-title + .entry-text { margin-top: 1px; }
+/* News reads down the first column, then down the second. */
+.rows--news { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--news-rows, 3), auto); grid-auto-flow: column; }
 
 /* Two column stacks of panels. Space goes between panels; inside a panel, rows sit tight. */
 .dense { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: var(--space-8) clamp(var(--space-7), 5vw, 6rem); align-items: start; padding-block: var(--space-6) clamp(4rem, 8vw, 7rem); }
@@ -516,6 +521,14 @@ summary::-webkit-details-marker { display: none; }
 .panel-head .count { color: var(--muted); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
 .panel-head .link { margin-left: auto; font-size: var(--text-xs); }
 .panel-lede { max-width: var(--measure); margin-top: calc(-1 * var(--space-2)); color: var(--secondary); font-size: var(--text-sm); }
+/* On the homepage a section opens with a real heading: the page steps from the name to the
+   section, the entry title and the text. */
+:is(.dense, .contact-strip) { --section-gap: clamp(3.25rem, 5vw, 4.5rem); }
+.dense .panel, .contact-strip { gap: var(--space-5); padding-top: var(--space-4); }
+:is(.dense, .contact-strip) .panel-head { margin-bottom: 0; }
+:is(.dense, .contact-strip) .panel-head h2 { font-size: var(--text-section); line-height: 1.15; letter-spacing: -0.02em; }
+:is(.dense, .contact-strip) .panel-head :is(.link, .count) { font-size: var(--text-sm); }
+.dense .panel-lede { max-width: 40rem; margin-top: calc(-1 * var(--space-2)); font-size: var(--text-md); line-height: 1.55; }
 
 /* Items: a small graphic beside dense text. */
 .items { display: grid; gap: var(--space-5); }
@@ -550,23 +563,19 @@ summary::-webkit-details-marker { display: none; }
 .venue { margin-bottom: 2px; color: var(--muted); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
 .venue b { color: var(--ink); font-weight: 600; }
 
-/* The timeline takes two of the three columns and shares its row with the degrees it also charts;
-   the roles run across all three below. */
-.exp-top { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--work-gap); }
-.exp-chart { grid-column: span 2; }
-/* Timeline and Education start on one heading line; the chart's rows spread so it ends level
-   with the degrees beside it. */
-.exp-chart { display: flex; flex-direction: column; }
-.exp-top .timeline { flex: 1; display: flex; flex-direction: column; margin-bottom: 0; }
-.exp-top .tl-rows { flex: 1; align-content: space-between; }
-.exp-roles-head { margin: clamp(2rem, 3vw, 2.75rem) 0 0; }
-/* Older roles stay on the timeline; the list opens from a disclosure under the recent ones. */
-.exp-earlier .entries { padding-bottom: var(--space-5); }
+/* Experience: the timeline across the section, then roles and degrees as dated rows. */
+.exp-lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--work-gap); }
+.exp-lists > div { display: grid; align-content: start; gap: var(--space-3); }
+/* Older roles stay on the timeline; their rows open from a disclosure under the recent ones. */
+.exp-earlier { margin-top: 0; }
+.exp-earlier > summary { margin-left: calc(var(--rail) + var(--rail-gap)); font-weight: 500; }
+.exp-earlier[open] > summary { margin-bottom: var(--space-3); }
 
-/* CV timeline: one bar per role or degree on a shared 2014–now axis. */
-.timeline { display: grid; gap: var(--space-2); margin-bottom: var(--space-3); }
-.tl-rows { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
-.tl-row, .tl-axis { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); align-items: center; gap: var(--space-4); }
+/* CV timeline: one bar per role or degree on a shared 2014–now axis. Its labels sit in the rail,
+   so the bars start where the text of the rows below starts. */
+.timeline { display: grid; gap: var(--space-2); }
+.tl-rows { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.tl-row, .tl-axis { display: grid; grid-template-columns: var(--rail, 9.5rem) minmax(0, 1fr); align-items: center; gap: var(--rail-gap, var(--space-4)); }
 .tl-label { overflow: hidden; color: var(--secondary); font-size: var(--text-xs); line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
 .tl-track { position: relative; height: 10px; }
 .tl-track::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--line); }
@@ -581,7 +590,6 @@ summary::-webkit-details-marker { display: none; }
 /* Entries inside a panel start right under its rule. */
 .panel .entry:first-child { padding-top: 0; border-top: 0; }
 .panel .entry { padding-block: var(--space-3); }
-.entry-org { color: var(--ink); }
 
 /* Writing: a small thumbnail beside date, title and description. */
 .posts { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
@@ -604,15 +612,22 @@ summary::-webkit-details-marker { display: none; }
 .panel .shelf-media { margin-top: 0; }
 .panel .cover-row:last-child { border-bottom: 0; }
 
-.contact-strip { display: grid; gap: var(--space-3); padding-block: var(--space-3) clamp(3rem, 6vw, 5rem); border-top: 1px solid var(--line-strong); }
-.contact-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-6); }
-.contact-row .contact-email { font-size: var(--text-lg); }
+/* Contact: the address and a line about it on the left, availability and profiles on the right. */
+.contact-strip { display: grid; padding-bottom: clamp(3rem, 6vw, 5rem); border-top: 1px solid var(--line-strong); }
+.contact-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--space-5) var(--work-gap, var(--space-7)); }
+.contact-row .contact-email { font-size: var(--text-xl); letter-spacing: -0.016em; text-decoration-color: transparent; }
+.contact-text { margin-top: var(--space-1); color: var(--secondary); font-size: var(--text-sm); }
+.contact-side { display: grid; gap: var(--space-3); padding-top: 0.35rem; }
 .contact-row .status { margin-top: 0; }
 .contact-row .contact-links { margin-top: 0; }
 
+/* One column of rows below 1100px. */
 @media (max-width: 1100px) {
-  .items.items--cols { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
-  .items--cols .item:nth-child(n+2) { margin-top: var(--space-6); }
+  .items.items--cols { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-6); }
+  .rows--news { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
+  .exp-lists { grid-template-columns: minmax(0, 1fr); }
+  .contact-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .contact-side { padding-top: 0; }
 }
 @media (max-width: 960px) {
   .dense { grid-template-columns: minmax(0, 1fr); }
@@ -620,31 +635,28 @@ summary::-webkit-details-marker { display: none; }
   .dense.dense--life { grid-template-columns: minmax(0, 1fr); }
   .dense--life > .panel--third { grid-column: 1 / -1; }
   .stories.stories--band { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-5); }
-  .exp-top { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-7); }
-  .exp-chart { grid-column: auto; }
-  .exp-top .tl-rows { align-content: start; }
-  .items--cols .item { grid-template-columns: 10.5rem minmax(0, 1fr); column-gap: var(--space-5); }
-  .entries--cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-/* One entry per row (tablets, small laptops): the summary and links sit beside the thumbnail under
-   the title and keep the reading measure, instead of running the full page width below it. */
-@media (min-width: 601px) and (max-width: 1100px) {
-  .items--cols .item-media { grid-row: 1 / 5; }
-  .items--cols .item > :is(.item-people, .card-text, .item-links) { grid-column: 2; max-width: var(--measure); margin-top: var(--space-2); }
 }
 @media (max-width: 600px) {
-  .entries--cols { grid-template-columns: minmax(0, 1fr); }
   .tl-row, .tl-axis { grid-template-columns: 7rem minmax(0, 1fr); gap: var(--space-3); }
   /* The chart keeps smaller labels on phones, so the longest role name and all seven year ticks fit. */
   .tl-label { font-size: 0.75rem; }
   .tl-ticks { font-size: 0.6875rem; }
   .item, .stories .item, .stories.stories--band .item { grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--space-4); }
-  .items--cols .item { grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: var(--space-4); }
-  #work { --work-thumb: 6.5rem; }
+  /* Phones: the figure sits beside the title and venue only; the rest of the entry runs the full
+     width below. Dates sit above their text. */
+  .items--cols .item { grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0 var(--space-4); }
+  .items--cols .item-body { display: contents; }
+  .items--cols .item-body > :not(.item-head) { grid-column: 1 / -1; }
+  .items--cols .item-people { margin-top: var(--space-3); }
+  .items--cols .item h3 { font-size: var(--text-md); }
+  .items--cols .item--tools { row-gap: var(--space-2); }
+  .items--cols .item--tools > * { grid-column: 1 / -1; }
+  .panel .rows > .entry { grid-template-columns: minmax(0, 1fr); }
+  .exp-earlier > summary { margin-left: 0; }
+  .chip { min-height: 32px; padding-inline: 14px; }
   .post { grid-template-columns: 6.5rem minmax(0, 1fr); }
   .stories, .stories.stories--band { grid-template-columns: minmax(0, 1fr); }
   .stories.stories--band .story-media { aspect-ratio: 4 / 5; }
-  .contact-row { flex-direction: column; gap: var(--space-2); }
 }
 
 /* ---------- Life view ---------- */
@@ -808,9 +820,8 @@ summary::-webkit-details-marker { display: none; }
 .image-viewer img { max-width: 100%; max-height: calc(94vh - 6rem); margin-inline: auto; object-fit: contain; }
 .image-viewer-close { position: absolute; top: var(--space-2); right: var(--space-2); }
 
-/* Project dialogs: an entry's "More" opens a large, explorable figure and three short sections.
-   The entry's title stays its stretched link; "More" sits above that as its own target. */
-.more-button { padding: 0; border: 0; background: none; font: inherit; font-size: var(--text-xs); cursor: pointer; }
+/* Project dialogs: an entry's "Details" chip opens a large, explorable figure and three short
+   sections. The entry's title stays its stretched link; the chip sits above that as its own target. */
 .project-dialog {
   width: min(100% - 2 * var(--gutter), 60rem);
   max-height: min(92vh, 56rem);
@@ -842,7 +853,9 @@ html:has(.project-dialog[open]) { overflow: hidden; }
 .project-related > h3 { font-size: var(--text-md); font-weight: 600; letter-spacing: -0.01em; }
 .project-related .project-facts { margin-top: 0; padding-top: 0; border-top: 0; }
 .project-related .item-links { margin-top: 0; }
-.project-dialog-body > .item-links { padding-top: var(--space-4); border-top: 1px solid var(--line); }
+.project-dialog-head { display: grid; gap: var(--space-1); }
+.dialog-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); padding-top: var(--space-5); border-top: 1px solid var(--line); }
+.dialog-actions .button[href^='http']::after { content: '\2197'; content: '\2197' / ''; margin-left: 0.4em; opacity: 0.6; font-weight: 400; }
 @media (max-width: 720px) {
   .project-facts { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
   .project-dialog-body { padding: var(--space-5); }
@@ -877,6 +890,7 @@ html:has(.project-dialog[open]) { overflow: hidden; }
   .navigation { gap: var(--space-5); }
   .nav-links { gap: var(--space-4); }
   .hero { grid-template-columns: minmax(0, 1fr) minmax(10rem, 15rem); gap: var(--space-7); }
+  .hero-text { font-size: var(--text-md); line-height: 1.6; }
 }
 
 @media (max-width: 720px) {

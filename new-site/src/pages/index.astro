@@ -47,10 +47,12 @@ const news = [
   { date: 'Aug 2025', text: 'I gave a talk on <a href="https://openreview.net/forum?id=T9k6KkZoca" target="_blank" rel="noopener">How to sample the world for understanding the visual system</a> at CCN 2025 in Amsterdam.' },
   { date: 'Apr 2025', text: 'Our paper <a href="https://doi.org/10.1038/s44271-025-00236-3" target="_blank" rel="noopener">Ten principles for reliable, efficient, and adaptable coding</a> was published in Communications Psychology.' },
 ];
-// Research and Software share one entry: a figure beside the venue or kind, the title and a line of
-// key facts, then the people, one or two sentences and links. An entry with `facts` also gets a "More"
-// dialog; `related` there lists work built on it, with the same three facts. `media` is a mask graphic (with optional hover or
-// scrub data) or the ReLAION photo sheet. Research runs newest first.
+// Research and Software share one entry: a figure on the left; beside it the title, one line with
+// the venue or kind and its key facts, the people, a short summary and the actions. The title links
+// to `href`; the first of `links` repeats that target for the dialog, so the entry shows only the
+// rest. An entry with `facts` also gets a "Details" dialog; `related` there lists work built on it,
+// with the same three facts. `media` is a mask graphic (with optional hover or scrub data) or the
+// ReLAION photo sheet. Research lists the papers first, then the datasets and the initiative.
 const research = [
   {
     id: 'universal',
@@ -65,6 +67,31 @@ const research = [
     links: [{ label: 'arXiv', href: 'https://arxiv.org/abs/2605.13675' }],
   },
   {
+    id: 'sampling',
+    label: 'CCN',
+    year: '2025',
+    detail: 'Oral presentation',
+    title: 'How to sample the world for understanding the visual system',
+    href: 'https://openreview.net/forum?id=T9k6KkZoca',
+    people: '<b>Johannes Roth</b>, Martin N. Hebart',
+    summary: 'How does the choice of images affect what we can learn about the visual brain? We compared image-sampling strategies using simulations and fMRI data to study dataset coverage and model generalization.',
+    media: { graphic: 'paper-sampling', label: 'Clusters of natural photographs in a t-SNE map, with the clusters that THINGS and NSD barely cover highlighted' },
+    links: [{ label: 'Paper', href: 'https://openreview.net/forum?id=T9k6KkZoca' }, { label: 'Code', href: 'https://github.com/andropar/how-to-sample' }],
+  },
+  {
+    id: 'coding',
+    label: 'Communications Psychology',
+    year: '2025',
+    detail: 'Shared first author',
+    award: 'CMBB Replication Award',
+    title: 'Ten principles for reliable, efficient, and adaptable coding in psychology and cognitive neuroscience',
+    href: 'https://doi.org/10.1038/s44271-025-00236-3',
+    people: '<b>Johannes Roth*</b>, Yunyan Duan*, Florian P. Mahner, Philipp Kaniuth, Thomas S. A. Wallis, Martin N. Hebart',
+    summary: 'A practical guide to research software, covering project organization, testing, documentation, version control, and collaboration.',
+    media: { graphic: 'paper-coding', label: 'Every commit to the LAION-fMRI package in order, lines added above the axis and deleted below, with commits that touched the tests highlighted' },
+    links: [{ label: 'Paper', href: 'https://doi.org/10.1038/s44271-025-00236-3' }],
+  },
+  {
     id: 'laion-fmri',
     label: 'Dataset',
     year: '2026',
@@ -72,7 +99,7 @@ const research = [
     title: 'LAION-fMRI',
     href: 'https://laion-fmri.hebartlab.com/',
     people: 'Josefine Zerbe, <b>Johannes Roth</b>, Robert Satzger, Peer Herholz, Luca Kämmer, Vinzent Jakob, Tomas Knapen, Martin N. Hebart',
-    summary: 'A deeply sampled fMRI dataset of natural images. It is built to cover far more of the visual world than earlier datasets: 2.5× the effective dimensionality of NSD and THINGS.',
+    summary: 'A deeply sampled fMRI dataset of natural images.',
     media: { graphic: 'laion', attrs: { 'data-scrub': 'laion-sprite', 'data-frames': '16' }, label: 'A sagittal brain slice drawn as contour lines, with face- and scene-selective cortex filled in' },
     links: [{ label: 'Explore project', href: 'https://laion-fmri.hebartlab.com/' }, { label: 'Brain explorer', href: 'https://laion-fmri.hebartlab.com/brain/' }],
     facts: {
@@ -89,7 +116,7 @@ const research = [
     title: 're:vision',
     href: 'https://re-vision-initiative.org/',
     people: 'Luca Kämmer, Josefine Zerbe, <b>Johannes Roth</b>, Alessandro Gifford, Peer Herholz, Martin N. Hebart',
-    summary: 'A community challenge testing whether findings in visual neuroscience replicate on LAION-fMRI. Every valid replication goes into a consortium paper, whatever the result.',
+    summary: 'A community challenge testing whether findings in visual neuroscience replicate on LAION-fMRI.',
     media: { graphic: 'revision', attrs: { 'data-hover': 'revision' }, label: 'Brain-predictivity scores of 118 vision models, sorted, with the ten best highlighted' },
     links: [{ label: 'Explore project', href: 'https://re-vision-initiative.org/' }],
     facts: {
@@ -108,18 +135,6 @@ const research = [
     },
   },
   {
-    id: 'sampling',
-    label: 'CCN',
-    year: '2025',
-    detail: 'Oral presentation',
-    title: 'How to sample the world for understanding the visual system',
-    href: 'https://openreview.net/forum?id=T9k6KkZoca',
-    people: '<b>Johannes Roth</b>, Martin N. Hebart',
-    summary: 'How does the choice of images affect what we can learn about the visual brain? We compared image-sampling strategies using simulations and fMRI data to study dataset coverage and model generalization.',
-    media: { graphic: 'paper-sampling', label: 'Clusters of natural photographs in a t-SNE map, with the clusters that THINGS and NSD barely cover highlighted' },
-    links: [{ label: 'Paper', href: 'https://openreview.net/forum?id=T9k6KkZoca' }, { label: 'Code', href: 'https://github.com/andropar/how-to-sample' }],
-  },
-  {
     id: 'relaion',
     label: 'Dataset',
     year: '2025',
@@ -127,7 +142,7 @@ const research = [
     title: 'ReLAION-natural',
     href: 'https://huggingface.co/datasets/andropar/relaion2b-natural',
     people: '<b>Johannes Roth</b>, Martin N. Hebart',
-    summary: 'Web-scale image datasets mix photographs with screenshots, product shots, memes and text. ReLAION-natural scores all 2.1 billion images in ReLAION-2B for how natural they are, so you can pull out the roughly 500 million natural photographs.',
+    summary: 'Naturalness scores for every image in ReLAION-2B, plus CLIP embeddings for the natural photos.',
     media: { photos: '/v2/graphics/relaion-photos.webp', label: 'A contact sheet of natural photographs from the dataset, one highlighted' },
     links: [{ label: 'View dataset', href: 'https://huggingface.co/datasets/andropar/relaion2b-natural' }],
     facts: {
@@ -135,19 +150,6 @@ const research = [
       did: 'I trained the naturalness classifier on CLIP embeddings, with about 26,000 images labelled through active learning, and built the GPU pipelines that scored the full dataset and extracted CLIP embeddings for the natural photos.',
       outcome: 'It\'s the image pool behind the CCN 2025 paper on sampling natural images and the natural photographs in LAION-fMRI. Together with its embeddings, it has been downloaded about 33,000 times on Hugging Face, currently around 3,800 a month.',
     },
-  },
-  {
-    id: 'coding',
-    label: 'Communications Psychology',
-    year: '2025',
-    detail: 'Shared first author',
-    award: 'CMBB Replication Award',
-    title: 'Ten principles for reliable, efficient, and adaptable coding in psychology and cognitive neuroscience',
-    href: 'https://doi.org/10.1038/s44271-025-00236-3',
-    people: '<b>Johannes Roth*</b>, Yunyan Duan*, Florian P. Mahner, Philipp Kaniuth, Thomas S. A. Wallis, Martin N. Hebart',
-    summary: 'A practical guide to research software, covering project organization, testing, documentation, version control, and collaboration.',
-    media: { graphic: 'paper-coding', label: 'Every commit to the LAION-fMRI package in order, lines added above the axis and deleted below, with commits that touched the tests highlighted' },
-    links: [{ label: 'Paper', href: 'https://doi.org/10.1038/s44271-025-00236-3' }],
   },
 ];
 const software = [
@@ -157,7 +159,7 @@ const software = [
     detail: '20,700 films · live and self-hosted',
     title: 'Horrorverse',
     href: 'https://horrorverse.jroth.space/',
-    summary: 'A horror film recommender with mood search and an explorable map of the genre. It started as a way to settle what to watch on our horror movie nights.',
+    summary: 'A horror film recommender with mood search and an explorable map of the genre.',
     media: { graphic: 'horrorverse', label: 'The Horrorverse atlas: horror films as dots arranged by theme and story, with the haunted-house region highlighted' },
     links: [{ label: 'Open Horrorverse', href: 'https://horrorverse.jroth.space/' }, { label: 'Movie night', href: 'https://horrorverse.jroth.space/app/movie-night' }],
     facts: {
@@ -172,7 +174,7 @@ const software = [
     detail: '179 stars · 470 downloads a month',
     title: 'thingsvision',
     href: 'https://github.com/ViCCo-Group/thingsvision',
-    summary: 'An open-source library for extracting and comparing features from vision models. It supports models from torchvision, timm, OpenCLIP, Keras and more.',
+    summary: 'An open-source library for extracting and comparing features from vision models.',
     media: { graphic: 'thingsvision', attrs: { 'data-hover': 'thingsvision' }, label: 'A similarity matrix of ResNet-50 features for eight image categories, one category highlighted' },
     links: [{ label: 'View library', href: 'https://github.com/ViCCo-Group/thingsvision' }],
     facts: {
@@ -192,11 +194,15 @@ const software = [
     links: [{ label: 'Open Scribble', href: '/scribble/' }, { label: 'View on GitHub', href: 'https://github.com/andropar/voice-annotate' }],
   },
 ];
-// Smaller tools are named in one sentence under the software entries.
-const softwareNote = 'I also build small tools for my own research. Some of them are public, like <a href="https://github.com/andropar/slurmboard" target="_blank" rel="noopener">slurmboard</a> (a dashboard for Slurm jobs), <a href="https://github.com/andropar/fmriqc" target="_blank" rel="noopener">fmriqc</a> (QA and review for fMRI data) and <a href="https://github.com/andropar/pysearchlight" target="_blank" rel="noopener">pysearchlight</a> (searchlight analysis in Python).';
+// Smaller tools fill the cell after the last software entry: a name and one line each.
+const tools = [
+  { name: 'slurmboard', description: 'A lightweight dashboard for Slurm jobs, logs and resource use on HPC clusters.' },
+  { name: 'fmriqc', description: 'An interactive QA and review tool for fMRI data snapshots.' },
+  { name: 'pysearchlight', description: 'Customisable searchlight analysis for Python.' },
+];
 const sections = [
   { id: 'research', title: 'Research', lede: researchLede, entries: research, link: { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=U3Z3J2gAAAAJ' } },
-  { id: 'software', title: 'Software', entries: software, link: { label: 'GitHub', href: 'https://github.com/andropar' }, note: softwareNote },
+  { id: 'software', title: 'Software', entries: software, link: { label: 'GitHub', href: 'https://github.com/andropar' }, tools },
 ];
 // Links that leave the site open in a new tab.
 const external = (href: string) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
@@ -214,7 +220,10 @@ const education = [
   { span: [2014.75, 2017.75], date: '2014–2017', title: 'B.Sc. Business Information Systems', short: 'B.Sc. · Leipzig', organization: 'Leipzig University · Grade 1.5' },
 ];
 // The roles list shows the PhD and the two roles before it; older ones sit in a disclosure below.
-const roleGroups = [{ roles: roles.filter(role => !role.earlier) }, { roles: roles.filter(role => role.earlier), summary: 'More roles, 2018–2021' }];
+const experienceLists = [
+  { title: 'Roles', rows: roles.filter(role => !role.earlier), more: roles.filter(role => role.earlier), moreLabel: 'More roles, 2018–2021' },
+  { title: 'Education', id: 'education', rows: education, more: [] },
+];
 // Role and degree spans share one scale, so the bars in the date column are comparable.
 const now = new Date();
 const timelineStart = 2014;
@@ -259,7 +268,7 @@ const lifeStories = [
         <div class="panel-head">
           <h2 id="news-heading">News</h2>
         </div>
-        <ul class="entries entries--cols entries--thirds inline-links">
+        <ul class="entries rows rows--news inline-links" style={`--news-rows: ${Math.ceil(news.length / 2)}`}>
           {news.map(item => (
             <li class="entry">
               <span class="entry-meta">{item.date}</span>
@@ -282,22 +291,36 @@ const lifeStories = [
                 {entry.media.photos
                   ? <div class="frame item-media item-media--photos"><img src={entry.media.photos} alt={entry.media.label} width="1240" height="712" loading="lazy" decoding="async" /></div>
                   : <div class={`frame item-media graphic graphic--${entry.media.graphic}`} {...(entry.media.attrs ?? {})} role="img" aria-label={entry.media.label}><span class="graphic-ink"></span><span class="graphic-accent"></span></div>}
-                {entry.award && <span class="award-badge" tabindex="0" role="img" aria-label={entry.award} data-tip={entry.award}><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0V3ZM7 5H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4M12 14v6m-4 1h8" /></svg></span>}
-                <div class="item-head">
-                  <p class="venue"><b>{entry.label}</b> {entry.year}</p>
-                  <h3><a class="stretched" href={entry.href} {...external(entry.href)}>{entry.title}</a></h3>
-                  {entry.detail && <p class="card-detail">{entry.detail}</p>}
-                </div>
-                {entry.people && <p class="card-detail item-people" set:html={entry.people} />}
-                <p class="card-text">{entry.summary}</p>
-                <div class="item-links">
-                  {entry.links.map(link => <a class="link" href={link.href} {...external(link.href)}>{link.label}</a>)}
-                  {entry.facts && <button class="link more-button" type="button" data-dialog={`project-${entry.id}`} aria-haspopup="dialog">More</button>}
+                <div class="item-body">
+                  <div class="item-head">
+                    <h3><a class="stretched" href={entry.href} {...external(entry.href)}>{entry.title}</a></h3>
+                    <p class="venue">
+                      <span><b>{entry.label}</b> {[entry.year, entry.detail].filter(Boolean).join(' · ')}</span>
+                      {entry.award && <span class="award"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0V3ZM7 5H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4M12 14v6m-4 1h8" /></svg>{entry.award}</span>}
+                    </p>
+                  </div>
+                  {entry.people && <p class="item-people" set:html={entry.people} />}
+                  <p class="card-text">{entry.summary}</p>
+                  {(entry.links.length > 1 || entry.facts) && (
+                    <div class="item-links">
+                      {entry.facts && <button class="chip" type="button" data-dialog={`project-${entry.id}`} aria-haspopup="dialog">Details</button>}
+                      {entry.links.slice(1).map(link => <a class="chip" href={link.href} {...external(link.href)}>{link.label}</a>)}
+                    </div>
+                  )}
                 </div>
               </article>
             ))}
+            {section.tools && (
+              <div class="item item--tools">
+                <h3 class="list-label">Smaller tools</h3>
+                <ul class="tool-list inline-links">
+                  {section.tools.map(tool => (
+                    <li><a href={`https://github.com/andropar/${tool.name}`} target="_blank" rel="noopener">{tool.name}</a>{tool.description}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
-          {section.note && <p class="panel-note inline-links" set:html={section.note} />}
         </section>
       ))}
 
@@ -306,53 +329,41 @@ const lifeStories = [
           <h2 id="experience-heading">Experience & education</h2>
           <a class="link" href="/cv.pdf">Full CV</a>
         </div>
-        <div class="exp-top">
-          <div class="exp-chart">
-            <div class="group-head"><h3>Timeline</h3></div>
-            <div class="timeline" role="img" aria-label="Roles and degrees from 2014 to now as bars on one time axis">
-              <ol class="tl-rows">
-                {timelineRows.map(row => (
-                  <li class:list={['tl-row', { 'tl-row--edu': row.edu, 'tl-row--current': !row.span[1] }]} style={spanStyle(row.span)}>
-                    <span class="tl-label">{row.label}</span>
-                    <span class="tl-track"><span class="tl-bar"></span></span>
-                  </li>
-                ))}
-              </ol>
-              <div class="tl-axis"><span></span><span class="tl-ticks">{timelineTicks.map(tick => <span style={`--at: ${tick.at.toFixed(1)}%`}>{tick.year}</span>)}</span></div>
-            </div>
-          </div>
-          <div class="exp-edu">
-            <div class="group-head"><h3 id="education">Education</h3></div>
-            <ul class="entries entries--cols entries--stack">
-              {education.map(degree => (
-                <li class="entry">
-                  <span class="entry-meta">{degree.date}</span>
-                  <div>
-                    <h3 class="entry-title">{degree.title}</h3>
-                    <p class="entry-text entry-org">{degree.organization}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div class="timeline" role="img" aria-label="Roles and degrees from 2014 to now as bars on one time axis">
+          <ol class="tl-rows">
+            {timelineRows.map(row => (
+              <li class:list={['tl-row', { 'tl-row--edu': row.edu, 'tl-row--current': !row.span[1] }]} style={spanStyle(row.span)}>
+                <span class="tl-label">{row.label}</span>
+                <span class="tl-track"><span class="tl-bar"></span></span>
+              </li>
+            ))}
+          </ol>
+          <div class="tl-axis"><span></span><span class="tl-ticks">{timelineTicks.map(tick => <span style={`--at: ${tick.at.toFixed(1)}%`}>{tick.year}</span>)}</span></div>
         </div>
-        <div class="group-head exp-roles-head"><h3>Roles</h3></div>
-        {roleGroups.map(group => {
-          const entries = (
-            <ul class="entries entries--cols entries--thirds">
-              {group.roles.map(role => (
-                <li class="entry">
-                  <span class="entry-meta">{role.date}</span>
-                  <div>
-                    <h3 class="entry-title">{role.title}</h3>
-                    <p class="entry-text entry-org">{role.organization}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          );
-          return group.summary ? <details class="disclosure exp-earlier"><summary>{group.summary}</summary>{entries}</details> : entries;
-        })}
+        <div class="exp-lists">
+          {experienceLists.map(list => (
+            <div>
+              <h3 class="list-label" id={list.id}>{list.title}</h3>
+              {[list.rows, list.more].map((items, n) => {
+                if (!items.length) return null;
+                const rows = (
+                  <ul class="entries rows">
+                    {items.map(item => (
+                      <li class="entry">
+                        <span class="entry-meta">{item.date}</span>
+                        <div>
+                          <h4 class="entry-title">{item.title}</h4>
+                          <p class="entry-text">{item.organization}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                );
+                return n === 0 ? rows : <details class="toggle exp-earlier"><summary>{list.moreLabel}</summary>{rows}</details>;
+              })}
+            </div>
+          ))}
+        </div>
       </section>
     </div>
   </div>
@@ -507,7 +518,10 @@ const lifeStories = [
         ? <div class="frame project-dialog-media item-media--photos"><img src={entry.media.photos} alt={entry.media.label} width="1240" height="712" loading="lazy" decoding="async" /></div>
         : <div class={`frame project-dialog-media graphic graphic--${entry.media.graphic}`} {...(entry.media.attrs ?? {})} role="img" aria-label={entry.media.label}><span class="graphic-ink"></span><span class="graphic-accent"></span></div>}
       <div class="project-dialog-body">
-        <h2 id={`project-${entry.id}-title`}>{entry.title}</h2>
+        <div class="project-dialog-head">
+          <h2 id={`project-${entry.id}-title`}>{entry.title}</h2>
+          <p class="venue"><b>{entry.label}</b> {[entry.year, entry.detail].filter(Boolean).join(' · ')}</p>
+        </div>
         <div class="project-facts">
           <section><h3>What it is</h3><p>{entry.facts.what}</p></section>
           <section><h3>What I did</h3><p>{entry.facts.did}</p></section>
@@ -522,12 +536,12 @@ const lifeStories = [
               <section><h4>What came out of it</h4><p>{item.outcome}</p></section>
             </div>
             <div class="item-links">
-              {item.links.map(link => <a class="link" href={link.href} target="_blank" rel="noopener">{link.label}</a>)}
+              {item.links.map(link => <a class="chip" href={link.href} target="_blank" rel="noopener">{link.label}</a>)}
             </div>
           </div>
         ))}
-        <div class="item-links">
-          {entry.links.map(link => <a class="link" href={link.href} {...external(link.href)}>{link.label}</a>)}
+        <div class="dialog-actions">
+          {entry.links.map((link, n) => <a class:list={['button', { 'button--primary': n === 0 }]} href={link.href} {...external(link.href)}>{link.label}</a>)}
         </div>
       </div>
     </dialog>
@@ -538,15 +552,19 @@ const lifeStories = [
       <h2 id="contact-heading">Say hi</h2>
     </div>
     <div class="contact-row">
-      <a class="contact-email" href="mailto:johannes@roth24.de">johannes@roth24.de</a>
-      <p class="meta">For research, collaborations, or a good conversation.</p>
-      <p class="meta status">{availability}</p>
-      <ul class="link-row contact-links">
-        <li><a class="link" href="https://github.com/andropar" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a class="link" href="https://linkedin.com/in/johannes-roth-a67baa141" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a class="link" href="https://huggingface.co/andropar" target="_blank" rel="noopener">Hugging Face</a></li>
-        <li><a class="link" href="https://scholar.google.com/citations?user=U3Z3J2gAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
-      </ul>
+      <div class="contact-main">
+        <a class="contact-email" href="mailto:johannes@roth24.de">johannes@roth24.de</a>
+        <p class="contact-text">For research, collaborations, or a good conversation.</p>
+      </div>
+      <div class="contact-side">
+        <p class="meta status">{availability}</p>
+        <ul class="link-row contact-links">
+          <li><a class="link" href="https://github.com/andropar" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a class="link" href="https://linkedin.com/in/johannes-roth-a67baa141" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a class="link" href="https://huggingface.co/andropar" target="_blank" rel="noopener">Hugging Face</a></li>
+          <li><a class="link" href="https://scholar.google.com/citations?user=U3Z3J2gAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
+        </ul>
+      </div>
     </div>
   </section>
 </V2Layout>
