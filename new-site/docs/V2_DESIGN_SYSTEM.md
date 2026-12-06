@@ -69,7 +69,7 @@ One family: **Inter** (variable, weights 400–600). **JetBrains Mono** 400 only
 | `--text-lg` | 18px | Item titles (`h3`), the lede under a page title |
 | `--text-xl` | 20–26px | Section headings, `h2` in articles, the hero lede, dialog titles, the contact email |
 | `--text-2xl` | 28–38px | Page titles (`h1` on Writing, articles, 404) |
-| `--text-hero` | 48–112px (40px at ≤ 600px) | Hero name, 600 weight, −0.045em, line height 0.95 |
+| `--text-hero` | 48–112px (one line, 32–44px, at ≤ 600px) | Hero name, 600 weight, −0.045em, line height 0.95 |
 
 These seven sizes are the whole scale. The Work view uses only five of them: 13, 14, 16 and 26px
 and the name (the hero text and the Research focus text are both 16px; card titles are 16px). Every `font-size` in `v2.css` is one of these tokens (inline
@@ -145,7 +145,7 @@ the centered 920px column. `body` clips horizontal overflow.
 | ≤ 860px | Hero portrait column is `clamp(14rem, 34vw, 19rem)`; the name stays on one line down to 601px |
 | ≤ 767px | The first row stacks: Research focus, then News (no inner scrolling); the Software groups stack; the contact band puts its heading above; degrees go under the roles with a hairline between |
 | ≤ 720px | Navigation collapses into a menu panel |
-| ≤ 600px | Everything is one column; card figures shrink to 88px; stories are 104px-thumbnail rows; the hero puts name and lede beside a 3:4 portrait tile (on Work, with no lede, the name sits beside a 96px square portrait instead); Life band photos 2×2 |
+| ≤ 600px | Everything is one column; card figures shrink to 88px; stories are 104px-thumbnail rows; the hero leads with a wide 16:10 portrait tile (head to chest), then the name on one line (`clamp(2rem, 10.2vw, 2.75rem)`), the lede, text, buttons and status, the same on Work and Life; Life band photos 2×2 |
 | ≤ 380px | Tighter header controls |
 
 ## Components

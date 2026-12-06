@@ -1013,23 +1013,16 @@ html:has(.project-dialog[open]) { overflow: hidden; }
 }
 
 @media (max-width: 600px) {
-  /* On phones the name and lede sit beside a tinted portrait tile (head to waist), and the rest of
-     the hero spans the full width below. The hero body's children join the hero grid for this. */
-  .hero { grid-template-columns: minmax(0, 1fr) 42%; column-gap: var(--space-3); row-gap: 0; align-items: center; padding-top: var(--space-5); }
-  .hero-body { display: contents; }
-  .hero h1 { grid-column: 1; grid-row: 1; }
-  .hero-lede { grid-column: 1; grid-row: 2; align-self: start; }
-  .hero-body > :not(h1, .hero-lede) { grid-column: 1 / -1; }
-  .hero-text { margin-top: var(--space-5); }
-  .hero-portrait { --portrait-top: 5%; grid-column: 2; grid-row: 1 / 3; place-self: stretch; aspect-ratio: 3 / 4; border-radius: var(--radius); }
+  /* On phones the portrait leads: a wide tile with the figure from head to chest, then the name on
+     one line, the lede, the text, the buttons and the status, all full width. Work and Life share it. */
+  .hero { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); padding-top: var(--space-4); }
+  .hero-body { min-height: 0; }
+  .hero-portrait { grid-row: 1; aspect-ratio: 16 / 10; border-radius: var(--radius-lg); }
   .hero-portrait::before { display: none; }
-  .hero-portrait > img { transform: scale(1.15); transform-origin: 50% 0; }
-  /* Work has no lede: the name stands alone beside a small square portrait of the same height, so
-     no empty space opens up under the name. */
-  .hero:not(:has(.hero-lede)) { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-4); }
-  .hero:not(:has(.hero-lede)) h1 { margin-bottom: 0; }
-  .hero:not(:has(.hero-lede)) .hero-portrait { --portrait-top: 8%; grid-row: 1; width: 6rem; aspect-ratio: 1; place-self: center end; }
-  .hero:not(:has(.hero-lede)) .hero-portrait > img { transform: scale(1.3); }
+  .hero-portrait > img { top: 8%; width: 100%; height: 180%; object-fit: contain; object-position: 50% 0; }
+  .hero h1 { margin-bottom: 0; white-space: nowrap; font-size: clamp(2rem, 10.2vw, 2.75rem); }
+  .hero-lede { margin-top: var(--space-2); }
+  .hero-text { margin-top: var(--space-4); }
   .entry { grid-template-columns: minmax(0, 1fr); }
   .cover-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
   .year-group { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
