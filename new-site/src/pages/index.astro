@@ -37,7 +37,12 @@ const postThumbs: Record<string, { graphic?: string; image?: ImageMetadata }> = 
 // The hero text: position, supervisor and topic, then what he likes doing most (applied ML). Two
 // sentences, so the hero keeps its height; the approach sits above the Research entries as that
 // section's lede.
-const heroText = 'I\'m doing my PhD with <a href="https://hebartlab.com/" target="_blank" rel="noopener">Martin Hebart</a> at the Max Planck Institute in Leipzig, where I study how vision models and the human brain represent the visual world. I love applied machine learning: taking a model and making something useful out of it.';
+// The hero bio, in Johannes's words: three paragraphs.
+const heroText = [
+  'I am a doctoral researcher in computer science at the <a href="https://www.cbs.mpg.de/independent-research-groups/vision-and-computational-cognition" target="_blank" rel="noopener">Vision and Computational Cognition Group</a> at the Max Planck Institute for Human Cognitive and Brain Sciences, supervised by <a href="https://martin-hebart.de/" target="_blank" rel="noopener">Martin Hebart</a>, with a professional background in machine learning and software engineering.',
+  'My research focuses on representation learning in artificial neural networks and their alignment with human intelligence. I combine modern machine learning methods with insights from cognitive neuroscience to understand how models represent the world, what drives differences in their representations, and where their limitations lie.',
+  'A central theme of my work is developing methods to understand and evaluate AI systems beyond conventional benchmarks. In recent work, I have <a href="https://arxiv.org/abs/2605.13675" target="_blank" rel="noopener">studied shared representations across 162 vision models</a>, <a href="https://huggingface.co/datasets/andropar/relaion2b-natural" target="_blank" rel="noopener">curated billion-scale image datasets</a>, and developed model-driven experimental methods to uncover differences and shared limitations across neural networks. My broader goal is to leverage these insights to inform the development of more capable, interpretable, and reliable AI systems.',
+];
 const researchLede = 'I combine large-scale image datasets, fMRI and machine learning to understand what vision models and the human brain have in common, and how much that depends on the images we test with.';
 // News: dated one-liners, newest first.
 const news = [
@@ -58,10 +63,9 @@ const research = [
     id: 'universal',
     label: 'NeurIPS',
     year: '2026',
-    detail: 'Shared first author',
     title: 'Characterizing universal object representations across vision models',
     href: 'https://arxiv.org/abs/2605.13675',
-    people: 'Mahner*, <b>Roth*</b>, Lam, Bonner, Pereira &amp; Hebart',
+    people: 'Mahner*, <b>Roth*</b>, Lam, … &amp; Hebart',
     summary: 'Which object dimensions do vision models share, and which belong to a single model? We compared the object similarity structure of 162 vision models and related it to image properties, neural activity, and human judgments.',
     media: { graphic: 'paper-universal', label: 'Dimensions of object-similarity structure in ten vision models, one row per model, placed by how consistently each recurs in the others; one shared dimension is traced across all models' },
     links: [{ label: 'arXiv', href: 'https://arxiv.org/abs/2605.13675' }],
@@ -82,11 +86,10 @@ const research = [
     id: 'coding',
     label: 'Communications Psychology',
     year: '2025',
-    detail: 'Shared first author',
     award: 'CMBB Replication Award',
     title: 'Ten principles for reliable, efficient, and adaptable coding in psychology and cognitive neuroscience',
     href: 'https://doi.org/10.1038/s44271-025-00236-3',
-    people: '<b>Roth*</b>, Duan*, Mahner, Kaniuth, Wallis &amp; Hebart',
+    people: '<b>Roth*</b>, Duan*, Mahner, … &amp; Hebart',
     summary: 'A practical guide to research software, covering project organization, testing, documentation, version control, and collaboration.',
     media: { graphic: 'paper-coding', label: 'Every commit to the LAION-fMRI package in order, lines added above the axis and deleted below, with commits that touched the tests highlighted' },
     links: [{ label: 'Paper', href: 'https://doi.org/10.1038/s44271-025-00236-3' }],
@@ -95,10 +98,10 @@ const research = [
     id: 'laion-fmri',
     label: 'Dataset',
     year: '2026',
-    detail: '5 participants · 60 hours each at 7T',
+    detail: '300 hours of 7T fMRI',
     title: 'LAION-fMRI',
     href: 'https://laion-fmri.hebartlab.com/',
-    people: 'Zerbe, <b>Roth</b>, Satzger, Herholz, Kämmer, Jakob, Knapen &amp; Hebart',
+    people: 'Zerbe, <b>Roth</b>, Satzger, … &amp; Hebart',
     summary: 'A deeply sampled fMRI dataset of natural images.',
     media: { graphic: 'laion', attrs: { 'data-scrub': 'laion-sprite', 'data-frames': '16' }, label: 'A sagittal brain slice drawn as contour lines, with face- and scene-selective cortex filled in' },
     links: [{ label: 'Explore project', href: 'https://laion-fmri.hebartlab.com/' }, { label: 'Brain explorer', href: 'https://laion-fmri.hebartlab.com/brain/' }],
@@ -112,10 +115,10 @@ const research = [
     id: 'revision',
     label: 'Initiative',
     year: '2026',
-    detail: 'Co-coordinator · 118 models',
+    detail: 'Co-coordinator',
     title: 're:vision',
     href: 'https://re-vision-initiative.org/',
-    people: 'Kämmer, Zerbe, <b>Roth</b>, Gifford, Herholz &amp; Hebart',
+    people: 'Kämmer, Zerbe, <b>Roth</b>, … &amp; Hebart',
     summary: 'A community challenge testing whether findings in visual neuroscience replicate on LAION-fMRI.',
     media: { graphic: 'revision', attrs: { 'data-hover': 'revision' }, label: 'Brain-predictivity scores of 118 vision models, sorted, with the ten best highlighted' },
     links: [{ label: 'Explore project', href: 'https://re-vision-initiative.org/' }],
@@ -138,7 +141,7 @@ const research = [
     id: 'relaion',
     label: 'Dataset',
     year: '2025',
-    detail: '2.1B images · 33,000 downloads',
+    detail: '33,000 downloads',
     title: 'ReLAION-natural',
     href: 'https://huggingface.co/datasets/andropar/relaion2b-natural',
     people: '<b>Roth</b> &amp; Hebart',
@@ -155,6 +158,7 @@ const research = [
 const software = [
   {
     id: 'horrorverse',
+    group: 'side',
     label: 'Web app',
     detail: '20,700 films · live and self-hosted',
     title: 'Horrorverse',
@@ -170,6 +174,7 @@ const software = [
   },
   {
     id: 'thingsvision',
+    group: 'tools',
     label: 'Library',
     detail: '179 stars · 470 downloads a month',
     title: 'thingsvision',
@@ -185,6 +190,7 @@ const software = [
   },
   {
     id: 'scribble',
+    group: 'side',
     label: 'App',
     detail: 'macOS, Windows and Linux',
     title: 'Scribble',
@@ -194,9 +200,16 @@ const software = [
     links: [{ label: 'Open Scribble', href: '/scribble/' }, { label: 'View on GitHub', href: 'https://github.com/andropar/voice-annotate' }],
   },
 ];
-const sections = [
-  { id: 'research', title: 'Research', cols: 2, lede: researchLede, entries: research, link: { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=U3Z3J2gAAAAJ' } },
-  { id: 'software', title: 'Software', cols: 1, entries: software, link: { label: 'GitHub', href: 'https://github.com/andropar' } },
+// Smaller research tools: one line each under thingsvision, the name and a few words, linked to the repository.
+const tools = [
+  { name: 'slurmboard', description: 'Slurm job dashboard' },
+  { name: 'fmriqc', description: 'fMRI quality review' },
+  { name: 'pysearchlight', description: 'Searchlight analysis' },
+];
+// Software comes in two groups: tools built for research, and side projects.
+const softwareGroups = [
+  { title: 'Research tools', entries: software.filter(entry => entry.group === 'tools'), tools },
+  { title: 'Side projects', entries: software.filter(entry => entry.group === 'side'), tools: [] },
 ];
 // Links that leave the site open in a new tab.
 const external = (href: string) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
@@ -246,8 +259,7 @@ const lifeStories = [
     <section class="hero" aria-labelledby="work-title">
       <div class="hero-body">
         <h1 id="work-title" tabindex="-1">Johannes Roth</h1>
-        <p class="hero-lede">Machine learning engineer & PhD researcher.</p>
-        <p class="hero-text inline-links" set:html={heroText} />
+        <div class="hero-text inline-links">{heroText.map(paragraph => <p set:html={paragraph} />)}</div>
         <div class="hero-actions">
           <a class="button button--primary" href="#research">Explore my work</a>
           <a class="arrow-link" href="#contact">Get in touch</a>
@@ -263,39 +275,60 @@ const lifeStories = [
       {(() => {
         // The first row under the hero: Research takes two thirds; News and then Software share the
         // third beside it, and both columns end on the same line.
-        const [researchPanel, softwarePanel] = sections.map(section => (
-          <section class="panel" id={section.id} aria-labelledby={`${section.id}-heading`}>
+        // In the side column (`side`) a card puts its one-line summary beside the figure instead of the
+        // venue line, with no summary row below.
+        const card = (entry: (typeof research)[number] | (typeof software)[number], side = false) => (
+          <article class:list={['card item', { 'item--side': side }]}>
+            {entry.media.photos
+              ? <div class="frame item-media item-media--photos"><img src={entry.media.photos} alt={entry.media.label} width="1240" height="712" loading="lazy" decoding="async" /></div>
+              : <div class={`frame item-media graphic graphic--${entry.media.graphic}`} {...(entry.media.attrs ?? {})} role="img" aria-label={entry.media.label}><span class="graphic-ink"></span><span class="graphic-accent"></span></div>}
+            <div class="item-body">
+              <div class="item-head">
+                <h3><a class="stretched" href={entry.href} {...external(entry.href)}>{entry.title}</a></h3>
+                {side
+                  ? <p class="item-summary">{entry.summary}</p>
+                  : <p class="venue"><b>{entry.label}</b> {[entry.year, entry.detail].filter(Boolean).join(' · ')}</p>}
+                {entry.people && <p class="item-people" set:html={entry.people} />}
+              </div>
+              {!side && <p class="card-text">{"award" in entry && entry.award && <span class="award"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0V3ZM7 5H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4M12 14v6m-4 1h8" /></svg>{entry.award}</span>}{entry.summary}</p>}
+              <ul class="card-actions">
+                {entry.facts && <li><button type="button" data-dialog={`project-${entry.id}`} aria-haspopup="dialog">Details</button></li>}
+                {entry.links.map(link => <li><a href={link.href} {...external(link.href)}>{link.label}</a></li>)}
+              </ul>
+            </div>
+          </article>
+        );
+        const researchPanel = (
+          <section class="panel" id="research" aria-labelledby="research-heading">
             <div class="panel-head">
-              <h2 id={`${section.id}-heading`}>{section.title}</h2>
-              <a class="link" href={section.link.href} target="_blank" rel="noopener">{section.link.label}</a>
+              <h2 id="research-heading">Research</h2>
+              <a class="link" href="https://scholar.google.com/citations?user=U3Z3J2gAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
             </div>
-            {section.lede && <p class="panel-lede">{section.lede}</p>}
-            <div class={`items items--cols items--${section.cols}`}>
-              {section.entries.map(entry => (
-                <article class="card item">
-                  {entry.media.photos
-                    ? <div class="frame item-media item-media--photos"><img src={entry.media.photos} alt={entry.media.label} width="1240" height="712" loading="lazy" decoding="async" /></div>
-                    : <div class={`frame item-media graphic graphic--${entry.media.graphic}`} {...(entry.media.attrs ?? {})} role="img" aria-label={entry.media.label}><span class="graphic-ink"></span><span class="graphic-accent"></span></div>}
-                  <div class="item-body">
-                    <div class="item-head">
-                      <h3><a class="stretched" href={entry.href} {...external(entry.href)}>{entry.title}</a></h3>
-                      <p class="venue">
-                        <span><b>{entry.label}</b> {[entry.year, entry.detail].filter(Boolean).join(' · ')}</span>
-                        {entry.award && <span class="award"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0V3ZM7 5H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4M12 14v6m-4 1h8" /></svg>{entry.award}</span>}
-                      </p>
-                      {entry.people && <p class="item-people" set:html={entry.people} />}
-                    </div>
-                    <p class="card-text">{entry.summary}</p>
-                    <ul class="card-actions">
-                      {entry.facts && <li><button type="button" data-dialog={`project-${entry.id}`} aria-haspopup="dialog">Details</button></li>}
-                      {entry.links.map(link => <li><a href={link.href} {...external(link.href)}>{link.label}</a></li>)}
-                    </ul>
-                  </div>
-                </article>
-              ))}
-            </div>
+            <p class="panel-lede">{researchLede}</p>
+            <div class="items items--cols items--2">{research.map(entry => card(entry))}</div>
           </section>
-        ));
+        );
+        const softwarePanel = (
+          <section class="panel" id="software" aria-labelledby="software-heading">
+            <div class="panel-head">
+              <h2 id="software-heading">Software</h2>
+              <a class="link" href="https://github.com/andropar" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            {softwareGroups.map(group => (
+              <div class="item-group">
+                <h3 class="list-label">{group.title}</h3>
+                <div class="items items--cols items--1">{group.entries.map(entry => card(entry, true))}</div>
+                {group.tools.length > 0 && (
+                  <ul class="tool-list">
+                    {group.tools.map(tool => (
+                      <li><a class="tool" href={`https://github.com/andropar/${tool.name}`} target="_blank" rel="noopener"><span class="tool-name">{tool.name}</span><span>{tool.description}</span></a></li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
+          </section>
+        );
         return (
           <div class="work-pair">
             <div class="work-main">{researchPanel}</div>
@@ -508,7 +541,7 @@ const lifeStories = [
     </div>
   </div>
 
-  {sections.flatMap(section => section.entries.map((entry, i) => entry.facts && (
+  {[research, software].flatMap(entries => entries.map((entry, i) => entry.facts && (
     <dialog class="project-dialog" id={`project-${entry.id}`} aria-labelledby={`project-${entry.id}-title`} style={`--tc: var(--p${(i % 4) + 1})`}>
       <button class="icon-button project-dialog-close" type="button" aria-label="Close">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>

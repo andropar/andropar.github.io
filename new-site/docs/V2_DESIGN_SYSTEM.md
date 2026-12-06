@@ -127,7 +127,7 @@ the centered 920px column. `body` clips horizontal overflow.
   that is taller, so the two share their top and bottom edges. The hero gets its height from
   spacing between its parts (larger above 860px), never from larger parts.
 - **Work view:** `.dense--work`, two rows under the hero. The first (`.work-pair`, 2fr | 1fr)
-  has *Research* as compact cards two to a row (one below 1100px) in two thirds, and *News* above *Software* in
+  has *Research* as compact cards two to a row (one below 1280px) in two thirds, and *News* above *Software* in
   the third beside it; both columns end on the same line (see News). Then *Experience &
   education* is the timeline across the section over a 60/40 split with a hairline between roles
   and degrees. No two consecutive sections repeat a grid. Writing is linked from the navigation
@@ -211,10 +211,10 @@ heading in a quarter-width column beside the content (News; the contact band doe
 
 `.news` inside a `.panel--side`: six dated one-liners, newest first (`news` in `index.astro`).
 It sits in the side column above Software, beside Research (`.work-pair`), so it is near the top
-without leading the page. Research alone sets the row's height (`contain: size` on `.work-side`
-above 768px); Software keeps its natural height at the bottom of the side column and News fills
+without leading the page. The News list counts only its minimum height towards the row (`height: 0;
+min-height: 9rem` above 768px), so Research sets the row's height; Software keeps its natural height at the bottom of the side column and News fills
 the rest, scrolling inside with a fade at the bottom if its items don't fit (`news-scroll.ts`
-removes the fade at the end of the list). Above 1100px, where Research runs two to a row, News
+removes the fade at the end of the list). Above 1280px, where Research runs two to a row, News
 shows two or three items and scrolls; below that it fits. A `.news-row` has the muted date above the sentence at `--text-sm`, with a hairline under
 every row but the last. Each links the paper, project or talk it names. Below 768px News goes
 under Research, full width.
@@ -240,16 +240,22 @@ Entries and dialogs render from the same `research` and `software` lists, so eac
 Research opens with a `.panel-lede`: one sentence on the approach (`researchLede`).
 
 `.item` is the one entry used for everything in Research and Software: papers, datasets,
-initiatives, apps and libraries. It is a compact card (two to a row in Research above 1100px, one per row in Software): a small 4:3 figure tile (104px
-in Research, 80px in the side column; 8px radius, a `--tile-edge` border) beside the head, which
-is the title at `--text-lg` (the entry's `.stretched` link), one `.venue` line (venue or kind in
-`--ink`, then year and key facts such as role, scale or usage, then an `.award` with a small
-trophy in the accent) and the people on one line by surname (`.item-people`, "Mahner*, **Roth***,
-Lam, Bonner, Pereira & Hebart", own name in `--ink`). Below, at the column's full width: a one- or
-two-sentence summary and the actions. Each card spans three rows of the list's grid as a subgrid
-(head, summary, actions), so cards side by side start their summaries and actions on the same
-lines. Research lists the papers first, then the datasets and the
-initiative. Software has no list of smaller tools; its header links GitHub.
+initiatives, apps and libraries. It is a compact card. In Research (two to a row above 1280px,
+one below) a square 104px figure tile (8px radius, a `--tile-edge` border) sits beside the head:
+the title at `--text-md`, one `.venue` line (venue or kind in `--ink`, year, one key fact) and the
+people on one line (`.item-people`, three names then "… & Hebart" for long lists, own name in
+`--ink`). Venue and people never wrap (ellipsis as a last resort, so keep them short). Below, at
+full width: an `.award` line with a small trophy where there is one, the summary, and the actions.
+Every head row is at least `--head-min` (7rem) tall, room for a three-line title, so all heads
+match. Each card spans three rows of the list's grid as a subgrid (head, summary, actions), so
+cards side by side start their summaries and actions on the same lines. Research lists the papers
+first, then the datasets and the initiative.
+
+Software sits in the side column (`.item--side` cards, 80px 4:3 figure) in two `.item-group`s
+under a `.list-label`: *Research tools* (thingsvision, then the smaller tools as one-line links in
+a `.tool-list`: the name in `--ink` with an arrow and a few muted words) and *Side projects*
+(Horrorverse, Scribble). A side card puts its summary beside the figure (`.item-summary`) in place
+of the venue line and has no summary row; the kind and the numbers are in its Details dialog.
 
 `.card-actions` is the row of text actions at the bottom of every card: `Details` for its dialog,
 then every link of the entry (`Paper ↗ · Code ↗`), the first repeating the title's target so

@@ -354,7 +354,8 @@ h1:focus { outline: none; }
 .hero-measure .hero-body { min-height: 0; }
 .hero h1 { margin-bottom: var(--space-4); font-size: var(--text-hero); font-weight: 600; line-height: 0.95; letter-spacing: -0.045em; }
 .hero-lede { font-size: var(--text-xl); line-height: 1.25; letter-spacing: -0.025em; }
-.hero-text { max-width: 33rem; margin-top: var(--space-4); color: var(--secondary); font-size: var(--text-md); line-height: 1.6; }
+.hero-text { max-width: 36rem; margin-top: var(--space-4); color: var(--secondary); font-size: var(--text-md); line-height: 1.6; }
+.hero-text p + p { margin-top: var(--space-3); }
 /* Links inside running text: ink at medium weight in the grey text around them; the underline
    comes on hover, so a linked paper title over two lines stays quiet. */
 .inline-links a { color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: color var(--duration), text-decoration-color var(--duration); }
@@ -489,22 +490,23 @@ summary::-webkit-details-marker { display: none; }
 /* The first row under the hero: Research in two thirds; News, then Software, in the third beside
    it. Both columns stretch to the row and spread their cards, so they end on the same line. */
 .work-pair { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); column-gap: clamp(2rem, 4vw, 4rem); }
-.work-main, .work-side { display: flex; flex-direction: column; gap: clamp(3rem, 2rem + 2vw, 4rem); min-width: 0; }
+.work-main, .work-side { display: flex; flex-direction: column; gap: clamp(2.5rem, 2rem + 1vw, 3rem); min-width: 0; }
 .work-pair .panel:not(.panel--side) { display: flex; flex-direction: column; gap: var(--space-6); }
 .work-main .panel { flex: 1; }
 .work-main .items--cols { flex: 1; align-content: start; }
-/* Above 768px Research sets the row's height on its own (`contain: size` keeps the side column out
-   of the sizing). Software keeps its natural height at the bottom of the side column and News takes
-   what is left above it, scrolling inside when its items don't fit. A fade at the bottom shows
+/* Above 768px the News list counts only its minimum height (`height: 0; min-height`) towards the
+   row, so Research sets the row's height whenever it is the taller column. Software keeps its
+   natural height at the bottom of the side column and News takes what is left above it, scrolling
+   inside when its items don't fit. A fade at the bottom shows
    there is more until the list is scrolled to its end (news-scroll.ts sets .is-end). */
 @media (min-width: 768px) {
-  .work-side { contain: size; }
-  .work-side .panel--side { display: flex; flex: 1 1 0; flex-direction: column; gap: var(--space-4); min-height: 14rem; }
-  .work-side .news { flex: 1; min-height: 0; margin-right: calc(-1 * var(--space-3)); padding-right: var(--space-3); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; mask-image: linear-gradient(to bottom, #000 calc(100% - 4rem), transparent); }
+  .work-side .panel--side { display: flex; flex: 1 1 auto; flex-direction: column; gap: var(--space-4); }
+  .work-side .news { flex: 1 1 0; height: 0; min-height: 9rem; margin-right: calc(-1 * var(--space-3)); padding-right: var(--space-3); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; mask-image: linear-gradient(to bottom, #000 calc(100% - 4rem), transparent); }
   .work-side .news.is-end { mask-image: none; }
   .work-side .news:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 }
 .work-side .items--cols .item { grid-template-columns: 5rem minmax(0, 1fr); }
+.item-summary { margin: 0; color: var(--secondary); font-size: var(--text-sm); line-height: 1.45; }
 /* Inside the row the column is the measure: the lede and summaries run its full width. */
 .work-pair .panel :is(.panel-lede, .card-text) { max-width: none; }
 .panel--side .news-row { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
@@ -517,9 +519,20 @@ summary::-webkit-details-marker { display: none; }
 /* Research and Software entries: a compact card. A small figure beside the title, the venue line
    and the people; the summary and a row of text actions run the full width below. Cards in a row
    are equally tall and their actions sit on the same bottom edge. */
-.items.items--cols { --card-gap: 2.5rem; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 0 var(--work-gap); margin-bottom: calc(-1 * var(--card-gap)); }
+.items.items--cols { --card-gap: 2.5rem; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-auto-rows: minmax(var(--head-min, 0px), auto) auto auto; gap: 0 var(--work-gap); margin-bottom: calc(-1 * var(--card-gap)); }
+/* Research heads are all one height: room for a three-line title, the venue and the people. */
+.items--2 { --head-min: 7rem; }
+.items.items--2 .item-media { aspect-ratio: 1; }
 .items--1 { --cols: 1; }
 .items--2 { --cols: 2; }
+/* Software groups: a quiet label, the cards, and under Research tools the smaller tools as one-line
+   links. */
+.item-group { display: grid; gap: var(--space-4); }
+.tool-list { display: grid; gap: var(--space-2); margin: 0; padding: var(--space-3) 0 0; border-top: 1px solid var(--line); list-style: none; }
+.tool { display: flex; flex-wrap: wrap; gap: 0 var(--space-2); color: var(--muted); font-size: var(--text-sm); line-height: 1.5; text-decoration: none; }
+.tool-name { color: var(--ink); font-weight: 600; transition: color var(--duration-hover) ease; }
+.tool-name::after { content: '\2197'; content: '\2197' / ''; margin-left: 0.3em; color: var(--muted); font-weight: 400; transition: color var(--duration-hover) ease; }
+.tool:hover .tool-name, .tool:hover .tool-name::after { color: var(--accent); }
 /* Each card spans three rows of the list's grid (head, summary, actions) and shares them as a
    subgrid, so cards side by side start their summaries and their actions on the same lines however
    long their titles and author lists are. The gap between rows of cards is the card's padding. */
@@ -535,16 +548,16 @@ summary::-webkit-details-marker { display: none; }
 .items--cols .item-media.graphic:not([data-scrub]) > :is(.graphic-ink, .graphic-accent) { inset: var(--space-2); }
 .items--cols .item-media.graphic--laion > :is(.graphic-ink, .graphic-accent) { inset-block: 0; }
 .item-body { display: flex; flex: 1; flex-direction: column; min-width: 0; }
-.items--cols .item h3 { margin-bottom: var(--space-1); }
-.items--cols .venue { display: flex; flex-wrap: wrap; column-gap: 0.95em; margin: 0; overflow: hidden; line-height: 1.5; }
+.items--cols .item h3 { margin-bottom: var(--space-1); font-size: var(--text-md); line-height: 1.3; }
+.items--cols :is(.venue, .item-people) { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.items--cols .venue { margin: 0; line-height: 1.5; }
 .item-people { margin-top: 2px; color: var(--muted); font-size: var(--text-xs); line-height: 1.5; }
 .item-people b { color: var(--ink); font-weight: 500; }
 .items--cols .card-text { max-width: 33rem; margin-top: var(--space-3); line-height: 1.55; }
 .item-media--photos { display: grid; place-items: center; padding: var(--space-2); }
 .item-media--photos img { width: 100%; height: 100%; object-fit: contain; }
-/* An award sits in the venue line with a small trophy. */
-.award { position: relative; display: inline-flex; align-items: center; gap: 4px; color: var(--accent); font-weight: 500; white-space: nowrap; }
-.award::before { content: '\00b7'; position: absolute; left: -0.6em; color: var(--muted); font-weight: 400; }
+/* An award sits on its own line above the summary, with a small trophy. */
+.award { display: flex; align-items: center; gap: 4px; margin-bottom: 2px; color: var(--accent); font-size: var(--text-xs); font-weight: 500; white-space: nowrap; }
 .award svg { flex: none; }
 /* A card's actions: a quiet row of text links on its bottom edge (its details dialog, the paper,
    the code). They sit above the card's stretched title link. */
@@ -693,7 +706,7 @@ summary::-webkit-details-marker { display: none; }
 .contact-body .status { margin-top: var(--space-3); }
 .contact-links { margin-top: 0; }
 
-@media (max-width: 1099px) {
+@media (max-width: 1279px) {
   .items--2 { --cols: 1; }
 }
 @media (max-width: 960px) {
