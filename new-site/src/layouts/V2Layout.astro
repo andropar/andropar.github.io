@@ -20,7 +20,7 @@ const isArticle = /^\/blog\/[^/]+\/?$/.test(canonicalPath);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-home={homeAnchor === '' ? '' : undefined}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -56,6 +56,11 @@ const isArticle = /^\/blog\/[^/]+\/?$/.test(canonicalPath);
         document.documentElement.dataset.theme = stored === 'dark' || stored === 'light' ? stored : systemDark ? 'dark' : 'light';
         if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
           document.documentElement.classList.add('reveal-ready');
+        }
+        // The homepage opens on the hero, whose heading is the name: the header's copy stays hidden
+        // until that heading has scrolled away (the script at the end of the page keeps this in step).
+        if ('IntersectionObserver' in window && document.documentElement.hasAttribute('data-home')) {
+          document.documentElement.classList.add('brand-at-top');
         }
       })();
     </script>
@@ -195,6 +200,22 @@ const isArticle = /^\/blog\/[^/]+\/?$/.test(canonicalPath);
           menuToggle.focus();
         }
       });
+      // The header's name shows only once the hero's heading has left the screen (see the head script).
+      if (root.classList.contains('brand-at-top')) {
+        const titlesInView = new Set<Element>();
+        const header = document.querySelector<HTMLElement>('.site-header');
+        const brandWatcher = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) titlesInView.add(entry.target);
+            else titlesInView.delete(entry.target);
+          });
+          root.classList.toggle('brand-at-top', titlesInView.size > 0);
+        }, { rootMargin: `-${header?.offsetHeight ?? 0}px 0px 0px 0px` });
+        const heroTitles = document.querySelectorAll('[data-view] > .hero h1');
+        heroTitles.forEach(title => brandWatcher.observe(title));
+        if (!heroTitles.length) root.classList.remove('brand-at-top');
+      }
+
       // Reveal graphics and timeline bars once, as they scroll into view.
       if (root.classList.contains('reveal-ready')) {
         const revealer = new IntersectionObserver(entries => {

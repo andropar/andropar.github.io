@@ -6,14 +6,16 @@
   color-scheme: light;
 
   /* Color */
-  --paper: #ffffff;
-  --surface: #f3f3f1;
+  --paper: #faf9f6;
+  --surface: #f1efea;
   --raised: #ffffff;
-  --ink: #1c1d1a;
-  --secondary: #4d4f49;
-  --muted: #6b6d66;
-  --line: #e7e7e3;
-  --line-strong: #cfcfca;
+  --band: #f3f1ec;
+  --ink: #141414;
+  --secondary: #4b4b4b;
+  --muted: #727272;
+  --line: #e6e4dd;
+  --line-strong: #d3d0c7;
+  --tile-edge: rgb(0 0 0 / 0.04);
   /* Palette: four saturated colours. Elements take one each (--tc) as a tint with the full colour
      in their graphic; Work and Life use the same four in a different order. */
   --q1: #5b7cf0;
@@ -32,14 +34,14 @@
   --font-sans: 'Inter', ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
   /* Seven sizes, one per role. Every font-size on the site is one of these. */
-  --text-xs: 0.8125rem;                                   /* 13px  meta: dates, labels, captions, chips, chart text */
+  --text-xs: 0.8125rem;                                   /* 13px  meta: dates, labels, captions, card actions, chart text */
   --text-sm: 0.875rem;                                    /* 14px  secondary text and controls (15px on phones) */
   --text-md: 1rem;                                        /* 16px  body text */
   --text-lg: 1.125rem;                                    /* 18px  titles of items; the lede under a page title */
   --text-xl: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);   /* 20–26px  section headings, the hero's lede */
   --text-2xl: clamp(1.75rem, 1.35rem + 1.6vw, 2.375rem);  /* 28–38px  page titles */
   --text-hero: clamp(3rem, 1.2rem + 6vw, 7rem);           /* 48–112px  the name (40px on phones) */
-  --leading-body: 1.5;
+  --leading-body: 1.55;
   --leading-prose: 1.7;
 
   /* Space (4px base) */
@@ -66,8 +68,10 @@
   /* Shape and motion */
   --radius-sm: 4px;
   --radius: 8px;
+  --radius-lg: 16px;
   --radius-pill: 999px;
   --duration: 150ms;
+  --duration-hover: 200ms;
 }
 
 /* Phones show one column at arm's length, so secondary text is a step larger there. */
@@ -80,19 +84,22 @@
   --paper: #141513;
   --surface: #1d1f1c;
   --raised: #242622;
+  --band: #1b1c1a;
   --ink: #ecebe6;
   --secondary: #bdbcb4;
   --muted: #94938b;
   --line: #2e302c;
   --line-strong: #464942;
+  --tile-edge: rgb(255 255 255 / 0.06);
   --accent: color-mix(in oklab, var(--p1) 60%, #fff);
   --on-ink: #141513;
 }
 
 /* Life rotates the palette and warms the surface, so switching sides is visible everywhere. */
 [data-v2-mode='life'] {
-  --paper: #ffffff;
-  --surface: #f5f2ee;
+  --paper: #fbf8f3;
+  --surface: #f3eee6;
+  --band: #f5f0e8;
   --p1: var(--q2);
   --p2: var(--q3);
   --p3: var(--q4);
@@ -101,6 +108,7 @@
 [data-theme='dark'][data-v2-mode='life'] {
   --paper: #161412;
   --surface: #201d1a;
+  --band: #1d1a17;
 }
 
 /* ---------- Base ---------- */
@@ -124,9 +132,9 @@ body {
   overflow-x: clip;
 }
 h1, h2, h3, h4 { margin: 0; font-weight: 500; text-wrap: balance; }
-h1 { font-size: var(--text-2xl); line-height: 1.1; letter-spacing: -0.022em; }
-h2 { font-size: var(--text-xl); line-height: 1.2; letter-spacing: -0.016em; }
-h3 { font-size: var(--text-lg); line-height: 1.3; letter-spacing: -0.01em; }
+h1 { font-size: var(--text-2xl); line-height: 1.15; letter-spacing: -0.025em; }
+h2 { font-size: var(--text-xl); line-height: 1.2; letter-spacing: -0.025em; }
+h3 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.02em; }
 h4 { font-size: var(--text-sm); line-height: 1.4; }
 p, figure, blockquote, pre, ul, ol, dl, dd { margin: 0; }
 p { text-wrap: pretty; }
@@ -171,7 +179,7 @@ h1:focus { outline: none; }
   position: sticky;
   top: 0;
   z-index: 30;
-  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  background: color-mix(in srgb, var(--paper) 85%, transparent);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
@@ -187,7 +195,11 @@ h1:focus { outline: none; }
   letter-spacing: -0.012em;
   text-decoration: none;
   white-space: nowrap;
+  transition: opacity var(--duration-hover) ease, visibility 0s;
 }
+/* On the homepage the hero already shows the name, so the header's copy waits until that has
+   scrolled away (the layout script keeps .brand-at-top in step). It keeps its space. */
+.brand-at-top .wordmark { visibility: hidden; opacity: 0; transition: opacity var(--duration-hover) ease, visibility 0s linear var(--duration-hover); }
 .nav-links { display: flex; gap: var(--space-5); }
 .nav-links a {
   color: var(--secondary);
@@ -313,9 +325,15 @@ h1:focus { outline: none; }
 .button--primary { border-color: var(--ink); background: var(--ink); color: var(--on-ink); }
 .button--primary:hover { border-color: var(--accent); background: var(--accent); }
 
+/* A text link with an arrow: the quiet partner of a primary button. */
+.arrow-link { color: var(--ink); font-size: var(--text-sm); font-weight: 500; text-decoration: none; white-space: nowrap; transition: color var(--duration-hover) ease; }
+.arrow-link::after { content: '\2192'; content: '\2192' / ''; display: inline-block; margin-left: 0.4em; color: var(--muted); font-weight: 400; transition: color var(--duration-hover) ease; }
+.arrow-link[href^='http']::after { content: '\2197'; content: '\2197' / ''; }
+.arrow-link:hover, .arrow-link:hover::after { color: var(--accent); }
+
 @media (hover: hover) {
   .icon-button:hover { background: var(--surface); }
-  .button:not(.button--primary):hover { border-color: var(--muted); background: var(--surface); }
+  .button:not(.button--primary):hover { border-color: var(--muted); background: var(--raised); }
 }
 
 /* ---------- Frames (all photography and media) ---------- */
@@ -323,43 +341,46 @@ h1:focus { outline: none; }
 .frame > img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- Hero ---------- */
-/* The cut-out portrait stands on the next section's hairline, so the hero has no bottom padding. */
+/* The name and bio beside the cut-out portrait, which stands in a quiet rounded tile: the figure
+   rises from the tile's bottom edge, with clear room above the head. */
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(14rem, 27rem);
-  align-items: end;
   gap: var(--space-8);
-  padding-top: clamp(3.5rem, 7vw, 7rem);
+  padding-top: clamp(2rem, 4vw, 4rem);
 }
-.hero-body { align-self: center; min-height: var(--hero-body-height, 0px); padding-bottom: clamp(var(--space-7), 5vw, 5rem); }
+.hero-body { align-self: center; min-height: var(--hero-body-height, 0px); }
 .hero-measure { position: absolute; visibility: hidden; pointer-events: none; }
 .hero-measure .hero-body { min-height: 0; }
-.hero h1 { margin-bottom: var(--space-5); font-size: var(--text-hero); font-weight: 600; line-height: 0.95; letter-spacing: -0.045em; }
-.hero-lede { font-size: var(--text-xl); line-height: 1.25; letter-spacing: -0.02em; }
-.hero-text { max-width: 36rem; margin-top: var(--space-4); color: var(--secondary); font-size: var(--text-md); line-height: 1.6; }
+.hero h1 { margin-bottom: var(--space-4); font-size: var(--text-hero); font-weight: 600; line-height: 0.95; letter-spacing: -0.045em; }
+.hero-lede { font-size: var(--text-xl); line-height: 1.25; letter-spacing: -0.025em; }
+.hero-text { max-width: 33rem; margin-top: var(--space-4); color: var(--secondary); font-size: var(--text-md); line-height: 1.6; }
 /* Links inside running text: ink at medium weight in the grey text around them; the underline
    comes on hover, so a linked paper title over two lines stays quiet. */
 .inline-links a { color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: color var(--duration), text-decoration-color var(--duration); }
 .inline-links a:hover { color: var(--accent); text-decoration-color: currentColor; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-5); }
+/* One solid button with a text link beside it. */
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-top: var(--space-5); }
 .hero-actions .button { min-height: 40px; padding-inline: 18px; }
 /* The dot sits on the first line's centre, so a status that wraps keeps it beside its first words. */
 .status { display: flex; align-items: flex-start; gap: var(--space-2); margin-top: var(--space-4); color: var(--secondary); font-size: var(--text-sm); line-height: 1.5; }
 .status::before { content: ''; flex: none; width: 6px; height: 6px; margin-top: calc(0.75em - 3px); border-radius: 50%; background: var(--accent); }
-.hero-portrait { aspect-ratio: 4 / 5; border-radius: 0; background: none; }
-.hero-portrait > img { object-position: 50% 0; }
+/* The tile is at least 4:5 and grows to the height of the text beside it, so the two share their
+   top and bottom edges wherever the text is the taller one. */
+.hero-portrait { --portrait-top: 7%; position: relative; border-radius: var(--radius-lg); }
+.hero-portrait::before { content: ''; display: block; padding-top: 125%; }
+.hero-portrait > img { position: absolute; top: var(--portrait-top); left: 0; height: calc(100% - var(--portrait-top)); object-position: 50% 0; }
 /* The hero gets its height from the room between its parts, not from larger parts. */
 @media (min-width: 861px) {
-  .hero h1 { margin-bottom: var(--space-7); }
+  .hero h1 { margin-bottom: var(--space-6); }
   .hero-text { margin-top: var(--space-6); }
   .hero-actions { margin-top: 2.5rem; }
   .hero .status { margin-top: var(--space-6); }
-  .hero-body { padding-bottom: clamp(4.5rem, 6.5vw, 6.5rem); }
 }
 
 /* ---------- Cards ---------- */
 .card { position: relative; display: flex; flex-direction: column; min-width: 0; }
-.card h3 { margin-bottom: var(--space-1); font-weight: 600; letter-spacing: -0.014em; }
+.card h3 { margin-bottom: var(--space-1); font-weight: 600; letter-spacing: -0.02em; }
 .card-text { color: var(--secondary); font-size: var(--text-sm); }
 .card-detail { margin-top: var(--space-2); color: var(--muted); font-size: var(--text-sm); }
 
@@ -444,111 +465,114 @@ summary::-webkit-details-marker { display: none; }
 .pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .pills li { padding: 1px 8px; border: 1px solid var(--line); border-radius: var(--radius-pill); color: var(--secondary); font-size: var(--text-xs); line-height: 1.5; }
 
-.contact-email {
-  font-size: var(--text-lg);
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  text-decoration: underline;
-  text-decoration-color: var(--line-strong);
-  transition: color var(--duration), text-decoration-color var(--duration);
-}
-.contact-email:hover { color: var(--accent); text-decoration-color: currentColor; }
-.contact-links { margin-top: var(--space-4); }
-
 /* ---------- Dense homepage ---------- */
-/* Work runs as full-width sections under the hero: News, Research, Software, Experience. They all
-   sit on one column grid (three columns, two below 1100px, one on phones): a news item, a figure
-   card, a role and a tool each take one column, so the same edges run down the whole page. Figures
-   sit above their text, as the photos do on the Life side; dates sit above theirs. */
-:is(#work, .contact-strip) { --cols: 3; --work-gap: clamp(1.5rem, 2.8vw, 2.5rem); }
+/* Work runs as full-width sections under the hero. Space sets them apart, not rules, and each lays
+   its content out in its own way: News as a dated list beside its heading, Research as figure cards
+   two to a row, Software three to a row with the smaller tools under a hairline, Experience as the
+   timeline over a 60/40 split. */
+:is(#work, .contact-strip) { --work-gap: clamp(1.5rem, 2.6vw, 2rem); }
 #work { --rail: 10.5rem; --rail-gap: var(--space-5); }
-.dense.dense--work { grid-template-columns: minmax(0, 1fr); gap: var(--section-gap); padding-top: 0; }
+.dense.dense--work { grid-template-columns: minmax(0, 1fr); gap: var(--section-gap); }
 /* A quiet label above a list inside a section. */
 .list-label, .items--cols .item .list-label { margin: 0; color: var(--muted); font-size: var(--text-xs); font-weight: 500; line-height: 1.5; letter-spacing: 0; }
 
 /* Life: the stories as a full-width band, then music, movies and writing in thirds, then the shelves. */
-.dense.dense--life { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--section-gap) clamp(var(--space-7), 4vw, 4rem); padding-top: 0; }
+.dense.dense--life { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--section-gap) clamp(var(--space-7), 4vw, 4rem); }
 .dense--life > * { grid-column: 1 / -1; }
 .dense--life > .panel--third { grid-column: span 4; }
 .stories.stories--band { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); }
 .stories.stories--band .item { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
-.stories.stories--band .story-media { aspect-ratio: 4 / 3; }
+.stories.stories--band .story-media { aspect-ratio: 4 / 3; border-radius: var(--radius-lg); }
+
+/* A section whose heading stands in a quarter-width column beside its content: News and contact. */
+.panel.panel--split, .contact-strip { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); column-gap: var(--work-gap); }
+
+/* News: one row per item with its date in a fixed column, hairlines between the rows. */
+.news { margin: 0; padding: 0; list-style: none; }
+.news-row { display: grid; grid-template-columns: var(--meta-col) minmax(0, 1fr); align-items: baseline; column-gap: var(--space-5); padding-block: var(--space-4); border-bottom: 1px solid var(--line); }
+.news-row:first-child { padding-top: 0.25rem; }
+.news-row:last-child { padding-bottom: 0; border-bottom: 0; }
+.news-row p { max-width: 40rem; color: var(--secondary); line-height: 1.55; }
 
 /* Research and Software entries: a figure card. The figure on top; below it the title, one line
-   with the venue or kind and its facts, the people, the summary and the actions. Cards in a row are
-   equally tall and their actions sit on the bottom edge. */
-.items.items--cols { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--space-8) var(--work-gap); }
-.items--cols .item { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: var(--space-4) 0; }
-.items--cols .item-media { aspect-ratio: 16 / 10; }
+   with the venue or kind and its facts, the people on one line, the summary and a row of text
+   actions. Cards in a row are equally tall and their actions sit on the same bottom edge. */
+.items.items--cols { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 2.5rem var(--work-gap); }
+.items--2 { --cols: 2; }
+.items--3 { --cols: 3; }
+.items--cols .item { display: flex; flex-direction: column; height: 100%; gap: 0; }
+.items--cols .item-media { flex: none; width: 100%; aspect-ratio: 16 / 10; margin-bottom: var(--space-4); border-radius: var(--radius-lg); transition: transform var(--duration-hover) ease; }
 /* A scrubbable graphic centres its own layers (see the sprite rule below), so it only takes the
    block inset. */
 .items--cols .item-media.graphic:not([data-scrub]) > :is(.graphic-ink, .graphic-accent) { inset: var(--space-4); }
 .items--cols .item-media.graphic--laion > :is(.graphic-ink, .graphic-accent) { inset-block: var(--space-3); }
-.item-body { display: flex; flex-direction: column; min-width: 0; }
-.items--cols .item h3 { margin-bottom: 3px; line-height: 1.25; }
+.item-body { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.items--cols .item h3 { margin-bottom: var(--space-1); }
 .items--cols .venue { display: flex; flex-wrap: wrap; column-gap: 0.95em; margin: 0; overflow: hidden; line-height: 1.5; }
-.item-people { margin-top: var(--space-2); color: var(--muted); font-size: var(--text-xs); line-height: 1.5; }
+.item-people { margin-top: 2px; color: var(--muted); font-size: var(--text-xs); line-height: 1.5; }
 .item-people b { color: var(--ink); font-weight: 500; }
-.items--cols .card-text { margin-top: var(--space-2); line-height: 1.55; }
-.items--cols .item-links { gap: var(--space-2); margin-top: auto; padding-top: var(--space-4); }
+.items--cols .card-text { max-width: 33rem; margin-top: var(--space-3); line-height: 1.55; }
 .item-media--photos { display: grid; place-items: center; padding: var(--space-5); }
 .item-media--photos img { width: 100%; height: 100%; object-fit: contain; }
 /* An award sits in the venue line with a small trophy. */
 .award { position: relative; display: inline-flex; align-items: center; gap: 4px; color: var(--accent); font-weight: 500; white-space: nowrap; }
 .award::before { content: '\00b7'; position: absolute; left: -0.6em; color: var(--muted); font-weight: 400; }
 .award svg { flex: none; }
-/* Chips: an entry's actions (its details dialog, a second link). They sit above the entry's
-   stretched title link. */
-.chip { position: relative; z-index: 2; display: inline-flex; align-items: center; min-height: 26px; padding: 0 11px; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); background: transparent; color: var(--ink); font: inherit; font-size: var(--text-xs); font-weight: 500; line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer; transition: color var(--duration), background-color var(--duration), border-color var(--duration); }
-.chip[href^='http']::after { content: '\2197'; content: '\2197' / ''; margin-left: 0.35em; color: var(--muted); font-weight: 400; }
-@media (hover: hover) { .chip:hover { border-color: var(--muted); background: var(--surface); } }
-/* Smaller tools close the Software grid under a hairline: a label, then one tool per column with
-   its name and one line. */
-.items--cols .item--tools { grid-column: 1 / -1; grid-template-rows: none; align-content: start; gap: var(--space-3); padding-top: var(--space-5); border-top: 1px solid var(--line); }
-.tool-list { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--space-3) var(--work-gap); margin: 0; padding: 0; list-style: none; color: var(--secondary); font-size: var(--text-sm); line-height: 1.55; }
-.tool-list a { margin-right: 0.4em; }
+/* A card's actions: a quiet row of text links on its bottom edge (its details dialog, the paper,
+   the code). They sit above the card's stretched title link. */
+.card-actions { --sep: 1.4em; display: flex; flex-wrap: wrap; margin: auto 0 0 calc(-1 * var(--sep)); padding: var(--space-4) 0 0; list-style: none; font-size: var(--text-xs); font-weight: 500; line-height: 1.5; clip-path: inset(-6px -6px -6px calc(var(--sep) - 6px)); }
+/* Every action carries a dot in the gap before it; the row clips that gap at its left edge, so the
+   first action of each line shows none, also when the row wraps. */
+.card-actions li { position: relative; padding-left: var(--sep); white-space: nowrap; }
+.card-actions li::before { content: '\00b7'; content: '\00b7' / ''; position: absolute; left: 0; width: var(--sep); color: var(--muted); font-weight: 400; text-align: center; }
+.card-actions :is(a, button) { position: relative; z-index: 2; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-decoration: none; cursor: pointer; transition: color var(--duration-hover) ease; }
+.card-actions a[href^='http']::after { content: '\2197'; content: '\2197' / ''; margin-left: 0.3em; color: var(--muted); font-weight: 400; transition: color var(--duration-hover) ease; }
+.card-actions :is(a, button):hover, .card-actions a:hover::after { color: var(--accent); }
+/* Smaller tools close the Software grid under a hairline: a label, then one tool per column, each
+   a link with its name and one line. */
+.items--cols .item--tools { display: grid; grid-template-columns: minmax(0, 1fr); grid-column: 1 / -1; height: auto; gap: var(--space-3); padding-top: var(--space-5); border-top: 1px solid var(--line); }
+.tool-list { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--space-4) var(--work-gap); margin: 0; padding: 0; list-style: none; }
+.tool { display: grid; gap: 2px; color: var(--secondary); font-size: var(--text-sm); line-height: 1.55; text-decoration: none; }
+.tool-name { color: var(--ink); font-weight: 600; transition: color var(--duration-hover) ease; }
+.tool-name::after { content: '\2197'; content: '\2197' / ''; margin-left: 0.3em; color: var(--muted); font-weight: 400; transition: color var(--duration-hover) ease; }
+.tool:hover .tool-name, .tool:hover .tool-name::after { color: var(--accent); }
 
-/* Rows: a date and the text under it, one per column, for News, roles and degrees. */
-.rows { display: grid; gap: var(--space-6) var(--work-gap); }
+/* Rows: a role or degree, its dates above the title. */
+.rows { display: grid; gap: var(--space-6); }
 .panel .rows > .entry { grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--space-1); padding: 0; border: 0; }
-.rows .entry-text { max-width: none; margin-top: 0; line-height: 1.55; }
+.rows .entry-text { max-width: 36rem; margin-top: 0; line-height: 1.55; }
 .rows .entry-title + .entry-text { margin-top: 1px; }
 .rows .entry-org { color: var(--ink); }
 .rows .entry-org + .entry-text { margin-top: var(--space-1); }
-/* News reads across: the newest item first, one per column. */
-.rows--news { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); row-gap: var(--space-5); }
 
 /* Two column stacks of panels. Space goes between panels; inside a panel, rows sit tight. */
-.dense { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: var(--space-8) clamp(var(--space-7), 5vw, 6rem); align-items: start; padding-block: var(--space-6) clamp(4rem, 8vw, 7rem); }
+.dense { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: var(--space-8) clamp(var(--space-7), 5vw, 6rem); align-items: start; padding-block: calc(var(--section-gap) * 0.8) var(--section-gap); }
 .panel { display: grid; gap: var(--space-4); align-content: start; min-width: 0; padding-top: var(--space-3); border-top: 1px solid var(--line-strong); }
 .panel-head { display: flex; align-items: baseline; gap: var(--space-2); margin-bottom: var(--space-1); }
 .panel-head h2 { font-size: var(--text-md); font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
 .panel-head .count { color: var(--muted); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
 .panel-head .link { margin-left: auto; font-size: var(--text-xs); }
 .panel-lede { max-width: var(--measure); margin-top: calc(-1 * var(--space-2)); color: var(--secondary); font-size: var(--text-sm); }
-/* On the homepage a section opens with a real heading: the page steps from the name to the
-   section, the entry title and the text. */
-:is(.dense, .contact-strip) { --section-gap: clamp(3.25rem, 5vw, 4.5rem); }
-.dense .panel, .contact-strip { gap: var(--space-5); padding-top: var(--space-4); }
+/* On the homepage a section opens with a real heading and no rule: generous space sets the
+   sections apart (96 to 120px on a desktop, 64 to 72px on a phone). */
+:is(.dense, .contact-strip) { --section-gap: clamp(4rem, 2.5rem + 6vw, 7.5rem); }
+.dense .panel { row-gap: var(--space-6); padding-top: 0; border-top: 0; }
 :is(.dense, .contact-strip) .panel-head { margin-bottom: 0; }
-:is(.dense, .contact-strip) .panel-head h2 { font-size: var(--text-xl); line-height: 1.15; letter-spacing: -0.02em; }
+:is(.dense, .contact-strip) .panel-head h2 { font-size: var(--text-xl); line-height: 1.15; letter-spacing: -0.025em; }
 :is(.dense, .contact-strip) .panel-head :is(.link, .count) { font-size: var(--text-sm); }
-.dense .panel-lede { max-width: 40rem; margin-top: calc(-1 * var(--space-2)); font-size: var(--text-md); line-height: 1.55; }
+.dense .panel-lede { max-width: 34rem; margin-top: calc(-1 * var(--space-3)); font-size: var(--text-md); line-height: 1.55; }
 
 /* Items: a small graphic beside dense text. */
 .items { display: grid; gap: var(--space-5); }
 .item { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); align-items: start; gap: var(--space-5); }
 .item-media { aspect-ratio: 4 / 3; margin: 0; }
-.item :is(h3, h4) { margin-bottom: 2px; font-size: var(--text-lg); font-weight: 600; line-height: 1.3; letter-spacing: -0.014em; }
-.item :is(h3, h4) a { text-decoration: none; transition: color var(--duration); }
+.item :is(h3, h4) { margin-bottom: 2px; font-size: var(--text-lg); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
+.item :is(h3, h4) a { text-decoration: none; transition: color var(--duration-hover) ease; }
 .item :is(h3, h4) a:hover { color: var(--accent); }
 .item .meta { margin-bottom: 2px; }
 .item .card-text { font-size: var(--text-sm); }
 .item .card-detail { margin-top: var(--space-1); font-size: var(--text-xs); line-height: 1.5; }
 .item .card-detail + .card-text { margin-top: var(--space-1); }
-.item-links { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin-top: var(--space-2); }
-.item-links .link { font-size: var(--text-xs); }
-.item-links .link:not(.stretched) { position: relative; z-index: 2; }
 .item-media.graphic > :is(.graphic-ink, .graphic-accent) { inset: var(--space-2); }
 .item-media.graphic--laion > :is(.graphic-ink, .graphic-accent) { inset: 0; }
 
@@ -559,6 +583,7 @@ summary::-webkit-details-marker { display: none; }
 :is(.items, .posts) > :nth-child(4n+4) { --tc: var(--p4); }
 /* Each figure gets a faint tint of its colour; the graphic's highlight carries the full colour. */
 :is(.item-media, .post-thumb, .project-dialog-media) { background: color-mix(in srgb, var(--tc, var(--p1)) 7%, var(--surface)); }
+:is(.item-media, .post-thumb) { border: 1px solid var(--tile-edge); }
 :is(.item-media, .post-thumb, .project-dialog-media).graphic > .graphic-ink { background: color-mix(in srgb, var(--ink) 72%, var(--tc, var(--p1))); }
 :is(.item-media, .post-thumb, .project-dialog-media, .shelf-media).graphic > .graphic-accent { background: var(--tc, var(--p1)); }
 .shelf-note .shelf-media.graphic { --tc: var(--p3); }
@@ -568,31 +593,44 @@ summary::-webkit-details-marker { display: none; }
 .venue { margin-bottom: 2px; color: var(--muted); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
 .venue b { color: var(--ink); font-weight: 600; }
 
-/* Experience: the timeline across the section, then roles over two columns and degrees in the
-   third. */
-.exp-lists { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--space-7) var(--work-gap); }
-.exp-list { display: grid; align-content: start; gap: var(--space-4); }
-.exp-list--wide { grid-column: span 2; }
-.exp-list--wide .rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Experience: the timeline across the section, then roles (60%) and degrees (40%) as two columns
+   with a hairline between them. */
+.exp-lists { --exp-gutter: clamp(1.75rem, 4vw, 4rem); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); margin-top: var(--space-4); }
+.exp-list { display: grid; align-content: start; gap: var(--space-5); }
+.exp-list:first-child { padding-right: var(--exp-gutter); }
+.exp-list + .exp-list { padding-left: var(--exp-gutter); border-left: 1px solid var(--line); }
 /* Older roles stay on the timeline; their rows open from a disclosure under the recent ones. */
 .exp-earlier { margin-top: 0; }
 .exp-earlier > summary { font-weight: 500; }
 .exp-earlier[open] > summary { margin-bottom: var(--space-5); }
 
-/* CV timeline: one bar per role or degree on a shared 2014–now axis. Its labels sit in the rail,
-   so the bars start where the text of the rows below starts. */
+/* CV timeline: one bar per role or degree on a shared 2014–now axis. Each row is a link to its
+   entry below; the labels sit in a fixed column. */
 .timeline { display: grid; gap: var(--space-2); }
-.tl-rows { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.tl-rows { display: grid; margin: 0; padding: 0; list-style: none; }
 .tl-row, .tl-axis { display: grid; grid-template-columns: var(--rail, 9.5rem) minmax(0, 1fr); align-items: center; gap: var(--rail-gap, var(--space-4)); }
+.tl-row { padding-block: 3px; border-radius: var(--radius-sm); color: inherit; text-decoration: none; }
 .tl-label { overflow: hidden; color: var(--secondary); font-size: var(--text-xs); line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
 .tl-track { position: relative; height: 10px; }
 .tl-track::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--line); }
-.tl-bar { position: absolute; top: 0; bottom: 0; left: var(--from); right: calc(100% - var(--to)); min-width: 4px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 38%, var(--paper)); }
+.tl-bar { position: absolute; top: 0; bottom: 0; left: var(--from); right: calc(100% - var(--to)); min-width: 4px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 38%, var(--paper)); transition: background-color var(--duration-hover) ease; }
 .tl-row--current .tl-bar { background: var(--accent-bright); }
 .tl-row--current .tl-label { color: var(--ink); font-weight: 500; }
 .tl-row--edu .tl-bar { background: repeating-linear-gradient(135deg, var(--muted) 0 1.5px, transparent 1.5px 4px); box-shadow: inset 0 0 0 1px var(--muted); }
 .tl-ticks { position: relative; height: 1.25rem; color: var(--muted); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
 .tl-ticks span { position: absolute; left: var(--at); transform: translateX(-50%); }
+
+/* The timeline and the lists below point at each other (scripts/experience-sync.ts): hovering or
+   focusing a bar marks its role or degree and dims the rest, and hovering a role or degree does
+   the same to the bars. */
+.tl-row, .exp-list .entry { transition: opacity var(--duration-hover) ease; }
+.tl-label, .exp-list .entry-meta, .exp-earlier > summary { transition: color var(--duration-hover) ease; }
+.has-active .tl-row:not(.is-active), .has-active .exp-list .entry:not(.is-active) { opacity: 0.55; }
+.tl-row.is-active .tl-label { color: var(--ink); }
+.tl-row.is-active .tl-bar { background: var(--accent); }
+.tl-row--edu.is-active .tl-bar { background: repeating-linear-gradient(135deg, var(--accent) 0 1.5px, transparent 1.5px 4px); box-shadow: inset 0 0 0 1px var(--accent); }
+/* An entry reached from its bar's link keeps the mark. */
+.exp-list .entry.is-active .entry-meta, .exp-list .entry:target .entry-meta, .exp-earlier.is-active > summary { color: var(--accent); }
 
 
 /* Entries inside a panel start right under its rule. */
@@ -620,26 +658,20 @@ summary::-webkit-details-marker { display: none; }
 .panel .shelf-media { margin-top: 0; }
 .panel .cover-row:last-child { border-bottom: 0; }
 
-/* Contact: the address and a line about it on the left, availability and profiles on the right. */
-.contact-strip { display: grid; padding-bottom: clamp(3rem, 6vw, 5rem); border-top: 1px solid var(--line-strong); }
-.contact-row { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); align-items: start; gap: var(--space-5) var(--work-gap); }
-.contact-side { grid-column: 2 / -1; }
-.contact-row .contact-email { text-decoration-color: transparent; }
-.contact-text { margin-top: var(--space-1); color: var(--secondary); font-size: var(--text-sm); }
-.contact-side { display: grid; gap: var(--space-3); padding-top: 0.35rem; }
-.contact-row .status { margin-top: 0; }
-.contact-row .contact-links { margin-top: 0; }
+/* Contact: a band across the foot of the page. The heading stands in the quarter column, as in
+   News; beside it the address (a click also copies it), a line about it, availability and
+   profiles. The band runs to the window's edges. */
+.contact-strip { display: grid; row-gap: var(--space-5); padding-block: clamp(3.5rem, 6vw, 5.5rem); background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); }
+.contact-body { display: grid; justify-items: start; gap: var(--space-3); min-width: 0; }
+.contact-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); }
+.contact-email { font-size: var(--text-xl); font-weight: 500; line-height: 1.15; letter-spacing: -0.025em; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 0.18em; transition: color var(--duration-hover) ease, text-decoration-color var(--duration-hover) ease; }
+.contact-email:hover { color: var(--accent); text-decoration-color: currentColor; }
+.copy-note { color: var(--muted); font-size: var(--text-xs); opacity: 0; transition: opacity var(--duration-hover) ease; }
+.copy-note.is-shown { opacity: 1; }
+.contact-text { color: var(--secondary); }
+.contact-body .status { margin-top: var(--space-3); }
+.contact-links { margin-top: 0; }
 
-/* Two columns below 1100px: smaller tools take the cell beside the third software card, and
-   degrees run two to a row under the roles. */
-@media (max-width: 1100px) {
-  :is(#work, .contact-strip) { --cols: 2; }
-  .items.items--cols { row-gap: var(--space-7); }
-  .items--cols .item--tools { grid-column: auto; padding-top: var(--space-4); }
-  .tool-list { grid-template-columns: minmax(0, 1fr); }
-  .exp-list { grid-column: 1 / -1; }
-  .exp-list .rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 @media (max-width: 960px) {
   .dense { grid-template-columns: minmax(0, 1fr); }
   .dense.dense--work { grid-template-columns: minmax(0, 1fr); }
@@ -647,33 +679,42 @@ summary::-webkit-details-marker { display: none; }
   .dense--life > .panel--third { grid-column: 1 / -1; }
   .stories.stories--band { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-5); }
 }
+/* Below 768px the split sections stack: a heading above its list, a date above its text, the
+   degrees under the roles. Software drops to two columns and its tools take the fourth cell. */
+@media (max-width: 767px) {
+  .panel.panel--split, .contact-strip { grid-template-columns: minmax(0, 1fr); }
+  .news-row { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+  .news-row:first-child { padding-top: 0; }
+  .items--3 { --cols: 2; }
+  .items--cols .item--tools { grid-column: auto; padding-top: var(--space-4); }
+  .tool-list { grid-template-columns: minmax(0, 1fr); }
+  .exp-lists { grid-template-columns: minmax(0, 1fr); }
+  .exp-list:first-child { padding-right: 0; }
+  .exp-list + .exp-list { margin-top: var(--space-7); padding: var(--space-7) 0 0; border-top: 1px solid var(--line); border-left: 0; }
+}
 @media (max-width: 600px) {
   /* On phones the chart shows every other year, so its ticks keep the size of all other meta text. */
   .tl-row, .tl-axis { grid-template-columns: 8rem minmax(0, 1fr); gap: var(--space-3); }
   .tl-ticks span:nth-child(even) { display: none; }
   .item, .stories .item, .stories.stories--band .item { grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--space-4); }
-  /* Phones: the figure sits beside the title and venue only; the rest of the entry runs the full
-     width below. Dates sit above their text. */
-  :is(#work, .contact-strip) { --cols: 1; }
-  .items.items--cols { row-gap: var(--space-6); }
-  .items--cols .item { grid-template-columns: 5.5rem minmax(0, 1fr); grid-template-rows: none; gap: 0 var(--space-4); }
-  .items--cols .item-media { aspect-ratio: 4 / 3; margin-top: 3px; }
+  /* Phones: one card per row, its figure beside the title and venue only; the rest of the card
+     runs the full width below. */
+  .items--2, .items--3 { --cols: 1; }
+  .items.items--cols { row-gap: var(--space-7); }
+  .items--cols .item:not(.item--tools) { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); height: auto; gap: 0 var(--space-4); }
+  .items--cols .item-media { aspect-ratio: 4 / 3; margin: 3px 0 0; border-radius: var(--radius); }
   .items--cols .item-media.graphic:not([data-scrub]) > :is(.graphic-ink, .graphic-accent) { inset: var(--space-2); }
   .items--cols .item-media.graphic--laion > :is(.graphic-ink, .graphic-accent) { inset-block: 0; }
   .item-media--photos { padding: var(--space-2); }
-  .items--cols .item-links { margin-top: var(--space-3); padding-top: 0; }
   .items--cols .item-body { display: contents; }
   .items--cols .item-body > :not(.item-head) { grid-column: 1 / -1; }
   .items--cols .item-people { margin-top: var(--space-3); }
-  .items--cols .item--tools { grid-column: 1 / -1; row-gap: var(--space-2); }
-  .items--cols .item--tools > * { grid-column: 1 / -1; }
-  .rows { row-gap: var(--space-4); }
-  .exp-list .rows { grid-template-columns: minmax(0, 1fr); }
-  .contact-side { grid-column: auto; padding-top: 0; }
-  .chip { min-height: 32px; padding-inline: 14px; }
+  .card-actions { padding-top: var(--space-2); }
+  .card-actions :is(a, button) { padding-block: 6px; }
+  .items--cols .item--tools { grid-column: 1 / -1; }
   .post { grid-template-columns: 6.5rem minmax(0, 1fr); }
   .stories, .stories.stories--band { grid-template-columns: minmax(0, 1fr); }
-  .stories.stories--band .story-media { aspect-ratio: 4 / 5; }
+  .stories.stories--band .story-media { aspect-ratio: 4 / 5; border-radius: var(--radius); }
 }
 
 /* ---------- Life view ---------- */
@@ -837,15 +878,15 @@ summary::-webkit-details-marker { display: none; }
 .image-viewer img { max-width: 100%; max-height: calc(94vh - 6rem); margin-inline: auto; object-fit: contain; }
 .image-viewer-close { position: absolute; top: var(--space-2); right: var(--space-2); }
 
-/* Project dialogs: an entry's "Details" chip opens a large, explorable figure and three short
-   sections. The entry's title stays its stretched link; the chip sits above that as its own target. */
+/* Project dialogs: a card's "Details" action opens a large, explorable figure and three short
+   sections. The card's title stays its stretched link; the action sits above that as its own target. */
 .project-dialog {
   width: min(100% - 2 * var(--gutter), 60rem);
   max-height: min(92vh, 56rem);
   padding: 0;
   overflow: auto;
   border: 0;
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   background: var(--raised);
   color: var(--ink);
   overscroll-behavior: contain;
@@ -859,7 +900,7 @@ html:has(.project-dialog[open]) { overflow: hidden; }
 .project-dialog-media.item-media--photos { position: relative; padding: 0; }
 .project-dialog-media.item-media--photos img { position: absolute; inset: var(--space-5); width: calc(100% - 2 * var(--space-5)); height: calc(100% - 2 * var(--space-5)); object-fit: contain; }
 .project-dialog-body { display: grid; gap: var(--space-4); padding: var(--space-6) var(--space-7) var(--space-7); }
-.project-dialog h2 { font-size: var(--text-xl); font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; }
+.project-dialog h2 { font-size: var(--text-xl); font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; }
 .project-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); margin-top: var(--space-2); padding-top: var(--space-4); border-top: 1px solid var(--line); }
 .project-facts :is(h3, h4) { margin-bottom: var(--space-1); color: var(--muted); font-size: var(--text-xs); font-weight: 500; letter-spacing: 0; }
 .project-facts p { color: var(--secondary); font-size: var(--text-sm); line-height: 1.6; }
@@ -867,11 +908,11 @@ html:has(.project-dialog[open]) { overflow: hidden; }
 .project-facts a:hover { color: var(--accent); }
 /* Work built on the project: its title, the same three facts and its own links. */
 .project-related { display: grid; gap: var(--space-3); padding-top: var(--space-4); border-top: 1px solid var(--line); }
-.project-related > h3 { font-weight: 600; letter-spacing: -0.014em; }
+.project-related > h3 { font-weight: 600; }
 .project-related .project-facts { margin-top: 0; padding-top: 0; border-top: 0; }
-.project-related .item-links { margin-top: 0; }
+.project-related .card-actions { padding-top: 0; }
 .project-dialog-head { display: grid; gap: var(--space-1); }
-.dialog-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); padding-top: var(--space-5); border-top: 1px solid var(--line); }
+.dialog-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); padding-top: var(--space-5); border-top: 1px solid var(--line); }
 .dialog-actions .button[href^='http']::after { content: '\2197'; content: '\2197' / ''; margin-left: 0.4em; opacity: 0.6; font-weight: 400; }
 @media (max-width: 720px) {
   .project-facts { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
@@ -890,6 +931,8 @@ html:has(.project-dialog[open]) { overflow: hidden; }
   color: var(--muted);
   font-size: var(--text-xs);
 }
+/* On the homepage the footer continues the contact band to the bottom of the page. */
+.layout-wide .site-footer { background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); color: var(--secondary); }
 .site-footer a { text-decoration: none; transition: color var(--duration); }
 .site-footer a:hover { color: var(--ink); }
 .site-footer p a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 0.2em; }
@@ -908,7 +951,7 @@ html:has(.project-dialog[open]) { overflow: hidden; }
   .nav-links { gap: var(--space-4); }
   /* The portrait keeps its presence at tablet widths; the name may run past its column into the
      cut-out's clear margin rather than wrap. */
-  .hero { grid-template-columns: minmax(0, 1fr) clamp(15rem, 38vw, 20rem); gap: var(--space-6); }
+  .hero { grid-template-columns: minmax(0, 1fr) clamp(14rem, 34vw, 19rem); gap: var(--space-6); }
 }
 @media (min-width: 601px) and (max-width: 860px) {
   .hero h1 { white-space: nowrap; }
@@ -940,14 +983,14 @@ html:has(.project-dialog[open]) { overflow: hidden; }
 @media (max-width: 600px) {
   /* On phones the name and lede sit beside a tinted portrait tile (head to waist), and the rest of
      the hero spans the full width below. The hero body's children join the hero grid for this. */
-  .hero { grid-template-columns: minmax(0, 1fr) 42%; column-gap: var(--space-3); row-gap: 0; align-items: center; padding-top: var(--space-6); }
+  .hero { grid-template-columns: minmax(0, 1fr) 42%; column-gap: var(--space-3); row-gap: 0; align-items: center; padding-top: var(--space-5); }
   .hero-body { display: contents; }
   .hero h1 { grid-column: 1; grid-row: 1; }
   .hero-lede { grid-column: 1; grid-row: 2; align-self: start; }
   .hero-body > :not(h1, .hero-lede) { grid-column: 1 / -1; }
   .hero-text { margin-top: var(--space-5); }
-  .hero-body > :last-child { margin-bottom: var(--section-space); }
-  .hero-portrait { grid-column: 2; grid-row: 1 / 3; place-self: stretch; aspect-ratio: 3 / 4; border-radius: var(--radius); background: var(--surface); }
+  .hero-portrait { --portrait-top: 5%; grid-column: 2; grid-row: 1 / 3; place-self: stretch; aspect-ratio: 3 / 4; border-radius: var(--radius); }
+  .hero-portrait::before { display: none; }
   .hero-portrait > img { transform: scale(1.15); transform-origin: 50% 0; }
   .entry { grid-template-columns: minmax(0, 1fr); }
   .cover-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
@@ -972,13 +1015,15 @@ html:has(.project-dialog[open]) { overflow: hidden; }
 /* ---------- Motion: small and purposeful; all of it is off with prefers-reduced-motion ---------- */
 :root { --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1); }
 
-/* Hovering a card dims the ink so the graphic's one accent element stands out. */
+/* Hovering a card lifts its figure, turns its title to the accent and dims the graphic's ink, so
+   the one accent element stands out. */
 .graphic > :is(.graphic-ink, .graphic-accent) { transition: opacity 400ms ease, transform 600ms var(--ease-out); }
 @media (hover: hover) {
   :is(.card, .shelf-note):hover .graphic > .graphic-ink { opacity: 0.35; }
   /* Explorable graphics keep their ink, since the hover is about reading them. */
   :is(.card, .shelf-note):hover .graphic:is([data-hover], [data-scrub]) > .graphic-ink { opacity: 0.6; }
-  :is(.card, .shelf-note):hover .graphic > :is(.graphic-ink, .graphic-accent) { transform: scale(1.025); }
+  .card:hover .item-media { transform: translateY(-2px); }
+  .card:hover h3 a { color: var(--accent); }
   .story-media img { transition: transform 1.2s var(--ease-out); }
   .story:hover .story-media img { transform: scale(1.03); }
 }

@@ -7,11 +7,16 @@ component class in that stylesheet.
 
 ## Direction
 
-A dense, white page. **Whitespace goes between blocks; inside a block, information sits tight.** One
-sans-serif family, compact type, hairline rules on top of every panel, and colour used sparingly: a
-muted four-colour palette appears only in data graphics and as faint tints behind them. Personality
-comes from the writing, the two portraits, the personal photos, and figures drawn from the projects'
-own data, each in its own style.
+A calm page on warm off-white paper. **Whitespace goes between blocks; inside a block, information
+sits tight.** Quality comes from proportion, alignment, whitespace and typographic contrast, not
+from decoration: no figure labels, no dot grids, no extra display font. One sans-serif family, three
+clear ink steps, and colour used sparingly: a muted four-colour palette appears only in data
+graphics and as faint tints behind them. Personality comes from the writing, the two portraits, the
+personal photos, and figures drawn from the projects' own data, each in its own style.
+
+Homepage sections are set apart by space, not by rules, and consecutive sections never repeat the
+same column grid: each lays its content out the way that content reads best. Hairlines stay where
+they clarify structure inside a section (list rows, a column split, the tools strip, the footer).
 
 Work and Life share the hero, panel, item, list-row and photo-band components. The writing index and
 articles use the same header, type scale, list rows and link styles.
@@ -26,19 +31,25 @@ at the same vertical position.
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `--paper` | `#ffffff` | `#141513` | Page background, header (92% with blur) |
-| `--surface` | `#f3f3f1` | `#1d1f1c` | Media frames, view-switch track, code, hover fills |
-| `--raised` | `#ffffff` | `#242622` | Active view-switch segment, image dialog |
-| `--ink` | `#1c1d1a` | `#ecebe6` | Headings, body, primary button fill |
-| `--secondary` | `#4d4f49` | `#bdbcb4` | Descriptions, ledes, nav links |
-| `--muted` | `#6b6d66` | `#94938b` | Metadata, dates, captions, arrows, footer |
-| `--line` | `#e7e7e3` | `#2e302c` | Rules inside panels, list rows, image hairlines |
-| `--line-strong` | `#cfcfca` | `#464942` | Panel top rules, button borders, link underlines |
+| `--paper` | `#faf9f6` | `#141513` | Page background, header (85% with a 12px blur) |
+| `--surface` | `#f1efea` | `#1d1f1c` | Media frames, the portrait tile, view-switch track, code |
+| `--raised` | `#ffffff` | `#242622` | Elevated and hover surfaces: active view-switch segment, button hover, dialogs |
+| `--band` | `#f3f1ec` | `#1b1c1a` | The contact band and homepage footer |
+| `--ink` | `#141414` | `#ecebe6` | Headings, primary button fill, names and links inside grey text |
+| `--secondary` | `#4b4b4b` | `#bdbcb4` | Body copy: descriptions, ledes, nav links |
+| `--muted` | `#727272` | `#94938b` | Metadata, dates, people, captions, arrows |
+| `--line` | `#e6e4dd` | `#2e302c` | Hairlines: list rows, column splits, footer |
+| `--line-strong` | `#d3d0c7` | `#464942` | Button borders, link underlines |
+| `--tile-edge` | black at 4% | white at 6% | 1px border that keeps the pale figure tiles crisp on the paper |
 | `--on-ink` | `#ffffff` | `#141513` | Text on ink or accent fills |
+
+`--muted` is `#727272`, not a lighter grey: it is the lightest value that keeps 13px metadata at a
+4.5:1 contrast on `--paper`.
 
 **Palette.** Four colours, `--q1` blue `#5b7cf0`, `--q2` pink `#ec7fa3`, `--q3` yellow `#e9b949` and
 `--q4` orange `#ee9560`, mapped to `--p1`…`--p4`. Life (`[data-v2-mode='life']` on `<html>`) rotates
-the mapping (pink first) and warms `--surface` to `#f5f2ee` (dark `#201d1a`). `--accent-bright` is
+the mapping (pink first) and warms the page a step further (`--paper` `#fbf8f3`, `--surface`
+`#f3eee6`, `--band` `#f5f0e8`; dark `#161412`, `#201d1a`, `#1d1a17`). `--accent-bright` is
 `--p1`; `--accent` is `--p1` mixed 78% with black (60% with white in dark mode) so text stays legible.
 
 Each research or software entry takes the next palette colour as `--tc` (`:nth-child(4n+…)`). Its frame gets a 7%
@@ -53,11 +64,11 @@ One family: **Inter** (variable, weights 400–600). **JetBrains Mono** 400 only
 
 | Token | Size | Role |
 | --- | --- | --- |
-| `--text-xs` | 13px | Metadata: dates, venue lines, people, labels, chips, captions, chart labels |
-| `--text-sm` | 14px (15px at ≤ 600px) | Secondary text and controls: summaries, news, list rows, navigation, buttons, links, status line |
-| `--text-md` | 16px | Body text: articles, the hero text, section ledes, post descriptions |
-| `--text-lg` | 18px | Item titles (`h3`), the contact email, the lede under a page title |
-| `--text-xl` | 20–26px | Section headings, `h2` in articles, the hero lede, dialog titles |
+| `--text-xs` | 13px | Metadata: dates, venue lines, people, labels, card actions, captions, chart labels |
+| `--text-sm` | 14px (15px at ≤ 600px) | Secondary text and controls: summaries, list rows, tools, navigation, buttons, links, status line |
+| `--text-md` | 16px | Body text: articles, the hero text, section ledes, news, the contact line, post descriptions |
+| `--text-lg` | 18px | Item titles (`h3`), the lede under a page title |
+| `--text-xl` | 20–26px | Section headings, `h2` in articles, the hero lede, dialog titles, the contact email |
 | `--text-2xl` | 28–38px | Page titles (`h1` on Writing, articles, 404) |
 | `--text-hero` | 48–112px (40px at ≤ 600px) | Hero name, 600 weight, −0.045em, line height 0.95 |
 
@@ -67,15 +78,19 @@ line is `--text-sm` in the hero and in the contact block, a button is `--text-sm
 item title is `--text-lg` on Work, Life and the writing index. Don't add a size between two steps;
 pick the role instead.
 
-Headings use 500, except the hero name, panel headings and item titles, which use 600. Metadata is
-sentence case in `--muted` with tabular numerals. Nothing is uppercase or letter-spaced. Anything a
+Headings use 500, except the hero name, panel headings and item titles, which use 600. They are
+set tight: −0.025em tracking (−0.02em at 18px) and a line height of 1.15 to 1.25. Body copy runs at
+1.55 to 1.6, and standalone paragraphs (the hero text, a section lede) are capped near 60
+characters a line. Metadata is sentence case in `--muted`; dates, years and figures use tabular
+numerals wherever they appear. Nothing is uppercase or letter-spaced. Anything a
 visitor reads as a sentence (descriptions, news, life stories) is at least `--text-sm`;
 `--text-xs` is for dates, labels and counts.
 
 ### Spacing
 
 `--space-1`…`--space-8`: 4, 8, 12, 16, 18, 24, 32, 44px. Gaps between homepage sections are larger
-and fluid (`clamp(4rem, 7vw, 6.5rem)`); gaps inside a panel stay at `--space-2`…`--space-5`.
+and fluid (`--section-gap`: 64px on a phone, 96 to 120px on a desktop); gaps inside a panel stay
+at `--space-2`…`--space-6`.
 
 ### Layout
 
@@ -96,47 +111,53 @@ the centered 920px column. `body` clips horizontal overflow.
 
 ### Shape and motion
 
-- Radii: `--radius-sm` 4px (covers, code), `--radius` 8px (every frame), `--radius-pill` (buttons,
-  view switch).
-- Transitions are 150ms on colour, background and border. Data graphics draw in once with a
-  left-to-right wipe when they scroll into view; hovering an entry dims its graphic's ink so the accent
-  stands out, and the availability dot pulses. `prefers-reduced-motion` turns all of this off.
+- Radii: `--radius-sm` 4px (covers, code), `--radius` 8px (small frames and thumbnails),
+  `--radius-lg` 16px (the portrait tile, figure tiles, Life photos, dialogs), `--radius-pill`
+  (the hero button, the view switch).
+- Transitions are 150ms on colour, background and border; card and timeline hovers take 200ms
+  (`--duration-hover`). Data graphics draw in once with a left-to-right wipe when they scroll into
+  view. Every card hovers the same way: its figure lifts 2px, its title takes the accent, and a
+  graphic's ink dims so its accent stands out. The availability dot pulses.
+  `prefers-reduced-motion` turns all of this off.
 
 ## Grid and breakpoints
 
-- **Hero:** `minmax(0, 1fr) | minmax(14rem, 27rem)` with a 44px gap. The copy is vertically centered;
-  the cut-out portrait is bottom-aligned and stands on the first panel's rule, so `.dense` has no
-  top padding on the homepage. The hero gets its
-  height from spacing between its parts (larger above 860px), never from larger parts.
-- **Work view:** `.dense--work`, four full-width panels under the hero: *News*, *Research*,
-  *Software* and *Experience & education*. They share one column grid, set on `#work` and the
-  contact block: `--cols` columns (three; two at ≤ 1100px; one on phones) with `--work-gap` between
-  them. A news item, a figure card, a role and a tool each take one column, so the same vertical
-  edges run from the first news item to the contact links. Figures sit above their text, like the
-  photos on the Life side, and dates sit above theirs. Don't give a list its own column widths;
-  span grid columns instead (Roles span two). Writing is linked from the navigation and listed on
-  the Life side only.
+- **Hero:** `minmax(0, 1fr) | minmax(14rem, 27rem)` with a 44px gap. The copy is vertically
+  centered beside the portrait tile, which is at least 4:5 and grows to the copy's height when
+  that is taller, so the two share their top and bottom edges. The hero gets its height from
+  spacing between its parts (larger above 860px), never from larger parts.
+- **Work view:** `.dense--work`, four full-width panels under the hero, each with its own grid:
+  *News* is a quarter-width heading column beside a dated list (`.panel--split`, 1fr | 3fr);
+  *Research* is figure cards two to a row (`.items--2`); *Software* is three to a row
+  (`.items--3`) with the smaller tools as a three-column strip under a hairline; *Experience &
+  education* is the timeline across the section over a 60/40 split with a hairline between roles
+  and degrees. No two consecutive sections repeat a grid. Writing is linked from the navigation
+  and listed on the Life side only.
 - **Life view:** `.dense--life`, also 12 columns: A bit about me as a four-column photo band, then
   Listening, Horror movie night and Writing as three `.panel--third`s, then On my shelves full width.
-- **Section rhythm:** `--section-gap` (52–72px) between homepage sections, 16px from a section's
-  rule to its heading, 18px from the heading to the content.
+- **Section rhythm:** `--section-gap` (64–120px) between homepage sections and no rule; 80% of
+  that between the hero and the first section; 24px from a heading to its content.
 
 | Breakpoint | Changes |
 | --- | --- |
 | ≤ 1000px | The article contents list is hidden |
-| ≤ 1100px | The Work grid goes from three columns to two; smaller tools take the cell beside the third software card; degrees run two to a row under the roles |
 | ≤ 960px | The Life grid becomes one column; Life stories 2×2 |
-| ≤ 860px | Hero portrait column is `clamp(15rem, 38vw, 20rem)`; the name stays on one line down to 601px and may run into the cut-out's clear margin |
+| ≤ 860px | Hero portrait column is `clamp(14rem, 34vw, 19rem)`; the name stays on one line down to 601px |
+| ≤ 767px | The split sections stack: News and contact put the heading above, a news date sits above its text, degrees go under the roles with a hairline between. Software drops to two columns and the smaller tools take the fourth cell |
 | ≤ 720px | Navigation collapses into a menu panel |
-| ≤ 600px | Everything is one column; figure cards become compact (an 88px figure beside an entry's title and venue only, the rest below at full width); stories are 104px-thumbnail rows; the hero puts name and lede beside a 3:4 tinted portrait tile; Life band photos 2×2 |
+| ≤ 600px | Everything is one column; figure cards become compact (an 88px figure beside an entry's title and venue only, the rest below at full width); stories are 104px-thumbnail rows; the hero puts name and lede beside a 3:4 portrait tile; Life band photos 2×2 |
 | ≤ 380px | Tighter header controls |
 
 ## Components
 
 ### Header and navigation
 
-- Sticky, 52px tall, translucent `--paper` with a blur and a bottom hairline.
-- Left: wordmark "Johannes Roth". Right: nav links (`--secondary`, current page in `--ink`), the view
+- Sticky, 52px tall, `--paper` at 85% with a 12px blur and a bottom hairline, so content never
+  ghosts through it.
+- Left: wordmark "Johannes Roth". On the homepage it is hidden while the hero's heading is on
+  screen (the name would stand there twice) and fades in once that has scrolled under the header:
+  the head script sets `.brand-at-top` on `<html>` before first paint, and an
+  `IntersectionObserver` in the layout script keeps it in step. It keeps its space. Right: nav links (`--secondary`, current page in `--ink`), the view
   switch and the theme toggle.
 - Nav links follow the view: Work shows *Research, Software, Writing, CV* (Writing opens the
   writing index); Life shows *About, Shelves, Writing, CV*.
@@ -152,8 +173,11 @@ visible `h1` when focus was inside the hidden view.
 
 ### Buttons and links
 
-- `.button`: pill with a `--line-strong` border; `.button--primary` fills with `--ink` and turns
-  `--accent` on hover. Each hero has one of each.
+- `.button`: pill with a `--line-strong` border, `--raised` on hover; `.button--primary` fills
+  with `--ink` and turns `--accent` on hover. Pills are for the hero's one button, the view switch
+  and a dialog's main action. Nothing on a card is a pill.
+- `.arrow-link`: the text link beside a primary button (`Get in touch →`; `↗` when it leaves the
+  site), `--ink` at 500, accent on hover.
 - `.link`: standalone text link with a `--line-strong` underline that turns accent on hover.
 - **Arrow rule:** `.link`s to `http` or `.pdf` get a muted `↗` from CSS. Internal and mail links,
   nav items, buttons and list-row titles have none.
@@ -161,30 +185,35 @@ visible `h1` when focus was inside the hidden view.
 
 ### Hero
 
-`h1` at `--text-hero` → lede (`--text-xl`) → secondary text (`--text-md`, max 36rem) → button pair
-→ optional status line with the accent dot. No eyebrow, no "now" row. On Work the secondary text is
-two sentences (`heroText` in `index.astro`): position, supervisor and topic, then applied machine
-learning. It stays that short, one paragraph of about five lines, so the name, buttons and portrait
-fit one screen; anything longer goes into a section. It names no software projects (thingsvision
-and Horrorverse live under Software). The hero's buttons are 40px tall with the same `--text-sm`
-labels as every other button; the status line follows them closely. Links inside running text (`.inline-links`) are
-`--ink` at weight 500 in the grey text around them, underlined on hover only, so a linked paper
-title over two lines stays quiet. Work uses the Oxford-shirt portrait, Life the climbing
-portrait; both are transparent 4:5 cut-outs.
+`h1` at `--text-hero` → lede (`--text-xl`) → secondary text (`--text-md`, max 33rem) → one
+primary button with an `.arrow-link` beside it → optional status line with the accent dot. No
+eyebrow, no "now" row. On Work the secondary text is two sentences (`heroText` in `index.astro`):
+position, supervisor and topic, then applied machine learning. It stays that short, one paragraph
+of about five lines, so the name, button and portrait fit one screen; anything longer goes into a
+section. It names no software projects (thingsvision and Horrorverse live under Software). The
+button is 40px tall with the same `--text-sm` label as every other button; the status line follows
+closely. Links inside running text (`.inline-links`) are `--ink` at weight 500 in the grey text
+around them, underlined on hover only, so a linked paper title over two lines stays quiet.
+
+The portrait is a transparent cut-out in a quiet tile (`.hero-portrait`: `--surface`, 16px radius,
+no pattern or caption). The figure rises from the tile's bottom edge with 7% of the tile's height
+clear above the head. Work uses the Oxford-shirt portrait, Life the climbing portrait.
 
 ### Panels
 
-`.panel` is every homepage section: a `--line-strong` top rule, then `.panel-head` (an `h2` at
-`--text-xl`, 600; an optional muted count; an optional right-aligned `.link`), an optional
-`.panel-lede` (`--text-md`, up to 40rem), and the body. The page steps from the name to the section
-heading, the entry title (`--text-lg`) and the text (`--text-sm`). On other pages `.panel` keeps its
-16px heading.
+`.panel` is every homepage section: `.panel-head` (an `h2` at `--text-xl`, 600; an optional muted
+count; an optional right-aligned `.link`), an optional `.panel-lede` (`--text-md`, up to 34rem),
+and the body. On the homepage a panel has no top rule; `--section-gap` sets it apart. The page
+steps from the name to the section heading, the entry title (`--text-lg`) and the text
+(`--text-sm`). On other pages `.panel` keeps its rule and 16px heading. `.panel--split` puts the
+heading in a quarter-width column beside the content (News; the contact band does the same).
 
 ### News
 
-`.rows.rows--news`: six dated one-liners, newest first, one per grid column with the date above
-the sentence (`news` in `index.astro`). Each links the paper, project or talk it names. The list
-reads across, so six items make two rows of three or three rows of two.
+`.news` inside a `.panel--split`: six dated one-liners, newest first (`news` in `index.astro`).
+A `.news-row` has the date in the 96px meta column (muted, tabular) and the sentence beside it at
+`--text-md`, capped at 40rem, with a hairline under every row but the last. Each links the paper,
+project or talk it names. Below 768px the heading sits above the list and a date above its text.
 
 ### Writing rows
 
@@ -194,12 +223,12 @@ in `postThumbs` in `index.astro`; a post without one spans the full row.
 
 ### Project dialogs
 
-An entry with `facts` gets a `Details` chip (`data-dialog="project-<id>"`) in its actions row; it
+An entry with `facts` gets a `Details` action (`data-dialog="project-<id>"`) in its actions row; it
 opens a native `<dialog class="project-dialog">`. The dialog
 (`src/scripts/project-dialogs.ts`) shows the entry's figure large and still explorable, its title
 and venue line, then three short sections (*What it is*, *What I did*, *What came out of it*), optional
 `.project-related` blocks for work built on it (the Conwell replication under re:vision) and its
-links as buttons (`.dialog-actions`, the first one primary). Escape, the close button and a backdrop click close it; the page behind does not scroll.
+links at the foot (`.dialog-actions`: the first a primary button, the rest `.arrow-link`s). Escape, the close button and a backdrop click close it; the page behind does not scroll.
 Entries and dialogs render from the same `research` and `software` lists, so each is written once.
 
 ### Items
@@ -207,27 +236,34 @@ Entries and dialogs render from the same `research` and `software` lists, so eac
 Research opens with a `.panel-lede`: one sentence on the approach (`researchLede`).
 
 `.item` is the one entry used for everything in Research and Software: papers, datasets,
-initiatives, apps and libraries. It is a figure card, one grid column wide: a 16:10 figure on top
-and the text below, so a section reads as rows of large figures. Below the figure (`.item-body`): the
-title at `--text-lg` (the entry's `.stretched` link), one `.venue` line (venue or kind in `--ink`,
-then year and key facts such as role, scale or usage, then an `.award` with a small trophy in the
-accent), the people (`.item-people`, own name in `--ink`), a one- or two-sentence summary, and the
-actions as chips. Cards in a row are equally tall and their chips sit on the bottom edge. Research
-lists the papers first, then the datasets and the initiative. On phones the card is compact: a
-small 4:3 figure beside the title and venue, the rest below.
+initiatives, apps and libraries. It is a figure card: a 16:10 figure tile on top (16px radius, a
+`--tile-edge` border) and the text below. Research runs two to a row so titles rarely pass two
+lines and the figures have room; Software runs three to a row. Below the figure (`.item-body`):
+the title at `--text-lg` (the entry's `.stretched` link), one `.venue` line (venue or kind in
+`--ink`, then year and key facts such as role, scale or usage, then an `.award` with a small
+trophy in the accent), the people on one line by surname (`.item-people`, "Mahner*, **Roth***,
+Lam, Bonner, Pereira & Hebart", own name in `--ink`), a one- or two-sentence summary capped at
+33rem, and the actions. A card is a flex column and its actions take `margin-top: auto`, so cards
+in a row are equally tall and their actions sit on one line. Research lists the papers first, then
+the datasets and the initiative. On phones the card is compact: a small 4:3 figure beside the
+title and venue, the rest below.
 
-`.chip` is a small pill (26px, 32px on phones) for an entry's actions: `Details` for its dialog and
-any link besides the title's. The title already carries the main link, so that one is not repeated.
+`.card-actions` is the row of text actions at the bottom of every card: `Details` for its dialog,
+then every link of the entry (`Paper ↗ · Code ↗`), the first repeating the title's target so
+each card shows where it leads. They are `--ink` at 13px and 500, accent on hover, with a muted dot
+between them; the row clips the dot before the first action of a line, also when it wraps. There
+are no pill buttons on cards.
 
 Smaller tools do not get cards (`.item--tools`, `tools` in `index.astro`): under a hairline, a
-label and then one tool per grid column with its name and one line. In the two-column grid they
-take the cell beside the third software card instead.
+label and then one tool per column, aligned with the three cards above. Each is one link block
+(`.tool`): the name in `--ink` with an arrow, one line below; the name takes the accent on hover.
+In the two-column grid they take the cell beside the third software card instead.
 
 ### List rows
 
 `.entry`: `.entry-meta` (date) in the 96px meta column beside `.entry-title` and `.entry-text`,
 separated by hairlines. On the homepage `.rows` puts the date above the text instead and drops
-the rules (News, roles, degrees), one row per grid column. `.list-label` is the quiet 13px label above a list inside a section.
+the rules (roles and degrees), stacked in one column. `.list-label` is the quiet 13px label above a list inside a section.
 
 ### No skills list
 
@@ -241,18 +277,27 @@ Experience opens with `.timeline` across the section: one row per role or degree
 a shared 2014–now axis with year ticks. Its labels have their own 10.5rem column (`--rail`).
 Labels and ticks are `--text-xs` at every width; on phones every
 other tick is hidden instead of shrinking the type. Bars are 38% ink, the current role `--accent-bright`, degrees hatched.
+Each row is a link (`a.tl-row`) to its entry below, so the chart is reachable by keyboard.
 
-Below it, `.exp-lists` on the page grid: *Roles* (`.exp-list--wide`) span two columns with two
-roles to a row, *Education* takes the third; in the two-column grid Education runs two to a row
-under the roles. A row is the date, the title, the organisation in `--ink` and one or two
+Below it, `.exp-lists` splits 60/40: *Experience* on the left, *Education* on the right behind a
+vertical hairline, each a single stacked column (under 768px Education goes below, behind a
+horizontal hairline). A row is the date, the title, the organisation in `--ink` and one or two
 sentences on what the work was (`description` in `roles` and `education`), which is where the
-page says what was built. Roles show the PhD and the three machine-learning roles before it; a
-`.toggle` ("More roles") opens the other two (`earlier: true` in `roles`). All of them stay on
+page says what was built. Experience shows the PhD and the three machine-learning roles before it;
+a `.toggle` ("More roles") opens the other two (`earlier: true` in `roles`). All of them stay on
 the timeline.
+
+The chart and the lists point at each other (`src/scripts/experience-sync.ts`). Every bar and
+entry carries `data-exp` with the same key (`key` in `roles` and `education`; the doctorate points
+at the PhD's bar with `bar`). Hovering a bar, or focusing it with the keyboard, marks its entry
+(date in the accent) and dims the other bars and entries to 55%; hovering an entry turns its bar
+to the accent the same way. A bar whose entry is in the closed "More roles" disclosure marks the
+disclosure's summary instead, and following the bar's link opens it.
 
 ### Frames and data graphics
 
-`.frame` is the only media container: 8px radius, `--surface` background, `overflow: hidden`.
+`.frame` is the only media container: `--surface` background, `overflow: hidden`, an 8px radius
+for small frames and 16px for the portrait tile, figure tiles and Life photos.
 
 Entries use figures drawn from each project's real data instead of photos or logos: hex
 halftone dots of the Horrorverse atlas, a colour contact sheet of ReLAION photos (the one real-photo
@@ -285,10 +330,12 @@ category as tooltip and alt text. "Books I found okay" stays in a `.disclosure`.
 
 ### Contact and footer
 
-`.contact-strip` closes both views: "Say hi" as a section heading, then the email at `--text-lg`
-with a line of context in the first grid column, and the availability status and profile links
-from the second column on (stacked on phones). The footer is a muted row with copyright, location and "Back to
-top".
+`.contact-strip` closes both views as a band on `--band` that runs to the window's edges and
+continues through the footer, so the page ends on its own surface. "Say hi" stands in the
+quarter-width column, as the News heading does; beside it the email at `--text-xl`, a line of
+context, the availability status and the profile links. A click on the address also copies it and
+shows "Copied" beside it for a moment (`src/scripts/copy-email.ts`); the link still opens the mail
+app. The footer is a row with copyright, location and "Back to top" behind a hairline.
 
 ### Writing index
 
@@ -330,8 +377,8 @@ and a date and reading time at `--text-xs`. Each post is fully clickable; the ti
 
 - Focus: a 2px `--accent` outline at a 3px offset on every focusable element. Programmatic focus on
   view headings shows no ring.
-- Hover changes color only, except the surface fills on buttons and icon buttons, which are limited
-  to `(hover: hover)` devices.
+- Hover changes color only, except the surface fills on buttons and icon buttons and the 2px lift
+  of a card's figure, which are limited to `(hover: hover)` devices.
 - Skip link, `inert` on the hidden view, `aria-pressed` on the theme toggle, `aria-expanded` on the
   menu, and `aria-current` on the active view and page are all kept.
 - Theme: `data-theme` on `<html>` follows the system setting (`prefers-color-scheme`) until the
@@ -340,8 +387,8 @@ and a date and reading time at `--text-xs`. Each post is fully clickable; the ti
 
 ## Adding to the system
 
-- New homepage sections are `.panel`s placed in the view's 12-column grid: full width when they
-  carry figures, paired with a section of similar weight when they are short text.
+- New homepage sections are `.panel`s, full width, with no rule above. Give a new section a
+  layout that differs from the sections before and after it.
 - New dated or indexed items are `.entry` rows. New visual items are items with a tinted
   `.frame` and a graphic drawn from real data.
 - Sizes come from the `--text-*` steps; spacing comes from `--space-*`. Colour comes only from the palette, via `--tc`.
