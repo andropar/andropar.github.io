@@ -332,7 +332,7 @@ const lifeStories = [
                 <div class="panel-head">
                   <h2 id="news-heading">News</h2>
                 </div>
-                <ul class="news inline-links" tabindex="0" aria-label="News, newest first">
+                <ul class="news inline-links" id="news-list" tabindex="0" aria-label="News, newest first">
                   {news.map(item => (
                     <li class="news-row">
                       <span class="entry-meta">{item.date}</span>
@@ -340,7 +340,7 @@ const lifeStories = [
                     </li>
                   ))}
                 </ul>
-                <button class="news-more" type="button" aria-label="Scroll to older news">Older news</button>
+                <button class="news-more" type="button" aria-controls="news-list">Older news</button>
               </section>
             </div>
           </div>

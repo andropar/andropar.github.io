@@ -145,7 +145,7 @@ the centered 920px column. `body` clips horizontal overflow.
 | ≤ 860px | Hero portrait column is `clamp(14rem, 34vw, 19rem)`; the name stays on one line down to 601px |
 | ≤ 767px | The first row stacks: Research focus, then News (no inner scrolling); the Software groups stack; the contact band puts its heading above; degrees go under the roles with a hairline between |
 | ≤ 720px | Navigation collapses into a menu panel |
-| ≤ 600px | Everything is one column; card figures shrink to 88px; stories are 104px-thumbnail rows; the hero puts name and lede beside a 3:4 portrait tile; Life band photos 2×2 |
+| ≤ 600px | Everything is one column; card figures shrink to 88px; stories are 104px-thumbnail rows; the hero puts name and lede beside a 3:4 portrait tile (on Work, with no lede, the name sits beside a 96px square portrait instead); Life band photos 2×2 |
 | ≤ 380px | Tighter header controls |
 
 ## Components
@@ -219,7 +219,8 @@ the bottom and an "Older news ↓" strip over the faded part that scrolls by mos
 `news-scroll.ts` sets `.is-end` at the end of the list, which removes the fade and hides the strip.
 A `.news-row` has the muted date above the sentence at `--text-sm`, with a hairline under every
 row but the last. Each links the paper, project or talk it names. Below 768px News goes under the
-focus text, full width, with no inner scrolling.
+focus text, full width, with no inner scrolling: it shows the three latest items, and "Older news ↓"
+under them opens the rest (`.is-open`) and goes away.
 
 ### Writing rows
 

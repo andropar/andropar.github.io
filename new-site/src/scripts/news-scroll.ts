@@ -1,9 +1,11 @@
-// News scrolls inside its column on wider screens. While there is more below, the list fades out
-// at the bottom and an "Older news" button under it scrolls down by most of a screenful. At the end
-// of the list, or when everything fits, the fade and the button go (.is-end).
+// News and its "Older news" button. Above 768px the list scrolls inside its column: while there is
+// more below, it fades out at the bottom and the button scrolls down by most of a screenful; at the
+// end of the list, or when everything fits, the fade and the button go (.is-end). On phones the list
+// shows its three latest items and the button opens the rest (.is-open), then goes.
 
 const list = document.querySelector<HTMLElement>("#news .news");
 const more = document.querySelector<HTMLButtonElement>("#news .news-more");
+const wide = window.matchMedia("(min-width: 768px)");
 
 if (list) {
   const update = () =>
@@ -15,7 +17,15 @@ if (list) {
   new ResizeObserver(update).observe(list);
   update();
 
-  more?.addEventListener("click", () =>
-    list.scrollBy({ top: list.clientHeight * 0.8, behavior: "smooth" }),
-  );
+  more?.addEventListener("click", () => {
+    if (wide.matches) {
+      list.scrollBy({ top: list.clientHeight * 0.8, behavior: "smooth" });
+      return;
+    }
+    list.classList.add("is-open");
+    // Keyboard users land on the first item that just appeared.
+    list
+      .querySelector<HTMLAnchorElement>(".news-row:nth-child(4) a")
+      ?.focus({ preventScroll: true });
+  });
 }
