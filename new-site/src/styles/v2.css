@@ -354,8 +354,7 @@ h1:focus { outline: none; }
 .hero-measure .hero-body { min-height: 0; }
 .hero h1 { margin-bottom: var(--space-4); font-size: var(--text-hero); font-weight: 600; line-height: 0.95; letter-spacing: -0.045em; }
 .hero-lede { font-size: var(--text-xl); line-height: 1.25; letter-spacing: -0.025em; }
-.hero-text { max-width: 36rem; margin-top: var(--space-4); color: var(--secondary); font-size: var(--text-md); line-height: 1.6; }
-.hero-text p + p { margin-top: var(--space-3); }
+.hero-text { max-width: 34rem; margin-top: var(--space-4); color: var(--secondary); font-size: var(--text-md); line-height: 1.6; }
 /* Links inside running text: ink at medium weight in the grey text around them; the underline
    comes on hover, so a linked paper title over two lines stays quiet. */
 .inline-links a { color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: color var(--duration), text-decoration-color var(--duration); }
@@ -467,8 +466,8 @@ summary::-webkit-details-marker { display: none; }
 .pills li { padding: 1px 8px; border: 1px solid var(--line); border-radius: var(--radius-pill); color: var(--secondary); font-size: var(--text-xs); line-height: 1.5; }
 
 /* ---------- Dense homepage ---------- */
-/* Work runs as two rows under the hero, set apart by space, not rules: Research beside News and
-   Software (2fr | 1fr), then Experience as the timeline over a 60/40 split. */
+/* Work under the hero, sections set apart by space, not rules: Research focus beside News
+   (1fr | 1fr), then Research, Software and Experience (60/40). */
 :is(#work, .contact-strip) { --work-gap: clamp(1.5rem, 2.6vw, 2rem); }
 #work { --rail: 10.5rem; --rail-gap: var(--space-5); }
 .dense.dense--work { grid-template-columns: minmax(0, 1fr); gap: var(--section-gap); }
@@ -487,28 +486,41 @@ summary::-webkit-details-marker { display: none; }
 .panel.panel--split, .contact-strip { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); column-gap: var(--work-gap); }
 
 /* News: one row per item with its date in a fixed column, hairlines between the rows. */
-/* The first row under the hero: Research in two thirds; News, then Software, in the third beside
-   it. Both columns stretch to the row and spread their cards, so they end on the same line. */
-.work-pair { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); column-gap: clamp(2rem, 4vw, 4rem); }
-.work-main, .work-side { display: flex; flex-direction: column; gap: clamp(2.5rem, 2rem + 1vw, 3rem); min-width: 0; }
+/* The first row under the hero: Research focus (the two paragraphs of the bio that follow the hero)
+   in two thirds, News in the third beside it, both ending on the same line. */
+.focus-text { color: var(--secondary); font-size: var(--text-md); line-height: 1.6; }
+.focus-text p + p { margin-top: var(--space-3); }
+.news-more { display: none; }
+@media (min-width: 768px) { .news-more { display: block; } }
+.work-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(2rem, 4vw, 4rem); }
+.work-main, .work-side { display: flex; flex-direction: column; min-width: 0; }
 .work-pair .panel:not(.panel--side) { display: flex; flex-direction: column; gap: var(--space-6); }
 .work-main .panel { flex: 1; }
-.work-main .items--cols { flex: 1; align-content: start; }
 /* Above 768px the News list counts only its minimum height (`height: 0; min-height`) towards the
-   row, so Research sets the row's height whenever it is the taller column. Software keeps its
-   natural height at the bottom of the side column and News takes what is left above it, scrolling
-   inside when its items don't fit. A fade at the bottom shows
-   there is more until the list is scrolled to its end (news-scroll.ts sets .is-end). */
+   row, so the focus text sets the row's height and News fills it, scrolling inside when its items don't
+   fit. A fade at the bottom shows there is more until the list is scrolled to its end
+   (news-scroll.ts sets .is-end). */
 @media (min-width: 768px) {
-  .work-side .panel--side { display: flex; flex: 1 1 auto; flex-direction: column; gap: var(--space-4); }
-  .work-side .news { flex: 1 1 0; height: 0; min-height: 9rem; margin-right: calc(-1 * var(--space-3)); padding-right: var(--space-3); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; mask-image: linear-gradient(to bottom, #000 calc(100% - 4rem), transparent); }
+  .work-side .panel--side { position: relative; display: flex; flex: 1 1 auto; flex-direction: column; gap: var(--space-4); }
+  .work-side .news { flex: 1 1 0; height: 0; min-height: 8rem; margin-right: calc(-1 * var(--space-3)); padding-right: var(--space-3); overflow-y: auto; overscroll-behavior: contain; mask-image: linear-gradient(to bottom, #000 calc(100% - 5rem), rgb(0 0 0 / 0.15)); }
+  /* A scrollbar that stays visible (macOS hides overlay scrollbars), so the list reads as scrollable. */
+  .work-side .news::-webkit-scrollbar { width: 4px; }
+  .work-side .news::-webkit-scrollbar-track { border-radius: 2px; background: var(--line); }
+  .work-side .news::-webkit-scrollbar-thumb { border-radius: 2px; background: var(--muted); }
+  /* The button sits on the faded bottom of the list, so the list itself ends level with the text
+     beside it, also once it is scrolled to the end and the button is gone. */
+  .news-more { position: absolute; right: 0; bottom: 0; left: 0; padding: var(--space-2) 0 0; text-align: left; border: 0; background: var(--paper); color: var(--ink); font: inherit; font-size: var(--text-xs); font-weight: 500; cursor: pointer; transition: color var(--duration-hover) ease; }
+  .news-more::after { content: ' \2193'; color: var(--muted); }
+  .news-more:hover, .news-more:hover::after { color: var(--accent); }
+  .news.is-end + .news-more { visibility: hidden; }
   .work-side .news.is-end { mask-image: none; }
   .work-side .news:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 }
-.work-side .items--cols .item { grid-template-columns: 5rem minmax(0, 1fr); }
+.item-group .items--cols .item { grid-template-columns: 5rem minmax(0, 1fr); }
+.item-group .items.items--cols { --card-gap: 1.75rem; }
 .item-summary { margin: 0; color: var(--secondary); font-size: var(--text-sm); line-height: 1.45; }
 /* Inside the row the column is the measure: the lede and summaries run its full width. */
-.work-pair .panel :is(.panel-lede, .card-text) { max-width: none; }
+.items--2 .card-text { max-width: none; }
 .panel--side .news-row { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
 .news { margin: 0; padding: 0; list-style: none; }
 .news-row { display: grid; grid-template-columns: var(--meta-col) minmax(0, 1fr); align-items: baseline; column-gap: var(--space-5); padding-block: var(--space-3); border-bottom: 1px solid var(--line); }
@@ -520,14 +532,17 @@ summary::-webkit-details-marker { display: none; }
    and the people; the summary and a row of text actions run the full width below. Cards in a row
    are equally tall and their actions sit on the same bottom edge. */
 .items.items--cols { --card-gap: 2.5rem; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-auto-rows: minmax(var(--head-min, 0px), auto) auto auto; gap: 0 var(--work-gap); margin-bottom: calc(-1 * var(--card-gap)); }
-/* Research heads are all one height: room for a three-line title, the venue and the people. */
-.items--2 { --head-min: 7rem; }
+/* Research heads are all one height: the square figure's (one-line short titles keep the text
+   beside it shorter). */
+.items--2 { --head-min: calc(6.5rem + 3px); }
 .items.items--2 .item-media { aspect-ratio: 1; }
 .items--1 { --cols: 1; }
 .items--2 { --cols: 2; }
-/* Software groups: a quiet label, the cards, and under Research tools the smaller tools as one-line
-   links. */
-.item-group { display: grid; gap: var(--space-4); }
+/* Software is its own row: Research tools and Side projects side by side, each a quiet label, its
+   cards, and under Research tools the smaller tools as one-line links. */
+.software-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-7) clamp(2rem, 4vw, 4rem); }
+.item-group { display: grid; align-content: start; gap: var(--space-4); }
+@media (max-width: 767px) { .software-groups { grid-template-columns: minmax(0, 1fr); } }
 .tool-list { display: grid; gap: var(--space-2); margin: 0; padding: var(--space-3) 0 0; border-top: 1px solid var(--line); list-style: none; }
 .tool { display: flex; flex-wrap: wrap; gap: 0 var(--space-2); color: var(--muted); font-size: var(--text-sm); line-height: 1.5; text-decoration: none; }
 .tool-name { color: var(--ink); font-weight: 600; transition: color var(--duration-hover) ease; }
@@ -552,15 +567,15 @@ summary::-webkit-details-marker { display: none; }
 .items--cols :is(.venue, .item-people) { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .items--cols .venue { margin: 0; line-height: 1.5; }
 .item-people { margin-top: 2px; color: var(--muted); font-size: var(--text-xs); line-height: 1.5; }
-.item-people b { color: var(--ink); font-weight: 500; }
+.item-people b { color: var(--ink); font-weight: 600; }
 .items--cols .card-text { max-width: 33rem; margin-top: var(--space-3); line-height: 1.55; }
 .item-media--photos { display: grid; place-items: center; padding: var(--space-2); }
 .item-media--photos img { width: 100%; height: 100%; object-fit: contain; }
-/* An award sits on its own line above the summary, with a small trophy. */
-.award { display: flex; align-items: center; gap: 4px; margin-bottom: 2px; color: var(--accent); font-size: var(--text-xs); font-weight: 500; white-space: nowrap; }
-.award svg { flex: none; }
-/* A card's actions: a quiet row of text links on its bottom edge (its details dialog, the paper,
-   the code). They sit above the card's stretched title link. */
+/* The title is a button stretched over the whole card: a click anywhere opens the card's dialog. */
+.card-open { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; transition: color var(--duration-hover) ease; }
+/* A card's actions: a quiet row of text links on its bottom edge (the paper, the code). They sit
+   above the stretched title. "Click for more" leads the row; clicks pass through it to the title. */
+.card-more { color: var(--muted); pointer-events: none; transition: color var(--duration-hover) ease; }
 .card-actions { --sep: 1.4em; display: flex; flex-wrap: wrap; margin: auto 0 0 calc(-1 * var(--sep)); padding: var(--space-4) 0 0; list-style: none; font-size: var(--text-xs); font-weight: 500; line-height: 1.5; clip-path: inset(-6px -6px -6px calc(var(--sep) - 6px)); }
 /* Every action carries a dot in the gap before it; the row clips that gap at its left edge, so the
    first action of each line shows none, also when the row wraps. */
@@ -626,45 +641,19 @@ summary::-webkit-details-marker { display: none; }
 .venue { margin-bottom: 2px; color: var(--muted); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
 .venue b { color: var(--ink); font-weight: 600; }
 
-/* Experience: the timeline across the section, then roles (60%) and degrees (40%) as two columns
-   with a hairline between them. */
+/* Experience: roles (60%) and degrees (40%) as two columns with a hairline between them. */
 .exp-lists { --exp-gutter: clamp(1.75rem, 4vw, 4rem); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); margin-top: var(--space-4); }
 .exp-list { display: grid; align-content: start; gap: var(--space-5); }
 .exp-list:first-child { padding-right: var(--exp-gutter); }
 .exp-list + .exp-list { padding-left: var(--exp-gutter); border-left: 1px solid var(--line); }
-/* Older roles stay on the timeline; their rows open from a disclosure under the recent ones. */
+/* Older roles open from a disclosure under the recent ones. */
 .list-note { margin: 0; color: var(--muted); font-size: var(--text-xs); line-height: 1.5; }
 .exp-earlier { margin-top: 0; }
 .exp-earlier > summary { font-weight: 500; }
 .exp-earlier[open] > summary { margin-bottom: var(--space-5); }
 
-/* CV timeline: one bar per role or degree on a shared 2014–now axis. Each row is a link to its
-   entry below; the labels sit in a fixed column. */
-.timeline { display: grid; gap: var(--space-2); }
-.tl-rows { display: grid; margin: 0; padding: 0; list-style: none; }
-.tl-row, .tl-axis { display: grid; grid-template-columns: var(--rail, 9.5rem) minmax(0, 1fr); align-items: center; gap: var(--rail-gap, var(--space-4)); }
-.tl-row { padding-block: 3px; border-radius: var(--radius-sm); color: inherit; text-decoration: none; }
-.tl-label { overflow: hidden; color: var(--secondary); font-size: var(--text-xs); line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
-.tl-track { position: relative; height: 10px; }
-.tl-track::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--line); }
-.tl-bar { position: absolute; top: 0; bottom: 0; left: var(--from); right: calc(100% - var(--to)); min-width: 4px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 38%, var(--paper)); transition: background-color var(--duration-hover) ease; }
-.tl-row--current .tl-bar { background: var(--accent-bright); }
-.tl-row--current .tl-label { color: var(--ink); font-weight: 500; }
-.tl-row--edu .tl-bar { background: repeating-linear-gradient(135deg, var(--muted) 0 1.5px, transparent 1.5px 4px); box-shadow: inset 0 0 0 1px var(--muted); }
-.tl-ticks { position: relative; height: 1.25rem; color: var(--muted); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
-.tl-ticks span { position: absolute; left: var(--at); transform: translateX(-50%); }
-
-/* The timeline and the lists below point at each other (scripts/experience-sync.ts): hovering or
-   focusing a bar marks its role or degree and dims the rest, and hovering a role or degree does
-   the same to the bars. */
-.tl-row, .exp-list .entry { transition: opacity var(--duration-hover) ease; }
-.tl-label, .exp-list .entry-meta, .exp-earlier > summary { transition: color var(--duration-hover) ease; }
-.has-active .tl-row:not(.is-active), .has-active .exp-list .entry:not(.is-active) { opacity: 0.55; }
-.tl-row.is-active .tl-label { color: var(--ink); }
-.tl-row.is-active .tl-bar { background: var(--accent); }
-.tl-row--edu.is-active .tl-bar { background: repeating-linear-gradient(135deg, var(--accent) 0 1.5px, transparent 1.5px 4px); box-shadow: inset 0 0 0 1px var(--accent); }
-/* An entry reached from its bar's link keeps the mark. */
-.exp-list .entry.is-active .entry-meta, .exp-list .entry:target .entry-meta, .exp-earlier.is-active > summary { color: var(--accent); }
+/* An entry reached from a link to it is marked. */
+.exp-list .entry:target .entry-meta { color: var(--accent); }
 
 
 /* Entries inside a panel start right under its rule. */
@@ -706,7 +695,7 @@ summary::-webkit-details-marker { display: none; }
 .contact-body .status { margin-top: var(--space-3); }
 .contact-links { margin-top: 0; }
 
-@media (max-width: 1279px) {
+@media (max-width: 960px) {
   .items--2 { --cols: 1; }
 }
 @media (max-width: 960px) {
@@ -728,9 +717,6 @@ summary::-webkit-details-marker { display: none; }
   .exp-list + .exp-list { margin-top: var(--space-7); padding: var(--space-7) 0 0; border-top: 1px solid var(--line); border-left: 0; }
 }
 @media (max-width: 600px) {
-  /* On phones the chart shows every other year, so its ticks keep the size of all other meta text. */
-  .tl-row, .tl-axis { grid-template-columns: 8rem minmax(0, 1fr); gap: var(--space-3); }
-  .tl-ticks span:nth-child(even) { display: none; }
   .item, .stories .item, .stories.stories--band .item { grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--space-4); }
   /* Phones: one card per row, its figure beside the title and venue only; the rest of the card
      runs the full width below. */
@@ -904,10 +890,10 @@ summary::-webkit-details-marker { display: none; }
 .image-viewer img { max-width: 100%; max-height: calc(94vh - 6rem); margin-inline: auto; object-fit: contain; }
 .image-viewer-close { position: absolute; top: var(--space-2); right: var(--space-2); }
 
-/* Project dialogs: a card's "Details" action opens a large, explorable figure and three short
-   sections. The card's title stays its stretched link; the action sits above that as its own target. */
+/* Project dialogs: a click on a card opens a narrow sheet: the card's figure small beside the title,
+   then three short sections, one under the other. */
 .project-dialog {
-  width: min(100% - 2 * var(--gutter), 60rem);
+  width: min(100% - 2 * var(--gutter), 42rem);
   max-height: min(92vh, 56rem);
   padding: 0;
   overflow: auto;
@@ -920,14 +906,16 @@ summary::-webkit-details-marker { display: none; }
 .project-dialog::backdrop { background: rgb(0 0 0 / 0.45); }
 html:has(.project-dialog[open]) { overflow: hidden; }
 .project-dialog-close { position: absolute; z-index: 3; top: var(--space-3); right: var(--space-3); background: var(--raised); }
-.project-dialog-media { aspect-ratio: 16 / 8; border-radius: 0; }
-.project-dialog-media.graphic > :is(.graphic-ink, .graphic-accent) { inset: var(--space-6); }
-.project-dialog-media.graphic--laion > :is(.graphic-ink, .graphic-accent) { inset: var(--space-5) 0; }
-.project-dialog-media.item-media--photos { position: relative; padding: 0; }
-.project-dialog-media.item-media--photos img { position: absolute; inset: var(--space-5); width: calc(100% - 2 * var(--space-5)); height: calc(100% - 2 * var(--space-5)); object-fit: contain; }
-.project-dialog-body { display: grid; gap: var(--space-4); padding: var(--space-6) var(--space-7) var(--space-7); }
+.project-dialog-media { position: relative; aspect-ratio: 1; }
+.project-dialog-media.graphic > :is(.graphic-ink, .graphic-accent) { inset: var(--space-2); }
+.project-dialog-media.graphic--laion > :is(.graphic-ink, .graphic-accent) { inset: 0; }
+.project-dialog-media.item-media--photos { display: grid; place-items: center; padding: var(--space-2); }
+.project-dialog-media.item-media--photos img { width: 100%; height: 100%; object-fit: contain; }
+.project-dialog-body { display: grid; gap: var(--space-5); padding: var(--space-6); }
+.project-dialog-head { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--space-4); align-items: start; padding-right: var(--space-7); }
+.project-dialog-title { display: grid; gap: var(--space-1); }
 .project-dialog h2 { font-size: var(--text-xl); font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; }
-.project-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); margin-top: var(--space-2); padding-top: var(--space-4); border-top: 1px solid var(--line); }
+.project-facts { display: grid; gap: var(--space-4); padding-top: var(--space-5); border-top: 1px solid var(--line); }
 .project-facts :is(h3, h4) { margin-bottom: var(--space-1); color: var(--muted); font-size: var(--text-xs); font-weight: 500; letter-spacing: 0; }
 .project-facts p { color: var(--secondary); font-size: var(--text-sm); line-height: 1.6; }
 .project-facts a { color: var(--ink); text-decoration-color: var(--line-strong); text-underline-offset: 0.2em; }
@@ -937,13 +925,11 @@ html:has(.project-dialog[open]) { overflow: hidden; }
 .project-related > h3 { font-weight: 600; }
 .project-related .project-facts { margin-top: 0; padding-top: 0; border-top: 0; }
 .project-related .card-actions { padding-top: 0; }
-.project-dialog-head { display: grid; gap: var(--space-1); }
 .dialog-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); padding-top: var(--space-5); border-top: 1px solid var(--line); }
 .dialog-actions .button[href^='http']::after { content: '\2197'; content: '\2197' / ''; margin-left: 0.4em; opacity: 0.6; font-weight: 400; }
 @media (max-width: 720px) {
-  .project-facts { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
   .project-dialog-body { padding: var(--space-5); }
-  .project-dialog-media { aspect-ratio: 4 / 3; }
+  .project-dialog-head { grid-template-columns: 5rem minmax(0, 1fr); }
 }
 
 /* ---------- Footer ---------- */
@@ -1049,12 +1035,12 @@ html:has(.project-dialog[open]) { overflow: hidden; }
   /* Explorable graphics keep their ink, since the hover is about reading them. */
   :is(.card, .shelf-note):hover .graphic:is([data-hover], [data-scrub]) > .graphic-ink { opacity: 0.6; }
   .card:hover .item-media { transform: translateY(-2px); }
-  .card:hover h3 a { color: var(--accent); }
+  .card:hover :is(h3 a, .card-open, .card-more) { color: var(--accent); }
   .story-media img { transition: transform 1.2s var(--ease-out); }
   .story:hover .story-media img { transform: scale(1.03); }
 }
 
-/* Graphics draw in and timeline bars grow once they scroll into view. The head script sets
+/* Graphics draw in once they scroll into view. The head script sets
    .reveal-ready before first paint; the layout script adds .is-visible. */
 .reveal-ready .graphic > :is(.graphic-ink, .graphic-accent) { clip-path: inset(0 100% 0 0); }
 .reveal-ready .graphic.is-visible > :is(.graphic-ink, .graphic-accent) {

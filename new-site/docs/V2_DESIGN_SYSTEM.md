@@ -55,8 +55,7 @@ the mapping (pink first) and warms the page a step further (`--paper` `#fbf8f3`,
 Each research or software entry takes the next palette colour as `--tc` (`:nth-child(4n+…)`). Its frame gets a 7%
 tint of `--tc` over `--surface`, the graphic's ink is `--ink` mixed with 28% `--tc`, and the graphic's
 single accent element is the full `--tc`. Nothing else on the page is coloured, apart from `--accent`
-on hover and focus, the availability dot, the active view-switch dot, the current role's timeline bar,
-and the award note. Life photos share one warm grade (`.photo-grade`).
+on hover and focus, the availability dot, and the active view-switch dot. Life photos share one warm grade (`.photo-grade`).
 
 ### Typography
 
@@ -66,13 +65,14 @@ One family: **Inter** (variable, weights 400–600). **JetBrains Mono** 400 only
 | --- | --- | --- |
 | `--text-xs` | 13px | Metadata: dates, venue lines, people, labels, card actions, captions, chart labels |
 | `--text-sm` | 14px (15px at ≤ 600px) | Secondary text and controls: summaries, list rows, tools, navigation, buttons, links, status line |
-| `--text-md` | 16px | Body text: articles, the hero text, section ledes, the contact line, post descriptions |
+| `--text-md` | 16px | Body text: articles, the hero text, the Research focus text, section ledes, the contact line, post descriptions, card titles on Work |
 | `--text-lg` | 18px | Item titles (`h3`), the lede under a page title |
 | `--text-xl` | 20–26px | Section headings, `h2` in articles, the hero lede, dialog titles, the contact email |
 | `--text-2xl` | 28–38px | Page titles (`h1` on Writing, articles, 404) |
 | `--text-hero` | 48–112px (40px at ≤ 600px) | Hero name, 600 weight, −0.045em, line height 0.95 |
 
-These seven sizes are the whole scale. Every `font-size` in `v2.css` is one of these tokens (inline
+These seven sizes are the whole scale. The Work view uses only five of them: 13, 14, 16 and 26px
+and the name (the hero text and the Research focus text are both 16px; card titles are 16px). Every `font-size` in `v2.css` is one of these tokens (inline
 code at `0.875em` is the one exception), and a role has the same size wherever it appears: a status
 line is `--text-sm` in the hero and in the contact block, a button is `--text-sm` everywhere, an
 item title is `--text-lg` on Work, Life and the writing index. Don't add a size between two steps;
@@ -114,7 +114,7 @@ the centered 920px column. `body` clips horizontal overflow.
 - Radii: `--radius-sm` 4px (covers, code), `--radius` 8px (small frames and thumbnails),
   `--radius-lg` 16px (the portrait tile, figure tiles, Life photos, dialogs), `--radius-pill`
   (the hero button, the view switch).
-- Transitions are 150ms on colour, background and border; card and timeline hovers take 200ms
+- Transitions are 150ms on colour, background and border; card hovers take 200ms
   (`--duration-hover`). Data graphics draw in once with a left-to-right wipe when they scroll into
   view. Every card hovers the same way: its figure lifts 2px, its title takes the accent, and a
   graphic's ink dims so its accent stands out. The availability dot pulses.
@@ -126,11 +126,11 @@ the centered 920px column. `body` clips horizontal overflow.
   centered beside the portrait tile, which is at least 4:5 and grows to the copy's height when
   that is taller, so the two share their top and bottom edges. The hero gets its height from
   spacing between its parts (larger above 860px), never from larger parts.
-- **Work view:** `.dense--work`, two rows under the hero. The first (`.work-pair`, 2fr | 1fr)
-  has *Research* as compact cards two to a row (one below 1280px) in two thirds, and *News* above *Software* in
-  the third beside it; both columns end on the same line (see News). Then *Experience &
-  education* is the timeline across the section over a 60/40 split with a hairline between roles
-  and degrees. No two consecutive sections repeat a grid. Writing is linked from the navigation
+- **Work view:** `.dense--work`. Under the hero, `.work-pair` (1fr | 1fr) puts *Research focus*
+  (`#focus`, two paragraphs of the bio) beside *News*, both ending on the same line (see News).
+  Then *Research* full width as cards two to a row (one at ≤ 960px), *Software* as two groups side
+  by side (*Research tools* | *Side projects*), and *Experience & education* as a 60/40 split with
+  a hairline between roles and degrees. No two consecutive sections repeat a grid. Writing is linked from the navigation
   and listed on the Life side only.
 - **Life view:** `.dense--life`, also 12 columns: A bit about me as a four-column photo band, then
   Listening, Horror movie night and Writing as three `.panel--third`s, then On my shelves full width.
@@ -142,7 +142,7 @@ the centered 920px column. `body` clips horizontal overflow.
 | ≤ 1000px | The article contents list is hidden |
 | ≤ 960px | The Life grid becomes one column; Life stories 2×2 |
 | ≤ 860px | Hero portrait column is `clamp(14rem, 34vw, 19rem)`; the name stays on one line down to 601px |
-| ≤ 767px | The first row stacks: Research, then News (no inner scrolling), then Software; the contact band puts its heading above; degrees go under the roles with a hairline between |
+| ≤ 767px | The first row stacks: Research focus, then News (no inner scrolling); the Software groups stack; the contact band puts its heading above; degrees go under the roles with a hairline between |
 | ≤ 720px | Navigation collapses into a menu panel |
 | ≤ 600px | Everything is one column; card figures shrink to 88px; stories are 104px-thumbnail rows; the hero puts name and lede beside a 3:4 portrait tile; Life band photos 2×2 |
 | ≤ 380px | Tighter header controls |
@@ -187,8 +187,9 @@ visible `h1` when focus was inside the hidden view.
 `h1` at `--text-hero`, then a lede (`--text-xl`, Life only), then the secondary text (`--text-md`,
 max 36rem, 12px between paragraphs), one primary button with an `.arrow-link` beside it, and an
 optional status line with the accent dot. No eyebrow, no "now" row. On Work there is no lede line:
-the name is followed directly by Johannes's bio in three paragraphs (`heroText` in `index.astro`,
-his wording; change it only with him). The portrait tile grows with the text. The
+the name is followed directly by the first paragraph of Johannes's bio (`heroText` in
+`index.astro`, his wording; change it only with him). The other two paragraphs are the Research
+focus section under the hero (`focusText`, `.focus-text`, 16px like the hero text). The portrait tile grows with the text. The
 button is 40px tall with the same `--text-sm` label as every other button; the status line follows
 closely. Links inside running text (`.inline-links`) are `--ink` at weight 500 in the grey text
 around them, underlined on hover only, so a linked paper title over two lines stays quiet.
@@ -208,15 +209,16 @@ heading in a quarter-width column beside the content (News; the contact band doe
 
 ### News
 
-`.news` inside a `.panel--side`: six dated one-liners, newest first (`news` in `index.astro`).
-It sits in the side column above Software, beside Research (`.work-pair`), so it is near the top
-without leading the page. The News list counts only its minimum height towards the row (`height: 0;
-min-height: 9rem` above 768px), so Research sets the row's height; Software keeps its natural height at the bottom of the side column and News fills
-the rest, scrolling inside with a fade at the bottom if its items don't fit (`news-scroll.ts`
-removes the fade at the end of the list). Above 1280px, where Research runs two to a row, News
-shows two or three items and scrolls; below that it fits. A `.news-row` has the muted date above the sentence at `--text-sm`, with a hairline under
-every row but the last. Each links the paper, project or talk it names. Below 768px News goes
-under Research, full width.
+`.news` inside a `.panel--side`: dated one-liners, newest first (`news` in `index.astro`), from the
+Cosyne 2021 poster to the NeurIPS 2026 paper. It sits beside the Research focus text
+(`.work-pair`). Above 768px the list counts only its minimum height towards the row (`height: 0;
+min-height: 8rem`), so the text sets the row's height and the list ends on its last line, also
+when scrolled to the end. The list scrolls inside, with an always-visible 4px scrollbar, a fade at
+the bottom and an "Older news ↓" strip over the faded part that scrolls by most of a screenful;
+`news-scroll.ts` sets `.is-end` at the end of the list, which removes the fade and hides the strip.
+A `.news-row` has the muted date above the sentence at `--text-sm`, with a hairline under every
+row but the last. Each links the paper, project or talk it names. Below 768px News goes under the
+focus text, full width, with no inner scrolling.
 
 ### Writing rows
 
@@ -226,41 +228,40 @@ in `postThumbs` in `index.astro`; a post without one spans the full row.
 
 ### Project dialogs
 
-An entry with `facts` gets a `Details` action (`data-dialog="project-<id>"`) in its actions row; it
-opens a native `<dialog class="project-dialog">`. The dialog
-(`src/scripts/project-dialogs.ts`) shows the entry's figure large and still explorable, its title
-and venue line, then three short sections (*What it is*, *What I did*, *What came out of it*), optional
-`.project-related` blocks for work built on it (the Conwell replication under re:vision) and its
-links at the foot (`.dialog-actions`: the first a primary button, the rest `.arrow-link`s). Escape, the close button and a backdrop click close it; the page behind does not scroll.
-Entries and dialogs render from the same `research` and `software` lists, so each is written once.
+Every Research and Software card opens a native `<dialog class="project-dialog">`: the card's title
+is a `button.stretched.card-open` (`data-dialog="project-<id>"`) over the whole card, and the action
+row starts with a muted "Click for more" that clicks pass through. The dialog
+(`src/scripts/project-dialogs.ts`) is narrow (42rem): the card's figure as a 104px square beside the
+title, venue line and people, then three short sections one under the other (*What it is*, *What I
+did*, *What came out of it*), optional `.project-related` blocks for work built on it (ReLAION-natural
+under the sampling paper; re:vision and the Conwell replication under LAION-fMRI) and its links at
+the foot (`.dialog-actions`: the first a primary button, the rest `.arrow-link`s). Escape, the close
+button and a backdrop click close it; the page behind does not scroll. Entries and dialogs render
+from the same `research` and `software` lists, so each is written once.
 
 ### Items
 
-Research opens with a `.panel-lede`: one sentence on the approach (`researchLede`).
-
-`.item` is the one entry used for everything in Research and Software: papers, datasets,
-initiatives, apps and libraries. It is a compact card. In Research (two to a row above 1280px,
-one below) a square 104px figure tile (8px radius, a `--tile-edge` border) sits beside the head:
-the title at `--text-md`, one `.venue` line (venue or kind in `--ink`, year, one key fact) and the
+`.item` is the one entry used for everything in Research and Software. It is a compact card: a
+square 104px figure tile (8px radius, a `--tile-edge` border) beside the head: the title at
+`--text-md` (a `short` title of one line where the full one is long; the full title is in the
+dialog and the tooltip), one `.venue` line (venue or kind in `--ink`, year, one key fact) and the
 people on one line (`.item-people`, three names then "… & Hebart" for long lists, own name in
-`--ink`). Venue and people never wrap (ellipsis as a last resort, so keep them short). Below, at
-full width: an `.award` line with a small trophy where there is one, the summary, and the actions.
-Every head row is at least `--head-min` (7rem) tall, room for a three-line title, so all heads
-match. Each card spans three rows of the list's grid as a subgrid (head, summary, actions), so
-cards side by side start their summaries and actions on the same lines. Research lists the papers
-first, then the datasets and the initiative.
+`--ink` at 600). Venue and people never wrap. Below, at full width: the summary (about 200
+characters, three lines at two to a row, so the cards match) and the actions. Every head row is at
+least `--head-min` tall, so all heads match. Each card spans three rows of the list's grid as a
+subgrid (head, summary, actions), so cards side by side start their summaries and actions on the
+same lines. An award goes into the summary as a sentence, not a badge. Research is ordered by date,
+newest first.
 
-Software sits in the side column (`.item--side` cards, 80px 4:3 figure) in two `.item-group`s
-under a `.list-label`: *Research tools* (thingsvision, then the smaller tools as one-line links in
-a `.tool-list`: the name in `--ink` with an arrow and a few muted words) and *Side projects*
-(Horrorverse, Scribble). A side card puts its summary beside the figure (`.item-summary`) in place
-of the venue line and has no summary row; the kind and the numbers are in its Details dialog.
+Software has two `.item-group`s side by side under `.list-label`s: *Research tools* (thingsvision,
+then the smaller tools as one-line links in a `.tool-list`: the name in `--ink` with an arrow and a
+few muted words) and *Side projects* (Horrorverse, Scribble). These `.item--side` cards put their
+summary beside the figure (`.item-summary`) in place of the venue line and have no summary row.
 
-`.card-actions` is the row of text actions at the bottom of every card: `Details` for its dialog,
-then every link of the entry (`Paper ↗ · Code ↗`), the first repeating the title's target so
-each card shows where it leads. They are `--ink` at 13px and 500, accent on hover, with a muted dot
-between them; the row clips the dot before the first action of a line, also when it wraps. There
-are no pill buttons on cards.
+`.card-actions` is the row at the bottom of every card: "Click for more" (muted), then every link
+of the entry (`Paper ↗ · Code ↗`). Links are `--ink` at 13px and 500, accent on hover, with a muted
+dot between them; the row clips the dot before the first action of a line, also when it wraps.
+There are no pill buttons on cards.
 
 ### List rows
 
@@ -274,28 +275,15 @@ There is no skills section, tools row or per-role tags. Tools are named in the t
 project they were used in, and the full CV (linked from the Experience & education header) carries
 the keyword list.
 
-### Timeline
+### Experience and education
 
-Experience opens with `.timeline` across the section: one row per role or degree (label | track) on
-a shared 2014–now axis with year ticks. Its labels have their own 10.5rem column (`--rail`).
-Labels and ticks are `--text-xs` at every width; on phones every
-other tick is hidden instead of shrinking the type. Bars are 38% ink, the current role `--accent-bright`, degrees hatched.
-Each row is a link (`a.tl-row`) to its entry below, so the chart is reachable by keyboard.
-
-Below it, `.exp-lists` splits 60/40: *Experience* on the left, *Education* on the right behind a
-vertical hairline, each a single stacked column (under 768px Education goes below, behind a
-horizontal hairline). A row is the date, the title, the organisation in `--ink` and one or two
-sentences on what the work was (`description` in `roles` and `education`), which is where the
-page says what was built. Experience shows the PhD and the three machine-learning roles before it;
-a `.toggle` ("More roles") opens the other two (`earlier: true` in `roles`). All of them stay on
-the timeline. Education ends in a `.list-note` (13px, muted) that explains the German grade scale.
-
-The chart and the lists point at each other (`src/scripts/experience-sync.ts`). Every bar and
-entry carries `data-exp` with the same key (`key` in `roles` and `education`; the doctorate points
-at the PhD's bar with `bar`). Hovering a bar, or focusing it with the keyboard, marks its entry
-(date in the accent) and dims the other bars and entries to 55%; hovering an entry turns its bar
-to the accent the same way. A bar whose entry is in the closed "More roles" disclosure marks the
-disclosure's summary instead, and following the bar's link opens it.
+`.exp-lists` splits 60/40: *Experience* on the left, *Education* on the right behind a vertical
+hairline, each a single stacked column (under 768px Education goes below, behind a horizontal
+hairline). There is no chart. A row is the date, the title, the organisation in `--ink` and one or
+two sentences on what the work was (`description` in `roles` and `education`). Experience shows the
+PhD and the three machine-learning roles before it; a `.toggle` ("More roles") opens the other two
+(`earlier: true` in `roles`). Education ends in a `.list-note` (13px, muted) that explains the
+German grade scale.
 
 ### Frames and data graphics
 
