@@ -66,7 +66,7 @@ One family: **Inter** (variable, weights 400–600). **JetBrains Mono** 400 only
 | --- | --- | --- |
 | `--text-xs` | 13px | Metadata: dates, venue lines, people, labels, card actions, captions, chart labels |
 | `--text-sm` | 14px (15px at ≤ 600px) | Secondary text and controls: summaries, list rows, tools, navigation, buttons, links, status line |
-| `--text-md` | 16px | Body text: articles, the hero text, section ledes, news, the contact line, post descriptions |
+| `--text-md` | 16px | Body text: articles, the hero text, section ledes, the contact line, post descriptions |
 | `--text-lg` | 18px | Item titles (`h3`), the lede under a page title |
 | `--text-xl` | 20–26px | Section headings, `h2` in articles, the hero lede, dialog titles, the contact email |
 | `--text-2xl` | 28–38px | Page titles (`h1` on Writing, articles, 404) |
@@ -127,9 +127,10 @@ the centered 920px column. `body` clips horizontal overflow.
   that is taller, so the two share their top and bottom edges. The hero gets its height from
   spacing between its parts (larger above 860px), never from larger parts.
 - **Work view:** `.dense--work`, four full-width panels under the hero, each with its own grid:
-  *News* is a quarter-width heading column beside a dated list (`.panel--split`, 1fr | 3fr);
   *Research* is figure cards two to a row (`.items--2`); *Software* is three to a row
-  (`.items--3`) with the smaller tools as a three-column strip under a hairline; *Experience &
+  (`.items--3`) with the smaller tools as a three-column strip under a hairline; *News* is a
+  quarter-width heading column beside a compact dated list (`.panel--split`, 1fr | 3fr), placed
+  after the work so the work comes first; *Experience &
   education* is the timeline across the section over a 60/40 split with a hairline between roles
   and degrees. No two consecutive sections repeat a grid. Writing is linked from the navigation
   and listed on the Life side only.
@@ -211,8 +212,9 @@ heading in a quarter-width column beside the content (News; the contact band doe
 ### News
 
 `.news` inside a `.panel--split`: six dated one-liners, newest first (`news` in `index.astro`).
+It sits after Software, not under the hero: the work comes first, news is a secondary record.
 A `.news-row` has the date in the 96px meta column (muted, tabular) and the sentence beside it at
-`--text-md`, capped at 40rem, with a hairline under every row but the last. Each links the paper,
+`--text-sm`, capped at 40rem, with a hairline under every row but the last. Each links the paper,
 project or talk it names. Below 768px the heading sits above the list and a date above its text.
 
 ### Writing rows
@@ -285,7 +287,7 @@ horizontal hairline). A row is the date, the title, the organisation in `--ink` 
 sentences on what the work was (`description` in `roles` and `education`), which is where the
 page says what was built. Experience shows the PhD and the three machine-learning roles before it;
 a `.toggle` ("More roles") opens the other two (`earlier: true` in `roles`). All of them stay on
-the timeline.
+the timeline. Education ends in a `.list-note` (13px, muted) that explains the German grade scale.
 
 The chart and the lists point at each other (`src/scripts/experience-sync.ts`). Every bar and
 entry carries `data-exp` with the same key (`key` in `roles` and `education`; the doctorate points

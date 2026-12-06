@@ -225,7 +225,7 @@ const education = [
 // The roles list shows the PhD and the two roles before it; older ones sit in a disclosure below.
 const experienceLists = [
   { title: 'Experience', rows: roles.filter(role => !role.earlier), more: roles.filter(role => role.earlier), moreLabel: 'More roles, 2018–2021' },
-  { title: 'Education', id: 'education', rows: education, more: [] },
+  { title: 'Education', id: 'education', rows: education, more: [], note: 'Grades on the German scale: 1.0 is the best, 4.0 the lowest pass.' },
 ];
 // Role and degree spans share one scale, so the bars in the date column are comparable.
 const now = new Date();
@@ -267,20 +267,6 @@ const lifeStories = [
     </section>
 
     <div class="dense dense--work">
-      <section class="panel panel--split" id="news" aria-labelledby="news-heading">
-        <div class="panel-head">
-          <h2 id="news-heading">News</h2>
-        </div>
-        <ul class="news inline-links">
-          {news.map(item => (
-            <li class="news-row">
-              <span class="entry-meta">{item.date}</span>
-              <p set:html={item.text} />
-            </li>
-          ))}
-        </ul>
-      </section>
-
       {sections.map(section => (
         <section class="panel" id={section.id} aria-labelledby={`${section.id}-heading`}>
           <div class="panel-head">
@@ -325,6 +311,20 @@ const lifeStories = [
         </section>
       ))}
 
+      <section class="panel panel--split" id="news" aria-labelledby="news-heading">
+        <div class="panel-head">
+          <h2 id="news-heading">News</h2>
+        </div>
+        <ul class="news inline-links">
+          {news.map(item => (
+            <li class="news-row">
+              <span class="entry-meta">{item.date}</span>
+              <p set:html={item.text} />
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section class="panel" id="experience" aria-labelledby="experience-heading">
         <div class="panel-head">
           <h2 id="experience-heading">Experience & education</h2>
@@ -365,6 +365,7 @@ const lifeStories = [
                 );
                 return n === 0 ? rows : <details class="toggle exp-earlier"><summary>{list.moreLabel}</summary>{rows}</details>;
               })}
+              {list.note && <p class="list-note">{list.note}</p>}
             </div>
           ))}
         </div>
