@@ -519,6 +519,7 @@ summary::-webkit-details-marker { display: none; }
    are equally tall and their actions sit on the same bottom edge. */
 .items.items--cols { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 2.5rem var(--work-gap); }
 .items--1 { --cols: 1; }
+.items--2 { --cols: 2; }
 .items--cols .item { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 0 var(--space-4); height: 100%; }
 .items--cols .item-body { display: contents; }
 .items--cols .item-head { grid-column: 2; grid-row: 1; align-self: start; }
@@ -688,6 +689,9 @@ summary::-webkit-details-marker { display: none; }
 .contact-body .status { margin-top: var(--space-3); }
 .contact-links { margin-top: 0; }
 
+@media (max-width: 1099px) {
+  .items--2 { --cols: 1; }
+}
 @media (max-width: 960px) {
   .dense { grid-template-columns: minmax(0, 1fr); }
   .dense.dense--work { grid-template-columns: minmax(0, 1fr); }

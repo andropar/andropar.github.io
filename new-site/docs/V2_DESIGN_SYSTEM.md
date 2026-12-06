@@ -127,7 +127,7 @@ the centered 920px column. `body` clips horizontal overflow.
   that is taller, so the two share their top and bottom edges. The hero gets its height from
   spacing between its parts (larger above 860px), never from larger parts.
 - **Work view:** `.dense--work`, two rows under the hero. The first (`.work-pair`, 2fr | 1fr)
-  has *Research* as one column of compact cards in two thirds, and *News* above *Software* in
+  has *Research* as compact cards two to a row (one below 1100px) in two thirds, and *News* above *Software* in
   the third beside it; both columns end on the same line (see News). Then *Experience &
   education* is the timeline across the section over a 60/40 split with a hairline between roles
   and degrees. No two consecutive sections repeat a grid. Writing is linked from the navigation
@@ -214,7 +214,8 @@ It sits in the side column above Software, beside Research (`.work-pair`), so it
 without leading the page. Research alone sets the row's height (`contain: size` on `.work-side`
 above 768px); Software keeps its natural height at the bottom of the side column and News fills
 the rest, scrolling inside with a fade at the bottom if its items don't fit (`news-scroll.ts`
-removes the fade at the end of the list). With the current content it fits without scrolling. A `.news-row` has the muted date above the sentence at `--text-sm`, with a hairline under
+removes the fade at the end of the list). Above 1100px, where Research runs two to a row, News
+shows two or three items and scrolls; below that it fits. A `.news-row` has the muted date above the sentence at `--text-sm`, with a hairline under
 every row but the last. Each links the paper, project or talk it names. Below 768px News goes
 under Research, full width.
 
@@ -239,7 +240,7 @@ Entries and dialogs render from the same `research` and `software` lists, so eac
 Research opens with a `.panel-lede`: one sentence on the approach (`researchLede`).
 
 `.item` is the one entry used for everything in Research and Software: papers, datasets,
-initiatives, apps and libraries. It is a compact card, one per row: a small 4:3 figure tile (104px
+initiatives, apps and libraries. It is a compact card (two to a row in Research above 1100px, one per row in Software): a small 4:3 figure tile (104px
 in Research, 80px in the side column; 8px radius, a `--tile-edge` border) beside the head, which
 is the title at `--text-lg` (the entry's `.stretched` link), one `.venue` line (venue or kind in
 `--ink`, then year and key facts such as role, scale or usage, then an `.award` with a small
