@@ -478,6 +478,11 @@ summary::-webkit-details-marker { display: none; }
 .dense.dense--life { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--section-gap) clamp(var(--space-7), 4vw, 4rem); }
 .dense--life > * { grid-column: 1 / -1; }
 .dense--life > .panel--third { grid-column: span 4; }
+.dense--life > .panel--two-thirds { grid-column: span 8; }
+/* Life's Writing: the four latest posts, two to a row, text only, each under a hairline so the rows line up. */
+.posts--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-7); }
+.posts--2 .post, .posts--2 .post + .post { grid-template-columns: minmax(0, 1fr); padding-top: var(--space-4); border-top: 1px solid var(--line); }
+@media (max-width: 600px) { .posts--2 { grid-template-columns: minmax(0, 1fr); } }
 .stories.stories--band { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); }
 .stories.stories--band .item { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
 .stories.stories--band .story-media { aspect-ratio: 4 / 3; border-radius: var(--radius-lg); }
@@ -520,7 +525,7 @@ summary::-webkit-details-marker { display: none; }
 .item-group .items.items--cols { --card-gap: 1.75rem; }
 .item-summary { margin: 0; color: var(--secondary); font-size: var(--text-sm); line-height: 1.45; }
 /* Inside the row the column is the measure: the lede and summaries run its full width. */
-.items--2 .card-text { max-width: none; }
+.items--2 .card-text { max-width: 35rem; }
 .panel--side .news-row { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
 .news { margin: 0; padding: 0; list-style: none; }
 .news-row { display: grid; grid-template-columns: var(--meta-col) minmax(0, 1fr); align-items: baseline; column-gap: var(--space-5); padding-block: var(--space-3); border-bottom: 1px solid var(--line); }
@@ -702,7 +707,7 @@ summary::-webkit-details-marker { display: none; }
   .dense { grid-template-columns: minmax(0, 1fr); }
   .dense.dense--work { grid-template-columns: minmax(0, 1fr); }
   .dense.dense--life { grid-template-columns: minmax(0, 1fr); }
-  .dense--life > .panel--third { grid-column: 1 / -1; }
+  .dense--life > :is(.panel--third, .panel--two-thirds) { grid-column: 1 / -1; }
   .stories.stories--band { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-5); }
 }
 /* Below 768px everything stacks: Research, News, Software; a heading above its list, a date above

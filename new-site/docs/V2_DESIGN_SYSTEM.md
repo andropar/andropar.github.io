@@ -133,7 +133,8 @@ the centered 920px column. `body` clips horizontal overflow.
   a hairline between roles and degrees. No two consecutive sections repeat a grid. Writing is linked from the navigation
   and listed on the Life side only.
 - **Life view:** `.dense--life`, also 12 columns: A bit about me as a four-column photo band, then
-  Listening, Horror movie night and Writing as three `.panel--third`s, then On my shelves full width.
+  Listening (a `.panel--third`) beside Writing (`.panel--two-thirds`: the latest posts as text, two to
+  a row, each under a hairline), then On my shelves full width.
 - **Section rhythm:** `--section-gap` (64–120px) between homepage sections and no rule; 80% of
   that between the hero and the first section; 24px from a heading to its content.
 
@@ -310,8 +311,8 @@ Work has no photos; a small footer link ("Off the clock" / "Back to work") switc
 
 ### Shelves
 
-Listening (Spotify embed; named so it does not repeat the "Music" story about the band) and Horror
-movie night (the atlas graphic) are 152px media blocks. The cover
+Listening is the Spotify embed alone (152px; named so it does not repeat the "Music" story about
+the band). The cover
 wall has "Reading now" (accent-ringed covers) and one dense "Loved" wall with title, author and
 category as tooltip and alt text. "Books I found okay" stays in a `.disclosure`.
 

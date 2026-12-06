@@ -15,7 +15,7 @@ import meditation from '../../public/personal/about-meditation.webp';
 
 const allPosts = await getCollection('blog');
 const posts = allPosts.filter(post => !post.data.draft && !post.data.unlisted).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const featuredPosts = posts.slice(0, 2);
+const featuredPosts = posts.slice(0, 4);
 // Text that mentions an essay links to it only once its page exists, so a draft never leaves a dead link.
 const postPages = new Set(allPosts.filter(post => !post.data.draft && !post.data.link).map(post => post.slug));
 const essayMention = (slug: string, title: string) => (postPages.has(slug) ? `<a href="/blog/${slug}">${title}</a>` : title);
@@ -27,16 +27,6 @@ const coverURL = (reference: string) => {
   return `https://covers.openlibrary.org/b/${kind === 'id' ? 'id' : 'isbn'}/${value}-M.jpg`;
 };
 const currentCovers = [artAndFear, mindIlluminated];
-// Writing thumbnails by post slug: a mask graphic drawn from the post's data, or an image. Posts
-// without an entry show no thumbnail.
-const postThumbs: Record<string, { graphic?: string; image?: ImageMetadata }> = {
-  'a-century-of-fear': { graphic: 'century' },
-  'what-vision-models-agree-on': { graphic: 'paper-universal' },
-  its_always_clear_from_outside: { image: artAndFear },
-};
-// The hero text: position, supervisor and topic, then what he likes doing most (applied ML). Two
-// sentences, so the hero keeps its height; the approach sits above the Research entries as that
-// section's lede.
 // Johannes's bio, in his words. The first paragraph is the hero text; the other two open the page
 // under the hero as the Research focus section.
 const [heroText, ...focusText] = [
@@ -293,7 +283,7 @@ const lifeStories = [
         const researchPanel = (
           <section class="panel" id="research" aria-labelledby="research-heading">
             <div class="panel-head">
-              <h2 id="research-heading">Research</h2>
+              <h2 id="research-heading">Selected research</h2>
               <a class="link" href="https://scholar.google.com/citations?user=U3Z3J2gAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
             </div>
             <div class="items items--cols items--2">{research.map(entry => card(entry))}</div>
@@ -433,7 +423,6 @@ const lifeStories = [
             <h2 id="music-heading">Listening</h2>
           </div>
           <div class="shelf-note">
-            <p class="card-text">I listen to a bit of everything. Spotify probably knows my taste better than I do.</p>
             <div class="frame shelf-media">
               <iframe
                 title="Johannes Roth Discover Weekly playlist"
@@ -445,38 +434,18 @@ const lifeStories = [
                 loading="lazy"
               ></iframe>
             </div>
-            <div class="link-row">
-              <a class="link" href="https://open.spotify.com/playlist/37i9dQZEVXcKBQMbsgdSz3" target="_blank" rel="noopener">My Discover Weekly</a>
-            </div>
           </div>
         </section>
 
-        <section class="panel panel--third" aria-labelledby="movies-heading">
-          <div class="panel-head">
-            <h2 id="movies-heading">Horror movie night</h2>
-          </div>
-          <div class="shelf-note">
-            <p class="card-text">My wife and I watch horror movies with friends. I built a little recommender to help us choose.</p>
-            <div class="frame shelf-media graphic graphic--horrorverse" role="img" aria-label="The Horrorverse atlas of horror films, with the haunted-house region highlighted"><span class="graphic-ink"></span><span class="graphic-accent"></span></div>
-            <div class="link-row">
-              <a class="link" href="https://horrorverse.jroth.space/app/movie-night" target="_blank" rel="noopener">Find our next movie</a>
-              <a class="link" href="https://letterboxd.com/haukeman/" target="_blank" rel="noopener">My Letterboxd</a>
-            </div>
-          </div>
-        </section>
-
-        <section class="panel panel--third" id="life-notes" aria-labelledby="life-notes-heading">
+        <section class="panel panel--two-thirds" id="life-notes" aria-labelledby="life-notes-heading">
           <div class="panel-head">
             <h2 id="life-notes-heading">Writing</h2>
             <a class="link" href="/blog">All writing</a>
           </div>
-          <ul class="posts">
+          <ul class="posts posts--2">
             {featuredPosts.map(post => {
-              const thumb = postThumbs[post.slug];
               return (
                 <li class="post">
-                  {thumb?.graphic && <span class={`frame post-thumb graphic graphic--${thumb.graphic}`} aria-hidden="true"><span class="graphic-ink"></span><span class="graphic-accent"></span></span>}
-                  {thumb?.image && <span class="frame post-thumb post-thumb--cover"><Image src={thumb.image} alt="" widths={[96, 192]} sizes="3rem" width={192} format="webp" loading="lazy" /></span>}
                   <div>
                     <time class="entry-meta" datetime={post.data.date.toISOString()}>{dateLabel(post.data.date)}</time>
                     <h3 class="entry-title"><a class="stretched" {...postLinkProps(post)}>{post.data.title}</a></h3>
