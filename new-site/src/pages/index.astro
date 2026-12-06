@@ -214,10 +214,10 @@ const external = (href: string) => (href.startsWith('http') ? { target: '_blank'
 const roles = [
   { key: 'phd', date: 'May 2022–present', title: 'PhD Researcher · Computational Cognitive Neuroscience', organization: 'Max Planck Institute for Human Cognitive and Brain Sciences & University of Giessen', description: 'Independent research on vision models and human brain activity, with GPU-based data pipelines, fMRI experiments, and public research software.' },
   { key: 'scads', date: 'Jun 2021–May 2022', title: 'Research Scientist · Machine Learning in Medicine', organization: 'ScaDS.AI Dresden/Leipzig', description: 'Deep-learning models for brain-tumor segmentation and predictive models for clinical data, including mortality prediction and uncertainty estimation.' },
-  { key: 'check24', date: 'Nov 2019–May 2021', title: 'Data Scientist / ML Engineer · Working student', organization: 'CHECK24, Travel Vertical', description: 'Designed and deployed a production computer-vision service for 20 million hotel images. Improved recommendation-data pipelines, reducing update time by over 95%.' },
+  { key: 'check24', date: 'Nov 2019–May 2021', title: 'Data Scientist / ML Engineer', kind: 'part-time', organization: 'CHECK24, Travel Vertical', description: 'Designed and deployed a production computer-vision service for 20 million hotel images. Improved recommendation-data pipelines, reducing update time by over 95%.' },
   { key: 'kimetric', date: 'Oct 2020–May 2021', title: 'Full-Stack Developer · Freelance', earlier: true, organization: 'Kimetric UG', description: 'Delivered Django websites for Hebart Lab and the THINGS Initiative, from client requirements to deployment, Linux hosting, and maintenance.' },
-  { key: 'webdata', date: 'Oct 2018–Sep 2019', title: 'Data Scientist · Working student', organization: 'Webdata Solutions GmbH (now Vistex)', description: 'Developed machine-learning models for product matching and image classification in e-commerce, raising image-based matching accuracy from 12% to 83%.' },
-  { key: 'mercateo', date: 'Feb 2018–Aug 2018', title: 'Data Analyst · Working student', earlier: true, organization: 'Mercateo Services GmbH & Co. KG', description: 'Data integration, reporting, and testing for an AWS-based data warehouse using Apache NiFi and Pentaho.' },
+  { key: 'webdata', date: 'Oct 2018–Sep 2019', title: 'Data Scientist', kind: 'part-time', organization: 'Webdata Solutions GmbH (now Vistex)', description: 'Developed machine-learning models for product matching and image classification in e-commerce, raising image-based matching accuracy from 12% to 83%.' },
+  { key: 'mercateo', date: 'Feb 2018–Aug 2018', title: 'Data Analyst', kind: 'part-time', earlier: true, organization: 'Mercateo Services GmbH & Co. KG', description: 'Data integration, reporting, and testing for an AWS-based data warehouse using Apache NiFi and Pentaho.' },
 ];
 const education = [
   { key: 'doctorate', date: 'May 2022–present', title: 'Doctoral candidate · Dr. rer. nat.', organization: 'University of Giessen', description: 'Research focus: machine learning and computational neuroscience.' },
@@ -365,7 +365,7 @@ const lifeStories = [
                   <ul class="entries rows">
                     {items.map(item => (
                       <li class="entry" id={`exp-${item.key}`}>
-                        <span class="entry-meta">{item.date}</span>
+                        <span class="entry-meta">{item.date}{'kind' in item && item.kind && ` · ${item.kind}`}</span>
                         <div>
                           <h4 class="entry-title">{item.title}</h4>
                           <p class="entry-text entry-org">{item.organization}</p>
