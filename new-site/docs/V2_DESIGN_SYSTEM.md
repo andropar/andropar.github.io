@@ -256,8 +256,11 @@ newest first.
 
 Software has two `.item-group`s side by side under `.list-label`s: *Research tools* (thingsvision,
 then the smaller tools as one-line links in a `.tool-list`: the name in `--ink` with an arrow and a
-few muted words) and *Side projects* (Horrorverse, Scribble). These `.item--side` cards put their
-summary beside the figure (`.item-summary`) in place of the venue line and have no summary row.
+few muted words) and *Side projects* (Horrorverse, Scribble). Each group is a label, a lead card and a second block under a hairline
+(`.item-group-second`: the tool list, or the second project); the groups share three rows as a
+subgrid, so both hairlines sit on one line and both columns end together, the tools spreading over
+the second row to match Scribble's height. These `.item--side` cards put their summary beside the
+figure (`.item-summary`) in place of the venue line and have no summary row.
 
 `.card-actions` is the row at the bottom of every card: "Click for more" (muted), then every link
 of the entry (`Paper ↗ · Code ↗`). Links are `--ink` at 13px and 500, accent on hover, with a muted

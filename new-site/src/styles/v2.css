@@ -522,7 +522,7 @@ summary::-webkit-details-marker { display: none; }
   .work-side .news:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 }
 .item-group .items--cols .item { grid-template-columns: 5rem minmax(0, 1fr); }
-.item-group .items.items--cols { --card-gap: 1.75rem; }
+.item-group .items.items--cols { --card-gap: 0px; }
 .item-summary { margin: 0; color: var(--secondary); font-size: var(--text-sm); line-height: 1.45; }
 /* Inside the row the column is the measure: the lede and summaries run its full width. */
 .items--2 .card-text { max-width: 35rem; }
@@ -545,10 +545,18 @@ summary::-webkit-details-marker { display: none; }
 .items--2 { --cols: 2; }
 /* Software is its own row: Research tools and Side projects side by side, each a quiet label, its
    cards, and under Research tools the smaller tools as one-line links. */
-.software-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-7) clamp(2rem, 4vw, 4rem); }
-.item-group { display: grid; align-content: start; gap: var(--space-4); }
-@media (max-width: 767px) { .software-groups { grid-template-columns: minmax(0, 1fr); } }
-.tool-list { display: grid; gap: var(--space-2); margin: 0; padding: var(--space-3) 0 0; border-top: 1px solid var(--line); list-style: none; }
+/* Software: two groups side by side, each a label, a lead card and a second block under a hairline.
+   The groups share three rows (subgrid), so the hairlines sit on one line and both columns end
+   together; the small tools spread over the second row to match the second project's height. */
+.software-groups { --split: var(--space-5); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); column-gap: clamp(2rem, 4vw, 4rem); row-gap: 0; }
+.item-group { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+.item-group > .list-label { margin-bottom: var(--space-4); }
+.item-group-second { margin-top: var(--split); padding-top: var(--split); border-top: 1px solid var(--line); }
+@media (max-width: 767px) {
+  .software-groups { grid-template-columns: minmax(0, 1fr); }
+  .item-group + .item-group { margin-top: var(--space-7); }
+}
+.tool-list { display: grid; align-content: space-between; gap: var(--space-2); margin-bottom: 0; padding-inline: 0; list-style: none; }
 .tool { display: flex; flex-wrap: wrap; gap: 0 var(--space-2); color: var(--muted); font-size: var(--text-sm); line-height: 1.5; text-decoration: none; }
 .tool-name { color: var(--ink); font-weight: 600; transition: color var(--duration-hover) ease; }
 .tool-name::after { content: '\2197'; content: '\2197' / ''; margin-left: 0.3em; color: var(--muted); font-weight: 400; transition: color var(--duration-hover) ease; }

@@ -297,16 +297,20 @@ const lifeStories = [
             </div>
             <div class="software-groups">
             {softwareGroups.map(group => (
+              // Each group is a label, a lead card and a second block under a hairline (the small
+              // tools, or the second project), so the two columns share their rows.
               <div class="item-group">
                 <h3 class="list-label">{group.title}</h3>
-                <div class="items items--cols items--1">{group.entries.map(entry => card(entry, true))}</div>
-                {group.tools.length > 0 && (
-                  <ul class="tool-list">
-                    {group.tools.map(tool => (
-                      <li><a class="tool" href={`https://github.com/andropar/${tool.name}`} target="_blank" rel="noopener"><span class="tool-name">{tool.name}</span><span>{tool.description}</span></a></li>
-                    ))}
-                  </ul>
-                )}
+                <div class="items items--cols items--1">{card(group.entries[0], true)}</div>
+                {group.tools.length > 0
+                  ? (
+                    <ul class="tool-list item-group-second">
+                      {group.tools.map(tool => (
+                        <li><a class="tool" href={`https://github.com/andropar/${tool.name}`} target="_blank" rel="noopener"><span class="tool-name">{tool.name}</span><span>{tool.description}</span></a></li>
+                      ))}
+                    </ul>
+                  )
+                  : <div class="items items--cols items--1 item-group-second">{group.entries.slice(1).map(entry => card(entry, true))}</div>}
               </div>
             ))}
             </div>
