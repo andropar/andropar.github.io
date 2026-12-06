@@ -184,12 +184,11 @@ visible `h1` when focus was inside the hidden view.
 
 ### Hero
 
-`h1` at `--text-hero` → lede (`--text-xl`) → secondary text (`--text-md`, max 33rem) → one
-primary button with an `.arrow-link` beside it → optional status line with the accent dot. No
-eyebrow, no "now" row. On Work the secondary text is two sentences (`heroText` in `index.astro`):
-position, supervisor and topic, then applied machine learning. It stays that short, one paragraph
-of about five lines, so the name, button and portrait fit one screen; anything longer goes into a
-section. It names no software projects (thingsvision and Horrorverse live under Software). The
+`h1` at `--text-hero`, then a lede (`--text-xl`, Life only), then the secondary text (`--text-md`,
+max 36rem, 12px between paragraphs), one primary button with an `.arrow-link` beside it, and an
+optional status line with the accent dot. No eyebrow, no "now" row. On Work there is no lede line:
+the name is followed directly by Johannes's bio in three paragraphs (`heroText` in `index.astro`,
+his wording; change it only with him). The portrait tile grows with the text. The
 button is 40px tall with the same `--text-sm` label as every other button; the status line follows
 closely. Links inside running text (`.inline-links`) are `--ink` at weight 500 in the grey text
 around them, underlined on hover only, so a linked paper title over two lines stays quiet.
