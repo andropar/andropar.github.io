@@ -20,7 +20,7 @@ const featuredPosts = posts.slice(0, 4);
 const postPages = new Set(allPosts.filter(post => !post.data.draft && !post.data.link).map(post => post.slug));
 const essayMention = (slug: string, title: string) => (postPages.has(slug) ? `<a href="/blog/${slug}">${title}</a>` : title);
 // What Johannes is looking for next; shown under the hero buttons and in the contact strip.
-const availability = 'Open to ML engineer and research engineer roles from January 2027 · Leipzig or remote';
+const availability = 'Open to new roles in machine learning from 2027 · Leipzig or remote';
 const dateLabel = (date: Date) => date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
 const coverURL = (reference: string) => {
   const [kind, value] = reference.includes(':') ? reference.split(':') : ['isbn', reference];
