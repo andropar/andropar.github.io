@@ -195,15 +195,9 @@ const software = [
     links: [{ label: 'Open Scribble', href: '/scribble/' }, { label: 'View on GitHub', href: 'https://github.com/andropar/voice-annotate' }],
   },
 ];
-// Smaller tools close the Software grid: a name and one line each, linked to its repository.
-const tools = [
-  { name: 'slurmboard', description: 'A lightweight dashboard for Slurm jobs, logs and resource use on HPC clusters.' },
-  { name: 'fmriqc', description: 'An interactive QA and review tool for fMRI data snapshots.' },
-  { name: 'pysearchlight', description: 'Customisable searchlight analysis for Python.' },
-];
 const sections = [
-  { id: 'research', title: 'Research', cols: 2, lede: researchLede, entries: research, link: { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=U3Z3J2gAAAAJ' } },
-  { id: 'software', title: 'Software', cols: 3, entries: software, link: { label: 'GitHub', href: 'https://github.com/andropar' }, tools },
+  { id: 'research', title: 'Research', cols: 1, lede: researchLede, entries: research, link: { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=U3Z3J2gAAAAJ' } },
+  { id: 'software', title: 'Software', cols: 1, entries: software, link: { label: 'GitHub', href: 'https://github.com/andropar' } },
 ];
 // Links that leave the site open in a new tab.
 const external = (href: string) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
@@ -267,70 +261,64 @@ const lifeStories = [
     </section>
 
     <div class="dense dense--work">
-      {sections.map(section => {
-        const panel = (
-        <section class="panel" id={section.id} aria-labelledby={`${section.id}-heading`}>
-          <div class="panel-head">
-            <h2 id={`${section.id}-heading`}>{section.title}</h2>
-            <a class="link" href={section.link.href} target="_blank" rel="noopener">{section.link.label}</a>
-          </div>
-          {section.lede && <p class="panel-lede">{section.lede}</p>}
-          <div class={`items items--cols items--${section.cols}`}>
-            {section.entries.map(entry => (
-              <article class="card item">
-                {entry.media.photos
-                  ? <div class="frame item-media item-media--photos"><img src={entry.media.photos} alt={entry.media.label} width="1240" height="712" loading="lazy" decoding="async" /></div>
-                  : <div class={`frame item-media graphic graphic--${entry.media.graphic}`} {...(entry.media.attrs ?? {})} role="img" aria-label={entry.media.label}><span class="graphic-ink"></span><span class="graphic-accent"></span></div>}
-                <div class="item-body">
-                  <div class="item-head">
-                    <h3><a class="stretched" href={entry.href} {...external(entry.href)}>{entry.title}</a></h3>
-                    <p class="venue">
-                      <span><b>{entry.label}</b> {[entry.year, entry.detail].filter(Boolean).join(' · ')}</span>
-                      {entry.award && <span class="award"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0V3ZM7 5H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4M12 14v6m-4 1h8" /></svg>{entry.award}</span>}
-                    </p>
+      {(() => {
+        // The first row under the hero: Research takes two thirds; News and then Software share the
+        // third beside it, and both columns end on the same line.
+        const [researchPanel, softwarePanel] = sections.map(section => (
+          <section class="panel" id={section.id} aria-labelledby={`${section.id}-heading`}>
+            <div class="panel-head">
+              <h2 id={`${section.id}-heading`}>{section.title}</h2>
+              <a class="link" href={section.link.href} target="_blank" rel="noopener">{section.link.label}</a>
+            </div>
+            {section.lede && <p class="panel-lede">{section.lede}</p>}
+            <div class={`items items--cols items--${section.cols}`}>
+              {section.entries.map(entry => (
+                <article class="card item">
+                  {entry.media.photos
+                    ? <div class="frame item-media item-media--photos"><img src={entry.media.photos} alt={entry.media.label} width="1240" height="712" loading="lazy" decoding="async" /></div>
+                    : <div class={`frame item-media graphic graphic--${entry.media.graphic}`} {...(entry.media.attrs ?? {})} role="img" aria-label={entry.media.label}><span class="graphic-ink"></span><span class="graphic-accent"></span></div>}
+                  <div class="item-body">
+                    <div class="item-head">
+                      <h3><a class="stretched" href={entry.href} {...external(entry.href)}>{entry.title}</a></h3>
+                      <p class="venue">
+                        <span><b>{entry.label}</b> {[entry.year, entry.detail].filter(Boolean).join(' · ')}</span>
+                        {entry.award && <span class="award"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0V3ZM7 5H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4M12 14v6m-4 1h8" /></svg>{entry.award}</span>}
+                      </p>
+                      {entry.people && <p class="item-people" set:html={entry.people} />}
+                    </div>
+                    <p class="card-text">{entry.summary}</p>
+                    <ul class="card-actions">
+                      {entry.facts && <li><button type="button" data-dialog={`project-${entry.id}`} aria-haspopup="dialog">Details</button></li>}
+                      {entry.links.map(link => <li><a href={link.href} {...external(link.href)}>{link.label}</a></li>)}
+                    </ul>
                   </div>
-                  {entry.people && <p class="item-people" set:html={entry.people} />}
-                  <p class="card-text">{entry.summary}</p>
-                  <ul class="card-actions">
-                    {entry.facts && <li><button type="button" data-dialog={`project-${entry.id}`} aria-haspopup="dialog">Details</button></li>}
-                    {entry.links.map(link => <li><a href={link.href} {...external(link.href)}>{link.label}</a></li>)}
-                  </ul>
+                </article>
+              ))}
+            </div>
+          </section>
+        ));
+        return (
+          <div class="work-pair">
+            <div class="work-main">{researchPanel}</div>
+            <div class="work-side">
+              <section class="panel panel--side" id="news" aria-labelledby="news-heading">
+                <div class="panel-head">
+                  <h2 id="news-heading">News</h2>
                 </div>
-              </article>
-            ))}
-            {section.tools && (
-              <div class="item item--tools">
-                <h3 class="list-label">Smaller tools</h3>
-                <ul class="tool-list">
-                  {section.tools.map(tool => (
-                    <li><a class="tool" href={`https://github.com/andropar/${tool.name}`} target="_blank" rel="noopener"><span class="tool-name">{tool.name}</span><span>{tool.description}</span></a></li>
+                <ul class="news inline-links" tabindex="0" aria-label="News, newest first">
+                  {news.map(item => (
+                    <li class="news-row">
+                      <span class="entry-meta">{item.date}</span>
+                      <p set:html={item.text} />
+                    </li>
                   ))}
                 </ul>
-              </div>
-            )}
-          </div>
-        </section>
-        );
-        // Research shares its row with News: the work takes two thirds, the news a column beside it.
-        return section.id !== 'research' ? panel : (
-          <div class="work-pair">
-            {panel}
-            <section class="panel panel--side" id="news" aria-labelledby="news-heading">
-              <div class="panel-head">
-                <h2 id="news-heading">News</h2>
-              </div>
-              <ul class="news inline-links">
-                {news.map(item => (
-                  <li class="news-row">
-                    <span class="entry-meta">{item.date}</span>
-                    <p set:html={item.text} />
-                  </li>
-                ))}
-              </ul>
-            </section>
+              </section>
+              {softwarePanel}
+            </div>
           </div>
         );
-      })}
+      })()}
 
       <section class="panel" id="experience" aria-labelledby="experience-heading">
         <div class="panel-head">
@@ -585,4 +573,5 @@ const lifeStories = [
   import '../scripts/project-dialogs';
   import '../scripts/experience-sync';
   import '../scripts/copy-email';
+  import '../scripts/news-scroll';
 </script>

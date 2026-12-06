@@ -466,10 +466,8 @@ summary::-webkit-details-marker { display: none; }
 .pills li { padding: 1px 8px; border: 1px solid var(--line); border-radius: var(--radius-pill); color: var(--secondary); font-size: var(--text-xs); line-height: 1.5; }
 
 /* ---------- Dense homepage ---------- */
-/* Work runs as full-width sections under the hero. Space sets them apart, not rules, and each lays
-   its content out in its own way: News as a dated list beside its heading, Research as figure cards
-   two to a row, Software three to a row with the smaller tools under a hairline, Experience as the
-   timeline over a 60/40 split. */
+/* Work runs as two rows under the hero, set apart by space, not rules: Research beside News and
+   Software (2fr | 1fr), then Experience as the timeline over a 60/40 split. */
 :is(#work, .contact-strip) { --work-gap: clamp(1.5rem, 2.6vw, 2rem); }
 #work { --rail: 10.5rem; --rail-gap: var(--space-5); }
 .dense.dense--work { grid-template-columns: minmax(0, 1fr); gap: var(--section-gap); }
@@ -488,9 +486,27 @@ summary::-webkit-details-marker { display: none; }
 .panel.panel--split, .contact-strip { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); column-gap: var(--work-gap); }
 
 /* News: one row per item with its date in a fixed column, hairlines between the rows. */
-/* Research and News share a row: the cards take two thirds, News a narrow column beside them with
-   the date above each item. */
-.work-pair { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); column-gap: clamp(2rem, 4vw, 4rem); align-items: start; }
+/* The first row under the hero: Research in two thirds; News, then Software, in the third beside
+   it. Both columns stretch to the row and spread their cards, so they end on the same line. */
+.work-pair { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); column-gap: clamp(2rem, 4vw, 4rem); }
+.work-main, .work-side { display: flex; flex-direction: column; gap: clamp(3rem, 2rem + 2vw, 4rem); min-width: 0; }
+.work-pair .panel:not(.panel--side) { display: flex; flex-direction: column; gap: var(--space-6); }
+.work-main .panel { flex: 1; }
+.work-main .items--cols { flex: 1; align-content: space-between; }
+/* Above 768px Research sets the row's height on its own (`contain: size` keeps the side column out
+   of the sizing). Software keeps its natural height at the bottom of the side column and News takes
+   what is left above it, scrolling inside when its items don't fit. A fade at the bottom shows
+   there is more until the list is scrolled to its end (news-scroll.ts sets .is-end). */
+@media (min-width: 768px) {
+  .work-side { contain: size; }
+  .work-side .panel--side { display: flex; flex: 1 1 0; flex-direction: column; gap: var(--space-4); min-height: 14rem; }
+  .work-side .news { flex: 1; min-height: 0; margin-right: calc(-1 * var(--space-3)); padding-right: var(--space-3); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; mask-image: linear-gradient(to bottom, #000 calc(100% - 4rem), transparent); }
+  .work-side .news.is-end { mask-image: none; }
+  .work-side .news:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+}
+.work-side .items--cols .item { grid-template-columns: 5rem minmax(0, 1fr); }
+/* Inside the row the column is the measure: the lede and summaries run its full width. */
+.work-pair .panel :is(.panel-lede, .card-text) { max-width: none; }
 .panel--side .news-row { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
 .news { margin: 0; padding: 0; list-style: none; }
 .news-row { display: grid; grid-template-columns: var(--meta-col) minmax(0, 1fr); align-items: baseline; column-gap: var(--space-5); padding-block: var(--space-3); border-bottom: 1px solid var(--line); }
@@ -498,25 +514,28 @@ summary::-webkit-details-marker { display: none; }
 .news-row:last-child { padding-bottom: 0; border-bottom: 0; }
 .news-row p { max-width: 40rem; color: var(--secondary); font-size: var(--text-sm); line-height: 1.5; }
 
-/* Research and Software entries: a figure card. The figure on top; below it the title, one line
-   with the venue or kind and its facts, the people on one line, the summary and a row of text
-   actions. Cards in a row are equally tall and their actions sit on the same bottom edge. */
+/* Research and Software entries: a compact card. A small figure beside the title, the venue line
+   and the people; the summary and a row of text actions run the full width below. Cards in a row
+   are equally tall and their actions sit on the same bottom edge. */
 .items.items--cols { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 2.5rem var(--work-gap); }
-.items--2 { --cols: 2; }
-.items--3 { --cols: 3; }
-.items--cols .item { display: flex; flex-direction: column; height: 100%; gap: 0; }
-.items--cols .item-media { flex: none; width: 100%; aspect-ratio: 16 / 10; margin-bottom: var(--space-4); border-radius: var(--radius-lg); transition: transform var(--duration-hover) ease; }
+.items--1 { --cols: 1; }
+.items--cols .item { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 0 var(--space-4); height: 100%; }
+.items--cols .item-body { display: contents; }
+.items--cols .item-head { grid-column: 2; grid-row: 1; align-self: start; }
+.items--cols .item-body > :not(.item-head) { grid-column: 1 / -1; }
+.items--cols .card-text { align-self: start; }
+.items--cols .item-media { grid-column: 1; grid-row: 1; width: 100%; aspect-ratio: 4 / 3; margin-top: 3px; border-radius: var(--radius); transition: transform var(--duration-hover) ease; }
 /* A scrubbable graphic centres its own layers (see the sprite rule below), so it only takes the
    block inset. */
-.items--cols .item-media.graphic:not([data-scrub]) > :is(.graphic-ink, .graphic-accent) { inset: var(--space-4); }
-.items--cols .item-media.graphic--laion > :is(.graphic-ink, .graphic-accent) { inset-block: var(--space-3); }
+.items--cols .item-media.graphic:not([data-scrub]) > :is(.graphic-ink, .graphic-accent) { inset: var(--space-2); }
+.items--cols .item-media.graphic--laion > :is(.graphic-ink, .graphic-accent) { inset-block: 0; }
 .item-body { display: flex; flex: 1; flex-direction: column; min-width: 0; }
 .items--cols .item h3 { margin-bottom: var(--space-1); }
 .items--cols .venue { display: flex; flex-wrap: wrap; column-gap: 0.95em; margin: 0; overflow: hidden; line-height: 1.5; }
 .item-people { margin-top: 2px; color: var(--muted); font-size: var(--text-xs); line-height: 1.5; }
 .item-people b { color: var(--ink); font-weight: 500; }
 .items--cols .card-text { max-width: 33rem; margin-top: var(--space-3); line-height: 1.55; }
-.item-media--photos { display: grid; place-items: center; padding: var(--space-5); }
+.item-media--photos { display: grid; place-items: center; padding: var(--space-2); }
 .item-media--photos img { width: 100%; height: 100%; object-fit: contain; }
 /* An award sits in the venue line with a small trophy. */
 .award { position: relative; display: inline-flex; align-items: center; gap: 4px; color: var(--accent); font-weight: 500; white-space: nowrap; }
@@ -532,14 +551,6 @@ summary::-webkit-details-marker { display: none; }
 .card-actions :is(a, button) { position: relative; z-index: 2; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-decoration: none; cursor: pointer; transition: color var(--duration-hover) ease; }
 .card-actions a[href^='http']::after { content: '\2197'; content: '\2197' / ''; margin-left: 0.3em; color: var(--muted); font-weight: 400; transition: color var(--duration-hover) ease; }
 .card-actions :is(a, button):hover, .card-actions a:hover::after { color: var(--accent); }
-/* Smaller tools close the Software grid under a hairline: a label, then one tool per column, each
-   a link with its name and one line. */
-.items--cols .item--tools { display: grid; grid-template-columns: minmax(0, 1fr); grid-column: 1 / -1; height: auto; gap: var(--space-3); padding-top: var(--space-5); border-top: 1px solid var(--line); }
-.tool-list { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--space-4) var(--work-gap); margin: 0; padding: 0; list-style: none; }
-.tool { display: grid; gap: 2px; color: var(--secondary); font-size: var(--text-sm); line-height: 1.55; text-decoration: none; }
-.tool-name { color: var(--ink); font-weight: 600; transition: color var(--duration-hover) ease; }
-.tool-name::after { content: '\2197'; content: '\2197' / ''; margin-left: 0.3em; color: var(--muted); font-weight: 400; transition: color var(--duration-hover) ease; }
-.tool:hover .tool-name, .tool:hover .tool-name::after { color: var(--accent); }
 
 /* Rows: a role or degree, its dates above the title. */
 .rows { display: grid; gap: var(--space-6); }
@@ -684,16 +695,13 @@ summary::-webkit-details-marker { display: none; }
   .dense--life > .panel--third { grid-column: 1 / -1; }
   .stories.stories--band { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-5); }
 }
-/* Below 768px the split sections stack: a heading above its list, a date above its text, the
-   degrees under the roles. Software drops to two columns and its tools take the fourth cell. */
+/* Below 768px everything stacks: Research, News, Software; a heading above its list, a date above
+   its text, the degrees under the roles. */
 @media (max-width: 767px) {
   .work-pair { grid-template-columns: minmax(0, 1fr); row-gap: var(--section-gap); }
   .panel.panel--split, .contact-strip { grid-template-columns: minmax(0, 1fr); }
   .news-row { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
   .news-row:first-child { padding-top: 0; }
-  .items--3 { --cols: 2; }
-  .items--cols .item--tools { grid-column: auto; padding-top: var(--space-4); }
-  .tool-list { grid-template-columns: minmax(0, 1fr); }
   .exp-lists { grid-template-columns: minmax(0, 1fr); }
   .exp-list:first-child { padding-right: 0; }
   .exp-list + .exp-list { margin-top: var(--space-7); padding: var(--space-7) 0 0; border-top: 1px solid var(--line); border-left: 0; }
@@ -705,19 +713,10 @@ summary::-webkit-details-marker { display: none; }
   .item, .stories .item, .stories.stories--band .item { grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--space-4); }
   /* Phones: one card per row, its figure beside the title and venue only; the rest of the card
      runs the full width below. */
-  .items--2, .items--3 { --cols: 1; }
   .items.items--cols { row-gap: var(--space-7); }
-  .items--cols .item:not(.item--tools) { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); height: auto; gap: 0 var(--space-4); }
-  .items--cols .item-media { aspect-ratio: 4 / 3; margin: 3px 0 0; border-radius: var(--radius); }
-  .items--cols .item-media.graphic:not([data-scrub]) > :is(.graphic-ink, .graphic-accent) { inset: var(--space-2); }
-  .items--cols .item-media.graphic--laion > :is(.graphic-ink, .graphic-accent) { inset-block: 0; }
-  .item-media--photos { padding: var(--space-2); }
-  .items--cols .item-body { display: contents; }
-  .items--cols .item-body > :not(.item-head) { grid-column: 1 / -1; }
-  .items--cols .item-people { margin-top: var(--space-3); }
+  .items--cols .item { grid-template-columns: 5.5rem minmax(0, 1fr); }
   .card-actions { padding-top: var(--space-2); }
   .card-actions :is(a, button) { padding-block: 6px; }
-  .items--cols .item--tools { grid-column: 1 / -1; }
   .post { grid-template-columns: 6.5rem minmax(0, 1fr); }
   .stories, .stories.stories--band { grid-template-columns: minmax(0, 1fr); }
   .stories.stories--band .story-media { aspect-ratio: 4 / 5; border-radius: var(--radius); }

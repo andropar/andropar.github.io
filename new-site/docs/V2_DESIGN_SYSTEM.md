@@ -126,10 +126,9 @@ the centered 920px column. `body` clips horizontal overflow.
   centered beside the portrait tile, which is at least 4:5 and grows to the copy's height when
   that is taller, so the two share their top and bottom edges. The hero gets its height from
   spacing between its parts (larger above 860px), never from larger parts.
-- **Work view:** `.dense--work`, three rows under the hero, each with its own grid: *Research*
-  (figure cards two to a row, `.items--2`) takes two thirds of the first row and *News* a narrow
-  column beside it (`.work-pair`, 2fr | 1fr); *Software* is three to a row (`.items--3`) with the
-  smaller tools as a three-column strip under a hairline; *Experience &
+- **Work view:** `.dense--work`, two rows under the hero. The first (`.work-pair`, 2fr | 1fr)
+  has *Research* as one column of compact cards in two thirds, and *News* above *Software* in
+  the third beside it; both columns end on the same line (see News). Then *Experience &
   education* is the timeline across the section over a 60/40 split with a hairline between roles
   and degrees. No two consecutive sections repeat a grid. Writing is linked from the navigation
   and listed on the Life side only.
@@ -143,9 +142,9 @@ the centered 920px column. `body` clips horizontal overflow.
 | ≤ 1000px | The article contents list is hidden |
 | ≤ 960px | The Life grid becomes one column; Life stories 2×2 |
 | ≤ 860px | Hero portrait column is `clamp(14rem, 34vw, 19rem)`; the name stays on one line down to 601px |
-| ≤ 767px | News goes under Research; the contact band puts its heading above; degrees go under the roles with a hairline between. Software drops to two columns and the smaller tools take the fourth cell |
+| ≤ 767px | The first row stacks: Research, then News (no inner scrolling), then Software; the contact band puts its heading above; degrees go under the roles with a hairline between |
 | ≤ 720px | Navigation collapses into a menu panel |
-| ≤ 600px | Everything is one column; figure cards become compact (an 88px figure beside an entry's title and venue only, the rest below at full width); stories are 104px-thumbnail rows; the hero puts name and lede beside a 3:4 portrait tile; Life band photos 2×2 |
+| ≤ 600px | Everything is one column; card figures shrink to 88px; stories are 104px-thumbnail rows; the hero puts name and lede beside a 3:4 portrait tile; Life band photos 2×2 |
 | ≤ 380px | Tighter header controls |
 
 ## Components
@@ -211,8 +210,11 @@ heading in a quarter-width column beside the content (News; the contact band doe
 ### News
 
 `.news` inside a `.panel--side`: six dated one-liners, newest first (`news` in `index.astro`).
-It is the narrow third beside Research (`.work-pair`), so it is near the top without leading the
-page. A `.news-row` has the muted date above the sentence at `--text-sm`, with a hairline under
+It sits in the side column above Software, beside Research (`.work-pair`), so it is near the top
+without leading the page. Research alone sets the row's height (`contain: size` on `.work-side`
+above 768px); Software keeps its natural height at the bottom of the side column and News fills
+the rest, scrolling inside with a fade at the bottom if its items don't fit (`news-scroll.ts`
+removes the fade at the end of the list). With the current content it fits without scrolling. A `.news-row` has the muted date above the sentence at `--text-sm`, with a hairline under
 every row but the last. Each links the paper, project or talk it names. Below 768px News goes
 under Research, full width.
 
@@ -237,28 +239,20 @@ Entries and dialogs render from the same `research` and `software` lists, so eac
 Research opens with a `.panel-lede`: one sentence on the approach (`researchLede`).
 
 `.item` is the one entry used for everything in Research and Software: papers, datasets,
-initiatives, apps and libraries. It is a figure card: a 16:10 figure tile on top (16px radius, a
-`--tile-edge` border) and the text below. Research runs two to a row so titles rarely pass two
-lines and the figures have room; Software runs three to a row. Below the figure (`.item-body`):
-the title at `--text-lg` (the entry's `.stretched` link), one `.venue` line (venue or kind in
+initiatives, apps and libraries. It is a compact card, one per row: a small 4:3 figure tile (104px
+in Research, 80px in the side column; 8px radius, a `--tile-edge` border) beside the head, which
+is the title at `--text-lg` (the entry's `.stretched` link), one `.venue` line (venue or kind in
 `--ink`, then year and key facts such as role, scale or usage, then an `.award` with a small
-trophy in the accent), the people on one line by surname (`.item-people`, "Mahner*, **Roth***,
-Lam, Bonner, Pereira & Hebart", own name in `--ink`), a one- or two-sentence summary capped at
-33rem, and the actions. A card is a flex column and its actions take `margin-top: auto`, so cards
-in a row are equally tall and their actions sit on one line. Research lists the papers first, then
-the datasets and the initiative. On phones the card is compact: a small 4:3 figure beside the
-title and venue, the rest below.
+trophy in the accent) and the people on one line by surname (`.item-people`, "Mahner*, **Roth***,
+Lam, Bonner, Pereira & Hebart", own name in `--ink`). Below, at the column's full width: a one- or
+two-sentence summary and the actions. Research lists the papers first, then the datasets and the
+initiative. Software has no list of smaller tools; its header links GitHub.
 
 `.card-actions` is the row of text actions at the bottom of every card: `Details` for its dialog,
 then every link of the entry (`Paper ↗ · Code ↗`), the first repeating the title's target so
 each card shows where it leads. They are `--ink` at 13px and 500, accent on hover, with a muted dot
 between them; the row clips the dot before the first action of a line, also when it wraps. There
 are no pill buttons on cards.
-
-Smaller tools do not get cards (`.item--tools`, `tools` in `index.astro`): under a hairline, a
-label and then one tool per column, aligned with the three cards above. Each is one link block
-(`.tool`): the name in `--ink` with an arrow, one line below; the name takes the accent on hover.
-In the two-column grid they take the cell beside the third software card instead.
 
 ### List rows
 
