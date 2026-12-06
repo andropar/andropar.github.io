@@ -8,13 +8,7 @@ document
       button.dataset.dialog!,
     ) as HTMLDialogElement | null;
     if (!dialog) return;
-    button.addEventListener("click", () => {
-      dialog.showModal();
-      // Graphics draw in when they scroll into view; a dialog's graphic is already in view.
-      dialog
-        .querySelectorAll(".graphic")
-        .forEach((graphic) => graphic.classList.add("is-visible"));
-    });
+    button.addEventListener("click", () => dialog.showModal());
   });
 
 document

@@ -115,10 +115,10 @@ the centered 920px column. `body` clips horizontal overflow.
   `--radius-lg` 16px (the portrait tile, figure tiles, Life photos, dialogs), `--radius-pill`
   (the hero button, the view switch).
 - Transitions are 150ms on colour, background and border; card hovers take 200ms
-  (`--duration-hover`). Data graphics draw in once with a left-to-right wipe when they scroll into
-  view. Every card hovers the same way: its figure lifts 2px, its title takes the accent, and a
-  graphic's ink dims so its accent stands out. The availability dot pulses.
-  `prefers-reduced-motion` turns all of this off.
+  (`--duration-hover`). Every card hovers the same way: its figure lifts 2px, its title takes the
+  accent, and a graphic's ink dims so its accent stands out. Motion only answers the visitor:
+  graphics are drawn from the start (no scroll-in reveal) and the availability dot stays still.
+  `prefers-reduced-motion` turns the hover transitions off.
 
 ## Grid and breakpoints
 
@@ -232,7 +232,7 @@ in `postThumbs` in `index.astro`; a post without one spans the full row.
 
 Every Research and Software card opens a native `<dialog class="project-dialog">`: the card's title
 is a `button.stretched.card-open` (`data-dialog="project-<id>"`) over the whole card, and the action
-row starts with a muted "Click for more" that clicks pass through. The dialog
+row starts with a muted "Details" that clicks pass through. The dialog
 (`src/scripts/project-dialogs.ts`) is narrow (42rem): the card's figure as a 104px square beside the
 title, venue line and people, then three short sections one under the other (*What it is*, *What I
 did*, *What came out of it*), optional `.project-related` blocks for work built on it (ReLAION-natural
@@ -263,7 +263,7 @@ subgrid, so both hairlines sit on one line and both columns end together, the to
 the second row to match Scribble's height. These `.item--side` cards put their summary beside the
 figure (`.item-summary`) in place of the venue line and have no summary row.
 
-`.card-actions` is the row at the bottom of every card: "Click for more" (muted), then every link
+`.card-actions` is the row at the bottom of every card: "Details" (muted), then every link
 of the entry (`Paper ↗ · Code ↗`). Links are `--ink` at 13px and 500, accent on hover, with a muted
 dot between them; the row clips the dot before the first action of a line, also when it wraps.
 There are no pill buttons on cards.

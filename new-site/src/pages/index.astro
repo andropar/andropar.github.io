@@ -47,8 +47,8 @@ const news = [
 ];
 // Research and Software share one card: a figure on top; below it the title, one line with the
 // venue or kind and its key facts, the people by surname on one line, a short summary and a row of
-// text actions. A click anywhere on the card opens its dialog with the three `facts` ("Click for
-// more" says so); `related` there lists work built on it, with the same three facts. `links` are the
+// text actions. A click anywhere on the card opens its dialog with the three `facts` ("Details"
+// says so); `related` there lists work built on it, with the same three facts. `links` are the
 // card's actions and the dialog's buttons. `media` is a mask graphic (with optional hover or scrub data) or the
 // ReLAION photo sheet. Research is ordered by date, newest first.
 const research = [
@@ -243,7 +243,7 @@ const lifeStories = [
         <h1 id="work-title" tabindex="-1">Johannes Roth</h1>
         <p class="hero-text inline-links" set:html={heroText} />
         <div class="hero-actions">
-          <a class="button button--primary" href="#research">Explore my work</a>
+          <a class="button button--primary" href="#research">See my research</a>
           <a class="arrow-link" href="#contact">Get in touch</a>
         </div>
         <p class="status">{availability}</p>
@@ -274,7 +274,7 @@ const lifeStories = [
               </div>
               {!side && <p class="card-text">{entry.summary}</p>}
               <ul class="card-actions">
-                <li class="card-more" aria-hidden="true">Click for more</li>
+                <li class="card-more" aria-hidden="true">Details</li>
                 {entry.links.map(link => <li><a href={link.href} {...external(link.href)}>{link.label}</a></li>)}
               </ul>
             </div>
