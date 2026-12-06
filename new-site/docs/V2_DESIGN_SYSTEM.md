@@ -246,7 +246,9 @@ is the title at `--text-lg` (the entry's `.stretched` link), one `.venue` line (
 `--ink`, then year and key facts such as role, scale or usage, then an `.award` with a small
 trophy in the accent) and the people on one line by surname (`.item-people`, "Mahner*, **Roth***,
 Lam, Bonner, Pereira & Hebart", own name in `--ink`). Below, at the column's full width: a one- or
-two-sentence summary and the actions. Research lists the papers first, then the datasets and the
+two-sentence summary and the actions. Each card spans three rows of the list's grid as a subgrid
+(head, summary, actions), so cards side by side start their summaries and actions on the same
+lines. Research lists the papers first, then the datasets and the
 initiative. Software has no list of smaller tools; its header links GitHub.
 
 `.card-actions` is the row of text actions at the bottom of every card: `Details` for its dialog,

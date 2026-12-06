@@ -492,7 +492,7 @@ summary::-webkit-details-marker { display: none; }
 .work-main, .work-side { display: flex; flex-direction: column; gap: clamp(3rem, 2rem + 2vw, 4rem); min-width: 0; }
 .work-pair .panel:not(.panel--side) { display: flex; flex-direction: column; gap: var(--space-6); }
 .work-main .panel { flex: 1; }
-.work-main .items--cols { flex: 1; align-content: space-between; }
+.work-main .items--cols { flex: 1; align-content: start; }
 /* Above 768px Research sets the row's height on its own (`contain: size` keeps the side column out
    of the sizing). Software keeps its natural height at the bottom of the side column and News takes
    what is left above it, scrolling inside when its items don't fit. A fade at the bottom shows
@@ -517,12 +517,16 @@ summary::-webkit-details-marker { display: none; }
 /* Research and Software entries: a compact card. A small figure beside the title, the venue line
    and the people; the summary and a row of text actions run the full width below. Cards in a row
    are equally tall and their actions sit on the same bottom edge. */
-.items.items--cols { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 2.5rem var(--work-gap); }
+.items.items--cols { --card-gap: 2.5rem; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 0 var(--work-gap); margin-bottom: calc(-1 * var(--card-gap)); }
 .items--1 { --cols: 1; }
 .items--2 { --cols: 2; }
-.items--cols .item { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 0 var(--space-4); height: 100%; }
+/* Each card spans three rows of the list's grid (head, summary, actions) and shares them as a
+   subgrid, so cards side by side start their summaries and their actions on the same lines however
+   long their titles and author lists are. The gap between rows of cards is the card's padding. */
+.items--cols .item { display: grid; grid-row: span 3; grid-template-columns: 6.5rem minmax(0, 1fr); grid-template-rows: subgrid; gap: 0 var(--space-4); padding-bottom: var(--card-gap); }
 .items--cols .item-body { display: contents; }
 .items--cols .item-head { grid-column: 2; grid-row: 1; align-self: start; }
+.items--cols .card-actions { align-self: end; }
 .items--cols .item-body > :not(.item-head) { grid-column: 1 / -1; }
 .items--cols .card-text { align-self: start; }
 .items--cols .item-media { grid-column: 1; grid-row: 1; width: 100%; aspect-ratio: 4 / 3; margin-top: 3px; border-radius: var(--radius); transition: transform var(--duration-hover) ease; }
@@ -717,7 +721,7 @@ summary::-webkit-details-marker { display: none; }
   .item, .stories .item, .stories.stories--band .item { grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--space-4); }
   /* Phones: one card per row, its figure beside the title and venue only; the rest of the card
      runs the full width below. */
-  .items.items--cols { row-gap: var(--space-7); }
+  .items.items--cols { --card-gap: var(--space-7); }
   .items--cols .item { grid-template-columns: 5.5rem minmax(0, 1fr); }
   .card-actions { padding-top: var(--space-2); }
   .card-actions :is(a, button) { padding-block: 6px; }
