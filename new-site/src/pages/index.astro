@@ -267,7 +267,8 @@ const lifeStories = [
     </section>
 
     <div class="dense dense--work">
-      {sections.map(section => (
+      {sections.map(section => {
+        const panel = (
         <section class="panel" id={section.id} aria-labelledby={`${section.id}-heading`}>
           <div class="panel-head">
             <h2 id={`${section.id}-heading`}>{section.title}</h2>
@@ -309,21 +310,27 @@ const lifeStories = [
             )}
           </div>
         </section>
-      ))}
-
-      <section class="panel panel--split" id="news" aria-labelledby="news-heading">
-        <div class="panel-head">
-          <h2 id="news-heading">News</h2>
-        </div>
-        <ul class="news inline-links">
-          {news.map(item => (
-            <li class="news-row">
-              <span class="entry-meta">{item.date}</span>
-              <p set:html={item.text} />
-            </li>
-          ))}
-        </ul>
-      </section>
+        );
+        // Research shares its row with News: the work takes two thirds, the news a column beside it.
+        return section.id !== 'research' ? panel : (
+          <div class="work-pair">
+            {panel}
+            <section class="panel panel--side" id="news" aria-labelledby="news-heading">
+              <div class="panel-head">
+                <h2 id="news-heading">News</h2>
+              </div>
+              <ul class="news inline-links">
+                {news.map(item => (
+                  <li class="news-row">
+                    <span class="entry-meta">{item.date}</span>
+                    <p set:html={item.text} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
+        );
+      })}
 
       <section class="panel" id="experience" aria-labelledby="experience-heading">
         <div class="panel-head">

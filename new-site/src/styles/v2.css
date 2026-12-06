@@ -488,6 +488,10 @@ summary::-webkit-details-marker { display: none; }
 .panel.panel--split, .contact-strip { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); column-gap: var(--work-gap); }
 
 /* News: one row per item with its date in a fixed column, hairlines between the rows. */
+/* Research and News share a row: the cards take two thirds, News a narrow column beside them with
+   the date above each item. */
+.work-pair { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); column-gap: clamp(2rem, 4vw, 4rem); align-items: start; }
+.panel--side .news-row { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
 .news { margin: 0; padding: 0; list-style: none; }
 .news-row { display: grid; grid-template-columns: var(--meta-col) minmax(0, 1fr); align-items: baseline; column-gap: var(--space-5); padding-block: var(--space-3); border-bottom: 1px solid var(--line); }
 .news-row:first-child { padding-top: 0.25rem; }
@@ -683,6 +687,7 @@ summary::-webkit-details-marker { display: none; }
 /* Below 768px the split sections stack: a heading above its list, a date above its text, the
    degrees under the roles. Software drops to two columns and its tools take the fourth cell. */
 @media (max-width: 767px) {
+  .work-pair { grid-template-columns: minmax(0, 1fr); row-gap: var(--section-gap); }
   .panel.panel--split, .contact-strip { grid-template-columns: minmax(0, 1fr); }
   .news-row { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
   .news-row:first-child { padding-top: 0; }

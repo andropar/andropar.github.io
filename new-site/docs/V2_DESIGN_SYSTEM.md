@@ -126,11 +126,10 @@ the centered 920px column. `body` clips horizontal overflow.
   centered beside the portrait tile, which is at least 4:5 and grows to the copy's height when
   that is taller, so the two share their top and bottom edges. The hero gets its height from
   spacing between its parts (larger above 860px), never from larger parts.
-- **Work view:** `.dense--work`, four full-width panels under the hero, each with its own grid:
-  *Research* is figure cards two to a row (`.items--2`); *Software* is three to a row
-  (`.items--3`) with the smaller tools as a three-column strip under a hairline; *News* is a
-  quarter-width heading column beside a compact dated list (`.panel--split`, 1fr | 3fr), placed
-  after the work so the work comes first; *Experience &
+- **Work view:** `.dense--work`, three rows under the hero, each with its own grid: *Research*
+  (figure cards two to a row, `.items--2`) takes two thirds of the first row and *News* a narrow
+  column beside it (`.work-pair`, 2fr | 1fr); *Software* is three to a row (`.items--3`) with the
+  smaller tools as a three-column strip under a hairline; *Experience &
   education* is the timeline across the section over a 60/40 split with a hairline between roles
   and degrees. No two consecutive sections repeat a grid. Writing is linked from the navigation
   and listed on the Life side only.
@@ -144,7 +143,7 @@ the centered 920px column. `body` clips horizontal overflow.
 | ≤ 1000px | The article contents list is hidden |
 | ≤ 960px | The Life grid becomes one column; Life stories 2×2 |
 | ≤ 860px | Hero portrait column is `clamp(14rem, 34vw, 19rem)`; the name stays on one line down to 601px |
-| ≤ 767px | The split sections stack: News and contact put the heading above, a news date sits above its text, degrees go under the roles with a hairline between. Software drops to two columns and the smaller tools take the fourth cell |
+| ≤ 767px | News goes under Research; the contact band puts its heading above; degrees go under the roles with a hairline between. Software drops to two columns and the smaller tools take the fourth cell |
 | ≤ 720px | Navigation collapses into a menu panel |
 | ≤ 600px | Everything is one column; figure cards become compact (an 88px figure beside an entry's title and venue only, the rest below at full width); stories are 104px-thumbnail rows; the hero puts name and lede beside a 3:4 portrait tile; Life band photos 2×2 |
 | ≤ 380px | Tighter header controls |
@@ -211,11 +210,11 @@ heading in a quarter-width column beside the content (News; the contact band doe
 
 ### News
 
-`.news` inside a `.panel--split`: six dated one-liners, newest first (`news` in `index.astro`).
-It sits after Software, not under the hero: the work comes first, news is a secondary record.
-A `.news-row` has the date in the 96px meta column (muted, tabular) and the sentence beside it at
-`--text-sm`, capped at 40rem, with a hairline under every row but the last. Each links the paper,
-project or talk it names. Below 768px the heading sits above the list and a date above its text.
+`.news` inside a `.panel--side`: six dated one-liners, newest first (`news` in `index.astro`).
+It is the narrow third beside Research (`.work-pair`), so it is near the top without leading the
+page. A `.news-row` has the muted date above the sentence at `--text-sm`, with a hairline under
+every row but the last. Each links the paper, project or talk it names. Below 768px News goes
+under Research, full width.
 
 ### Writing rows
 
