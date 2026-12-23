@@ -6,25 +6,26 @@
 \definecolor{muted}{HTML}{596367}
 \definecolor{rulegray}{HTML}{CCD2D4}
 \definecolor{accent}{HTML}{315C63}
-\hypersetup{pdftitle={Johannes Roth - Machine learning and research engineer},pdfauthor={Johannes Roth},hidelinks}
+\hypersetup{pdftitle={Johannes Roth - Software and machine learning engineer},pdfauthor={Johannes Roth},hidelinks}
 \pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
 \fancyfoot[L]{\fontsize{8}{10}\selectfont\color{muted}Johannes Roth}
 \fancyfoot[R]{\fontsize{8}{10}\selectfont\color{muted}\thepage\ / 2}
 \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
 \setlength{\RaggedRightRightskip}{0pt plus 1fil}
-\setlist[itemize]{leftmargin=11pt,label=\textbullet,itemsep=4pt,topsep=5pt,parsep=0pt,partopsep=0pt}
-\newcommand{\sectiontitle}[1]{\par\vspace{13pt}{\fontsize{12}{14}\selectfont\bfseries\color{accent}#1}\par\vspace{4pt}{\color{rulegray}\hrule height 0.4pt}\vspace{6pt}}
+\setlist[itemize]{leftmargin=11pt,label=\textbullet,itemsep=3pt,topsep=4pt,parsep=0pt,partopsep=0pt}
+\newcommand{\sectiontitle}[1]{\par\vspace{12pt}{\fontsize{12}{14}\selectfont\bfseries\color{accent}\strut#1}\par\vspace{2pt}{\color{rulegray}\hrule height 0.4pt}\vspace{6pt}}
+\newcommand{\summary}[1]{\par\vspace{4pt}#1\par}
 \newcommand{\role}[3]{\par\vspace{6pt}\begin{tabularx}{\linewidth}{@{}Xr@{}}{\fontsize{11}{13}\selectfont\bfseries #1}&{\fontsize{9}{11}\selectfont\color{muted}#2}\\\end{tabularx}\par\vspace{1pt}{\fontsize{9.5}{12}\selectfont\color{muted}#3}\par}
-\newcommand{\project}[3]{\par\vspace{7pt}\begin{tabularx}{\linewidth}{@{}Xr@{}}\textbf{#1}&{\fontsize{9}{11}\selectfont\color{muted}\href{#2}{#3}}\\\end{tabularx}\par\vspace{3pt}}
-\newcommand{\publication}[3]{\par\vspace{6pt}\href{#1}{#2}\par{\fontsize{9}{11.5}\selectfont\color{muted}#3}\par}
+\newcommand{\project}[3]{\par\vspace{6pt}\begin{tabularx}{\linewidth}{@{}Xr@{}}\textbf{#1}&{\fontsize{9}{11}\selectfont\color{muted}\href{#2}{#3}}\\\end{tabularx}\par\vspace{3pt}}
+\newcommand{\publication}[4]{\par\vspace{7pt}\href{#1}{\textbf{#2}}\par\vspace{1pt}#4\par\vspace{1pt}{\fontsize{9}{11.5}\selectfont\color{muted}#3}\par}
 \newcommand{\earlyrole}[3]{\par\vspace{6pt}\begin{tabularx}{\linewidth}{@{}Xr@{}}\textbf{#1}&{\fontsize{9}{11}\selectfont\color{muted}#2}\\\end{tabularx}\par\vspace{1pt}#3\par}
 \begin{document}
 \color{ink}\fontsize{10.3}{13.2}\selectfont\RaggedRight
 \hyphenpenalty=10000\exhyphenpenalty=10000
 \begin{minipage}[t]{0.56\linewidth}
 \vspace{0pt}{\fontsize{28}{30}\selectfont\bfseries Johannes Roth}\par\vspace{5pt}
-{\fontsize{11.5}{14}\selectfont Machine learning \& research engineer}\par\vspace{4pt}
-{\fontsize{9}{11.5}\selectfont\color{muted}Leipzig, Germany\quad |\quad Available January 2027}
+{\fontsize{11.5}{14}\selectfont Software \& machine learning engineer}\par\vspace{4pt}
+{\fontsize{9}{11.5}\selectfont\color{muted}Leipzig, Germany\quad |\quad Available from April 2027}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.40\linewidth}
 \vspace{2pt}\raggedleft\fontsize{9}{12}\selectfont
@@ -35,63 +36,81 @@
 \href{https://linkedin.com/in/johannes-roth-a67baa141}{LinkedIn}\quad
 \href{https://scholar.google.com/citations?user=U3Z3J2gAAAAJ}{Scholar}
 \end{minipage}
-\par\vspace{10pt}{\color{accent}\hrule height 1pt}\vspace{9pt}
-Machine learning and research engineer working across computer vision, representation learning, and ML systems. Experienced in taking projects from exploratory research and large-scale dataset curation through to production services and open-source tools.
-
-\sectiontitle{Technical skills}
-\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{29mm}>{\RaggedRight\arraybackslash}X@{}}
-ML \& data & Python, PyTorch, scikit-learn, Hugging Face, TensorFlow, SQL, NumPy, pandas, Parquet, HDF5; computer vision, CLIP embeddings, active learning, model evaluation, recommender systems, semantic search, LLM integration.\\[4pt]
-Engineering & FastAPI, Flask, Django, Docker, Redis, Git, CI/CD, AWS (S3, IAM), Linux, SLURM/HPC.\\[4pt]
-Languages & German (native), English (fluent).
-\end{tabularx}
+\par\vspace{10pt}{\color{accent}\hrule height 1pt}
 
 \sectiontitle{Experience}
-\role{PhD researcher - ML \& computational neuroscience}{May 2022 - Present}{Max Planck Institute for Human Cognitive and Brain Sciences \& University of Giessen}
+\role{PhD researcher, machine learning \& computational neuroscience}{May 2022 - Present}{Max Planck Institute for Human Cognitive and Brain Sciences \& University of Giessen}
+\summary{Research on what AI vision models learn, how they compare to human vision, and how to evaluate them.}
 \begin{itemize}
-\item \textbf{Web-scale data curation:} Trained a CLIP naturalness classifier through active learning and scored \href{https://huggingface.co/datasets/andropar/relaion2b-natural}{\textbf{2.1B images}}. Ran PyTorch/SLURM GPU pipelines to release \href{https://huggingface.co/datasets/andropar/relaion2b-natural-embeddings}{\textbf{514M CLIP ViT-H/14 embeddings}} in Parquet format. The scores and embeddings have 33k+ combined Hugging Face downloads.
-\item \textbf{Dataset design \& experiments:} Studied gaps in natural-image coverage in vision benchmarks and their effects on generalization (CCN 2025, oral). Designed the \href{https://laion-fmri.hebartlab.com}{\textbf{25,000-image LAION-fMRI stimulus set}} and learned neuroimaging methods to independently run fMRI experiments.
-\item \textbf{Vision model representations:} Compared \textbf{162 vision models} using symmetric non-negative matrix factorization to separate shared from model-specific features and relate them to brain activity and human behavior (\href{https://arxiv.org/abs/2605.13675}{\textbf{NeurIPS 2026}, shared first author}).
-\item \textbf{Benchmarking \& public infrastructure:} Helped coordinate the \href{https://re-vision-initiative.org}{re:vision community challenge}. Ran a \textbf{118-model replication}, designed evaluation splits, and developed the Python package, web explorer, and AWS S3 data services.
-\item \textbf{Research software \& mentorship:} Supervised students and interns, contributed to lab software, and wrote practical software-engineering guidelines for researchers (Communications Psychology 2025, shared first author).
+\item Developed a classifier to identify natural photographs among 2.1 billion web images (ROC-AUC 0.89)
+\item Built GPU pipelines for extracting and comparing model representations (Python, PyTorch, Slurm)
+\item Compared 162 vision models to find shared and model-specific representations (\href{https://arxiv.org/abs/2605.13675}{NeurIPS 2026})
+\item Developed image selection methods, data access software, and web apps for \href{https://laion-fmri.hebartlab.com}{LAION-fMRI}
+\item Co-organized a \href{https://re-vision-initiative.org}{research challenge} and supervised students and interns
 \end{itemize}
 
-\role{Research scientist - Machine learning in medicine}{Jun 2021 - May 2022}{ScaDS.AI Dresden/Leipzig}
+\role{Research scientist, machine learning in medicine}{Jun 2021 - May 2022}{ScaDS.AI Dresden/Leipzig}
+\summary{Applied research on deep learning for clinical data.}
 \begin{itemize}
-\item Built multi-plane \textbf{UNet++ ensembles} for 3D brain-tumor segmentation (BraTS 2021; MICCAI BrainLes workshop proceedings).
-\item Developed clinical mortality-prediction models using FT-Transformer and SAINT, with uncertainty estimation to identify low-confidence predictions.
+\item Developed a UNet++ ensemble for segmenting brain tumors in MRI scans (\href{https://doi.org/10.1007/978-3-031-08999-2_23}{MICCAI workshop paper})
+\item Built transformer models for predicting patient mortality, with uncertainty estimates
 \end{itemize}
 
-\role{ML engineer / Software engineer (working student)}{Nov 2019 - May 2021}{CHECK24, travel vertical - Software engineering, then data science}
+\role{ML engineer / software engineer (working student)}{Nov 2019 - May 2021}{CHECK24, travel vertical}
+\summary{Joined as a software engineer, then moved into data science for hotel images and recommendations.}
 \begin{itemize}
-\item Independently built and deployed a production computer-vision service, including the models and Flask/Redis backend, to select season-appropriate hotel photos across \textbf{20M images}.
-\item Switched recommendation-data updates to incremental processing, cutting runtime by \textbf{\textasciitilde95\%}.
-\item Extended data-labeling tools for supervised ML and prototyped image retrieval, duplicate detection, and image-quality scoring for hotel listings.
+\item Built and deployed a computer vision service that classified 20 million hotel photos by season, so that listings could show images fitting the time of year
+\item Cut the runtime of recommendation system updates by about 95\% by switching to incremental updates
+\item Prototyped image search, duplicate detection, and quality scoring for hotel photos
 \end{itemize}
 
-\newpage
-{\fontsize{11}{13}\selectfont\bfseries Johannes Roth}\hfill{\fontsize{9}{11}\selectfont\color{muted}\href{https://jroth.space}{jroth.space}}\par
-\earlyrole{Kimetric UG - Freelance full-stack developer}{Oct 2020 - May 2021}{Built and hosted Django websites for \href{https://hebartlab.com}{research groups} and \href{https://things-initiative.org}{public datasets}, handling client requirements, Linux deployment, and ongoing maintenance.}
-\earlyrole{Webdata Solutions - Data scientist (working student)}{Oct 2018 - Sep 2019}{Built PyTorch models for product detection, segmentation, and visual similarity search, improving image-matching accuracy from \textbf{50\% to 83\%}. Trained BERT text classifiers.}
+\role{Freelance full-stack developer}{Oct 2020 - May 2021}{Kimetric UG}
+\summary{Built and hosted Django websites for \href{https://hebartlab.com}{research groups} and \href{https://things-initiative.org}{public datasets}, working directly with clients.}\vspace{4pt}
 
-\sectiontitle{Selected projects \& open source}
-\project{Horrorverse - Film recommendation \& mood search}{https://horrorverse.jroth.space}{Live app}
-Built and self-hosted a recommender for \textbf{20,700 films}, combining EASE collaborative filtering trained on \textbf{MovieLens 32M} with a content-based cold-start fallback for unrated films. Added semantic mood search using text embeddings and a chat interface where an LLM turns requests into structured filters while keeping ranking inside the recommender.
+\role{Data scientist (working student)}{Oct 2018 - Sep 2019}{Webdata Solutions}
+\summary{Developed computer vision models for product matching, raising accuracy from 50\% to 83\%.}
 
-\project{thingsvision - Vision-model feature extraction}{https://github.com/ViCCo-Group/thingsvision}{GitHub}
-Contributor to an open-source library for extracting and comparing vision-model representations (179 GitHub stars). Added low-memory feature extraction, HDF5 dataset support, and automated model-integration tests.
-
-\project{Open-source tooling}{https://github.com/andropar}{GitHub}
-\href{https://jroth.space/scribble}{\textbf{Scribble}} pairs annotated screen captures with live local Whisper transcription to give coding agents visual context on macOS, Windows, and Linux.\par\vspace{4pt}
-\href{https://github.com/andropar/slurmboard}{\textbf{slurmboard}} is a Flask/CLI dashboard for Slurm clusters with cached scheduler queries, token authentication for shared login nodes, and a mock Slurm CLI for automated tests.
-
-\sectiontitle{Selected publications}
-\publication{https://arxiv.org/abs/2605.13675}{Characterizing universal object representations across vision models}{Mahner*, Roth*, et al.\quad \textbf{NeurIPS 2026} · Shared first author}
-\publication{https://openreview.net/forum?id=T9k6KkZoca}{How to sample the world for understanding the visual system}{Roth, Hebart.\quad \textbf{CCN 2025} · Oral presentation}
-\publication{https://doi.org/10.1038/s44271-025-00236-3}{Ten principles for reliable, efficient, and adaptable coding in psychology and cognitive neuroscience}{Roth*, Duan*, et al.\quad \textbf{Communications Psychology, 2025}\newline Shared first author · CMBB Replication Award}
-\publication{https://doi.org/10.1007/978-3-031-08999-2_23}{Multi-plane UNet++ ensemble for glioblastoma segmentation}{Roth et al.\quad \textbf{MICCAI BrainLes} 2021 workshop proceedings, published 2022}
+\vspace{4pt}\role{Data analyst (working student)}{Feb 2018 - Aug 2018}{Mercateo Services}
+\summary{Worked on data integration, reporting, and testing for an AWS data warehouse (Apache NiFi, Pentaho).}
 
 \sectiontitle{Education}
-\earlyrole{Doctoral candidate (Dr. rer. nat.), University of Giessen}{2022 - Present}{Research in machine learning and computational neuroscience.}
-\earlyrole{M.Sc. Computer Science, Leipzig University}{2017 - 2021}{Grade 1.2 (1.0 = best). Thesis on generative deep learning for visual processing in the human brain (grade 1.1).}
+\earlyrole{Doctoral candidate (Dr. rer. nat.), University of Giessen}{2022 - Present}{}
+\earlyrole{M.Sc. Computer Science, Leipzig University}{2017 - 2021}{Grade 1.2 (1.0 = best). Thesis (1.1) on generative deep learning for visual processing in the brain.}
 \earlyrole{B.Sc. Business Information Systems, Leipzig University}{2014 - 2017}{Grade 1.5 (1.0 = best).}
+
+\newpage
+\sectiontitle{Selected projects}
+\project{Scribble}{https://jroth.space/scribble}{Website}
+Desktop app that turns spoken instructions and drawings on the screen into prompts for coding agents. Runs on macOS, Windows, and Linux, with on-device speech recognition and automated integration tests.
+
+\project{LAION-natural}{https://huggingface.co/datasets/andropar/relaion2b-natural}{Hugging Face}
+Open dataset for finding real photographs among 2.1 billion web images. Labeled 26,000 images through active learning, trained the classifier, and released the scores, model weights, and embeddings.
+
+\project{slurmboard}{https://github.com/andropar/slurmboard}{GitHub}
+Web dashboard for monitoring and managing jobs on Slurm clusters. Built with Flask and published on PyPI, with live logs, usage analytics, and access control for shared servers.
+
+\project{LAION-fMRI}{https://laion-fmri.hebartlab.com}{Website}
+Open brain-imaging dataset of people looking at 25,000 natural images. Selected the images and built the Python package, the website with a 3D brain explorer, and data access through AWS.
+
+\project{re:vision}{https://re-vision-initiative.org}{Website}
+Community challenge testing whether published findings about human vision hold up on new data. Built the website (Next.js, TypeScript) and data services, and ran the benchmark study of 118 vision models.
+
+\project{thingsvision}{https://github.com/ViCCo-Group/thingsvision}{GitHub}
+Open-source library for extracting features from vision models. Added extraction that writes to disk in batches, so that large datasets fit in memory, as well as HDF5 support and automated tests.
+
+\sectiontitle{Selected publications}
+\publication{https://arxiv.org/abs/2605.13675}{Characterizing universal object representations across vision models}{Mahner*, Roth*, et al.\quad NeurIPS 2026 · Shared first author}{Which visual concepts different AI models learn in common, and how that relates to biological vision.}
+\publication{https://openreview.net/forum?id=T9k6KkZoca}{How to sample the world for understanding the visual system}{Roth, Hebart.\quad CCN 2025 · Oral presentation}{How to choose images for vision research so that the findings generalize.}
+\publication{https://doi.org/10.1038/s44271-025-00236-3}{Ten principles for reliable, efficient, and adaptable coding in psychology and cognitive neuroscience}{Roth*, Duan*, et al.\quad Communications Psychology, 2025 · Shared first author · CMBB Replication Award}{A practical guide to research software, from project organization to testing and documentation.}
+\publication{https://doi.org/10.1007/978-3-031-08999-2_23}{Multi-plane UNet++ ensemble for glioblastoma segmentation}{Roth et al.\quad MICCAI BrainLes 2021 workshop proceedings, published 2022}{Deep learning for segmenting brain tumors in MRI scans.}
+
+\sectiontitle{Technical skills}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{31mm}>{\RaggedRight\arraybackslash}X@{}}
+Programming & Python, TypeScript, JavaScript, SQL, Java\\\noalign{\vskip 3pt}
+Machine learning & PyTorch, scikit-learn, TensorFlow, Hugging Face, pandas, NumPy\\\noalign{\vskip 3pt}
+Web \& backend & React, Next.js, FastAPI, Django, Flask, PostgreSQL, Redis\\\noalign{\vskip 3pt}
+Infrastructure & Docker, Linux, AWS, GitHub Actions, Slurm\\\noalign{\vskip 3pt}
+Specializations & Computer vision, model evaluation, recommender systems, semantic search, experimental design\\\noalign{\vskip 3pt}
+Languages & German (native), English (fluent)
+\end{tabularx}
 \end{document}
